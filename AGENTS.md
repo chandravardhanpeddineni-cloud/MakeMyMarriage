@@ -15,3 +15,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Project status tracking
+
+- Keep the current project progress in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
+- Whenever a major feature is built or materially changed, update that file in the same change with its status, a brief summary, and any important limitations or next steps.
+- Keep completed work, work in progress, and planned work clearly distinguished. Do not mark scaffold placeholders or mock UI as production functionality.
