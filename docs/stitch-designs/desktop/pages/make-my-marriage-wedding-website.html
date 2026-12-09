@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wedding Website — Make My Marriage</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#fbf9f4",
+            "tertiary-fixed": "#d6e7d8",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#dfc1a4",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#c3c8c3",
+            "on-surface": "#1b1c19",
+            "surface-variant": "#e4e2dd",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#dbdad5",
+            "background": "#fbf9f4",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f5f3ee",
+            "inverse-primary": "#c3c8c3",
+            "on-tertiary-fixed-variant": "#3b4a40",
+            "surface-container-highest": "#e4e2dd",
+            "inverse-on-surface": "#f2f1ec",
+            "on-primary-fixed-variant": "#434844",
+            "inverse-surface": "#30312e",
+            "on-background": "#1b1c19",
+            "on-surface-variant": "#444845",
+            "surface-bright": "#fbf9f4",
+            "outline": "#747874",
+            "primary-container": "#202522",
+            "outline-variant": "#c4c7c3",
+            "tertiary-fixed-dim": "#bacbbd",
+            "secondary-container": "#fcddbe",
+            "secondary": "#715a42",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#101f16",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#eae8e3",
+            "surface-tint": "#5a605c",
+            "on-secondary-fixed": "#281806",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#57432c",
+            "surface-container": "#f0eee9",
+            "on-secondary-container": "#776048",
+            "tertiary": "#041109",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#7f8f82",
+            "secondary-fixed": "#fcddbe",
+            "tertiary-container": "#19271e",
+            "on-primary-container": "#878c88",
+            "on-primary-fixed": "#181d1a",
+            "primary-fixed": "#dfe4df",
+            "primary": "#0b100d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "display-lg": ["DM Serif Display"],
+            "headline-sm": ["DM Serif Display"],
+            "headline-lg-mobile": ["DM Serif Display"],
+            "title-lg": ["Inter"],
+            "headline-md": ["DM Serif Display"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg-mobile": ["DM Serif Display"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["DM Serif Display"]
+          },
+          "fontSize": {
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex overflow-x-hidden">
+<!-- Left SideNavBar -->
+<aside class="hidden lg:flex flex-col justify-between h-screen sticky top-0 w-64 px-4 py-6 bg-surface-container-low border-r border-outline-variant shrink-0">
+<div class="flex flex-col gap-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="font-headline-sm text-headline-sm">A&amp;R</span>
+</div>
+<div class="min-w-0">
+<div class="text-headline-sm font-headline-sm text-primary truncate">Make My Marriage</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant truncate">Aditi &amp; Rahul</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">event</span>
+<span>Events</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">check_circle</span>
+<span>Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Guests</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span>Invitations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">manage_accounts</span>
+<span>Members</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span>Vendors</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Expenses</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2 rounded-lg text-body-md font-body-md text-primary font-medium border-l-2 border-primary pl-3 bg-surface-container/60 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">web</span>
+<span>Wedding Website</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">photo_library</span>
+<span>Gallery</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">live_tv</span>
+<span>Livestream</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="flex flex-col gap-1 pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Log out</span>
+</a>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 bg-surface/95 backdrop-blur-sm flex justify-between items-center w-full px-6 lg:px-8 h-16">
+<div class="flex items-center gap-3">
+<span class="text-headline-sm font-headline-sm text-primary font-bold tracking-tight">Aditi &amp; Rahul • 18 February 2027</span>
+</div>
+<div class="flex items-center gap-4">
+<!-- Search Bar -->
+<div class="hidden md:flex items-center bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5 w-64 focus-within:border-secondary transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" style="font-size: 18px;">search</span>
+<input class="bg-transparent border-0 p-0 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant focus:ring-0 w-full" placeholder="Search guests, events, vendors..." type="text"/>
+</div>
+<!-- Primary Action -->
+<button class="bg-primary-container text-on-primary px-4 py-2 rounded-lg text-body-md font-body-md font-medium hover:bg-primary transition-colors duration-200 flex items-center gap-2" id="top-publish-btn" type="button">
+<span>Publish Website</span>
+</button>
+<!-- Notifications -->
+<button aria-label="Notifications" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200 relative" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</button>
+<!-- Profile Avatar -->
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-fixed flex items-center justify-center text-label-md font-label-md border border-outline-variant" title="User profile avatar">
+          AR
+        </div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-6 lg:px-8 py-8 max-w-[1280px] w-full mx-auto flex flex-col gap-8">
+<!-- Editorial Header -->
+<section class="flex flex-col gap-2">
+<h1 class="font-headline-lg text-headline-lg text-primary">Wedding Website</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Share your story, wedding details, and schedule using a predefined theme.</p>
+</section>
+<!-- Status Bar -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-6">
+<!-- Publication Status -->
+<div class="flex items-center gap-2.5">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Status</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm" id="status-badge">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed-variant"></span>
+              Published
+            </span>
+</div>
+<div class="hidden sm:block h-4 w-px bg-outline-variant"></div>
+<!-- Public URL -->
+<div class="flex items-center gap-3">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Public URL</span>
+<div class="flex items-center gap-2 bg-surface border border-outline-variant rounded-lg px-3 py-1.5">
+<span class="font-body-sm text-body-sm text-primary" id="public-url-text">makemymarriage.com/aditi-and-rahul</span>
+<button class="text-secondary hover:text-primary font-label-md text-label-md flex items-center gap-1 pl-2 border-l border-outline-variant transition-colors" id="copy-link-btn" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">content_copy</span>
+<span id="copy-link-label">Copy Link</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg border border-outline-variant text-primary font-body-md text-body-md hover:bg-surface-container transition-colors duration-200" id="unpublish-btn" type="button">
+            Unpublish
+          </button>
+<a class="px-4 py-2 rounded-lg bg-secondary text-on-secondary font-body-md text-body-md hover:opacity-90 transition-opacity duration-200 flex items-center gap-1.5" href="#live-preview-panel">
+<span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+<span>Preview</span>
+</a>
+</div>
+</section>
+<!-- Theme Gallery -->
+<section class="flex flex-col gap-4">
+<div class="flex items-baseline justify-between">
+<h2 class="font-headline-md text-headline-md text-primary">Theme Gallery</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Select a curated editorial layout</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Theme Card 1: Classic Editorial (Selected) -->
+<button class="theme-card text-left bg-surface-container-lowest border-2 border-primary rounded-xl p-4 flex flex-col gap-3 transition-all duration-200" data-theme="classic" type="button">
+<div class="w-full h-32 rounded-lg bg-surface-container-low border border-outline-variant p-3 flex flex-col justify-between overflow-hidden">
+<div class="flex justify-between items-center">
+<span class="font-headline-sm text-headline-sm text-primary">A &amp; R</span>
+<span class="w-8 h-0.5 bg-secondary"></span>
+</div>
+<div class="space-y-1.5">
+<div class="h-2 w-3/4 bg-primary/80 rounded-full"></div>
+<div class="h-1.5 w-1/2 bg-on-surface-variant/40 rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<div class="font-title-md text-title-md text-primary">Classic Editorial</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Serif typography &amp; warm ivory</div>
+</div>
+<span class="theme-check inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-container text-on-primary">
+<span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+</span>
+</div>
+</button>
+<!-- Theme Card 2: Contemporary Minimal -->
+<button class="theme-card text-left bg-surface border border-outline-variant hover:border-outline rounded-xl p-4 flex flex-col gap-3 transition-all duration-200" data-theme="minimal" type="button">
+<div class="w-full h-32 rounded-lg bg-surface-container-lowest border border-outline-variant p-3 flex flex-col justify-between overflow-hidden">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-primary tracking-widest">ADITI / RAHUL</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<div class="space-y-1.5">
+<div class="h-2 w-2/3 bg-primary/70 rounded-none"></div>
+<div class="h-1.5 w-1/3 bg-on-surface-variant/30 rounded-none"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<div class="font-title-md text-title-md text-primary">Contemporary Minimal</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Clean grid &amp; sans-serif poise</div>
+</div>
+<span class="theme-check hidden items-center justify-center w-6 h-6 rounded-full bg-primary-container text-on-primary">
+<span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+</span>
+</div>
+</button>
+<!-- Theme Card 3: Indian Celebration -->
+<button class="theme-card text-left bg-surface border border-outline-variant hover:border-outline rounded-xl p-4 flex flex-col gap-3 transition-all duration-200" data-theme="celebration" type="button">
+<div class="w-full h-32 rounded-lg bg-secondary-container/40 border border-secondary-fixed-dim p-3 flex flex-col justify-between overflow-hidden">
+<div class="flex justify-between items-center">
+<span class="font-headline-sm text-headline-sm text-secondary">Aditi &amp; Rahul</span>
+<span class="material-symbols-outlined text-secondary" style="font-size: 16px;">auto_awesome</span>
+</div>
+<div class="space-y-1.5">
+<div class="h-2 w-4/5 bg-secondary/80 rounded-full"></div>
+<div class="h-1.5 w-1/2 bg-secondary/40 rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<div class="font-title-md text-title-md text-primary">Indian Celebration</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Muted bronze &amp; festive warmth</div>
+</div>
+<span class="theme-check hidden items-center justify-center w-6 h-6 rounded-full bg-primary-container text-on-primary">
+<span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+</span>
+</div>
+</button>
+</div>
+</section>
+<!-- Content & Live Preview Two-Column Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Side: Editable Fields (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container-low border border-outline-variant rounded-xl p-6 flex flex-col gap-5">
+<div class="border-b border-outline-variant pb-3">
+<h2 class="font-headline-md text-headline-md text-primary">Website Content</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Customize the details displayed to your guests.</p>
+</div>
+<!-- Couple Names -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-primary" for="input-couple-names">Couple Names</label>
+<input class="bg-surface border border-outline-variant rounded-lg px-3 py-2 font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-0" id="input-couple-names" type="text" value="Aditi &amp; Rahul"/>
+</div>
+<!-- Welcome Message -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-primary" for="input-welcome-msg">Welcome Message</label>
+<textarea class="bg-surface border border-outline-variant rounded-lg px-3 py-2 font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-0 resize-none" id="input-welcome-msg" rows="3">Together with our families, we joyfully invite you to celebrate the beginning of our forever in the royal city of Udaipur.</textarea>
+</div>
+<!-- Wedding Date & Venue -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-primary" for="input-wedding-date">Wedding Date</label>
+<input class="bg-surface border border-outline-variant rounded-lg px-3 py-2 font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-0" id="input-wedding-date" type="text" value="18 February 2027"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-primary" for="input-venue">Venue / Location</label>
+<input class="bg-surface border border-outline-variant rounded-lg px-3 py-2 font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-0" id="input-venue" type="text" value="Udaipur, Rajasthan"/>
+</div>
+</div>
+<!-- Events to Display -->
+<div class="flex flex-col gap-2.5 pt-1">
+<span class="font-label-md text-label-md text-primary">Events to Display</span>
+<div class="grid grid-cols-2 gap-2.5">
+<label class="flex items-center gap-2.5 bg-surface border border-outline-variant rounded-lg px-3 py-2 cursor-pointer">
+<input checked="" class="event-checkbox rounded border-outline-variant text-primary-container focus:ring-0" data-event="Mehendi" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Mehendi</span>
+</label>
+<label class="flex items-center gap-2.5 bg-surface border border-outline-variant rounded-lg px-3 py-2 cursor-pointer">
+<input checked="" class="event-checkbox rounded border-outline-variant text-primary-container focus:ring-0" data-event="Sangeet" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Sangeet</span>
+</label>
+<label class="flex items-center gap-2.5 bg-surface border border-outline-variant rounded-lg px-3 py-2 cursor-pointer">
+<input checked="" class="event-checkbox rounded border-outline-variant text-primary-container focus:ring-0" data-event="Wedding Ceremony" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Wedding Ceremony</span>
+</label>
+<label class="flex items-center gap-2.5 bg-surface border border-outline-variant rounded-lg px-3 py-2 cursor-pointer">
+<input class="event-checkbox rounded border-outline-variant text-primary-container focus:ring-0" data-event="Reception" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Reception</span>
+</label>
+</div>
+</div>
+<!-- YouTube Livestream Toggle -->
+<div class="flex items-center justify-between pt-3 border-t border-outline-variant">
+<div>
+<div class="font-title-md text-title-md text-primary">YouTube Livestream</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Show live broadcast link for remote guests</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="toggle-livestream" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant rounded-full peer peer-checked:bg-primary-container after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+</label>
+</div>
+</div>
+<!-- Right Side: Live Desktop Preview (7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-3" id="live-preview-panel">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Live Desktop Preview</span>
+<span class="font-body-sm text-body-sm text-secondary" id="preview-theme-label">Theme: Classic Editorial</span>
+</div>
+<!-- Browser Frame -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<!-- Browser Chrome -->
+<div class="bg-surface-container-low border-b border-outline-variant px-4 py-2.5 flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+</div>
+<div class="bg-surface border border-outline-variant rounded px-3 py-0.5 font-body-sm text-body-sm text-on-surface-variant">
+                makemymarriage.com/aditi-and-rahul
+              </div>
+<div class="w-10"></div>
+</div>
+<!-- Website Preview Canvas -->
+<div class="bg-surface text-on-surface transition-colors duration-300" id="preview-canvas">
+<!-- Hero Image -->
+<div class="relative h-72 w-full overflow-hidden">
+<img class="w-full h-full object-cover object-center" src="https://lh3.googleusercontent.com/aida/ALJJyrCZ-cHGtL6EobVrv0e0NiKOEmMOmElJb-7WRuVLOa8HcOr7gkGXWJJ4EwugCjL0liCiS1unFbvptSlz-3q-mLQICzqrbWceZTHdGR4CYHp-mD_mk97yzQNfowNSiYR7wqXxwq4JG7DwnGlLgbFPGBWcm3UPeXHDdTlOA9EaEaTQm7ikKJyluvJjwVm2mpkepUOP8OmvW29o5uaFMwiPWOVYb_qPFfylaDwHPOfbKA79"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-primary/20 to-transparent flex flex-col justify-end p-8 text-on-primary">
+<div class="font-label-md text-label-md uppercase tracking-widest opacity-90 mb-1" id="preview-date-venue">18 February 2027 • Udaipur, Rajasthan</div>
+<h3 class="font-display-lg text-display-lg text-on-primary" id="preview-couple-names">Aditi &amp; Rahul</h3>
+</div>
+</div>
+<!-- Welcome & Details -->
+<div class="p-8 flex flex-col gap-6">
+<div class="max-w-xl mx-auto text-center flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Our Story</span>
+<p class="font-body-lg text-body-lg text-on-surface-variant" id="preview-welcome-msg">
+                    Together with our families, we joyfully invite you to celebrate the beginning of our forever in the royal city of Udaipur.
+                  </p>
+</div>
+<!-- Events Strip -->
+<div class="border-t border-outline-variant pt-6">
+<div class="font-label-md text-label-md text-primary uppercase text-center mb-4">Celebration Schedule</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="preview-events-list">
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-3 text-center">
+<div class="font-title-md text-title-md text-primary">Mehendi</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">17 Feb • 2:00 PM</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-3 text-center">
+<div class="font-title-md text-title-md text-primary">Sangeet</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">17 Feb • 7:30 PM</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-3 text-center">
+<div class="font-title-md text-title-md text-primary">Wedding Ceremony</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">18 Feb • 10:30 AM</div>
+</div>
+</div>
+</div>
+<!-- Livestream Banner -->
+<div class="bg-secondary-container/40 border border-secondary-fixed-dim rounded-lg px-4 py-3 flex items-center justify-between" id="preview-livestream-banner">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">live_tv</span>
+<div>
+<div class="font-title-md text-title-md text-primary">Watch Live on YouTube</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Join us virtually for the wedding ceremony</div>
+</div>
+</div>
+<span class="px-3 py-1 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md">Join Stream</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+    (function () {
+      const coupleInput = document.getElementById('input-couple-names');
+      const welcomeInput = document.getElementById('input-welcome-msg');
+      const dateInput = document.getElementById('input-wedding-date');
+      const venueInput = document.getElementById('input-venue');
+
+      const previewCouple = document.getElementById('preview-couple-names');
+      const previewWelcome = document.getElementById('preview-welcome-msg');
+      const previewDateVenue = document.getElementById('preview-date-venue');
+      const previewEventsList = document.getElementById('preview-events-list');
+      const previewLivestream = document.getElementById('preview-livestream-banner');
+      const toggleLivestream = document.getElementById('toggle-livestream');
+      const eventCheckboxes = document.querySelectorAll('.event-checkbox');
+
+      const eventTimes = {
+        'Mehendi': '17 Feb • 2:00 PM',
+        'Sangeet': '17 Feb • 7:30 PM',
+        'Wedding Ceremony': '18 Feb • 10:30 AM',
+        'Reception': '18 Feb • 8:00 PM'
+      };
+
+      function updatePreviewText() {
+        previewCouple.textContent = coupleInput.value || 'Aditi & Rahul';
+        previewWelcome.textContent = welcomeInput.value || '';
+        const dateVal = dateInput.value || '18 February 2027';
+        const venueVal = venueInput.value || 'Udaipur, Rajasthan';
+        previewDateVenue.textContent = `${dateVal} • ${venueVal}`;
+      }
+
+      function updateEvents() {
+        previewEventsList.innerHTML = '';
+        eventCheckboxes.forEach((cb) => {
+          if (cb.checked) {
+            const name = cb.getAttribute('data-event');
+            const card = document.createElement('div');
+            card.className = 'bg-surface-container-low border border-outline-variant rounded-lg p-3 text-center';
+            card.innerHTML = `<div class="font-title-md text-title-md text-primary">${name}</div><div class="font-body-sm text-body-sm text-on-surface-variant">${eventTimes[name] || ''}</div>`;
+            previewEventsList.appendChild(card);
+          }
+        });
+      }
+
+      coupleInput.addEventListener('input', updatePreviewText);
+      welcomeInput.addEventListener('input', updatePreviewText);
+      dateInput.addEventListener('input', updatePreviewText);
+      venueInput.addEventListener('input', updatePreviewText);
+      eventCheckboxes.forEach((cb) => cb.addEventListener('change', updateEvents));
+
+      toggleLivestream.addEventListener('change', () => {
+        previewLivestream.style.display = toggleLivestream.checked ? 'flex' : 'none';
+      });
+
+      // Theme selection
+      const themeCards = document.querySelectorAll('.theme-card');
+      const previewThemeLabel = document.getElementById('preview-theme-label');
+      const previewCanvas = document.getElementById('preview-canvas');
+      const themeNames = {
+        classic: 'Classic Editorial',
+        minimal: 'Contemporary Minimal',
+        celebration: 'Indian Celebration'
+      };
+
+      themeCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          themeCards.forEach((c) => {
+            c.classList.remove('border-2', 'border-primary', 'bg-surface-container-lowest');
+            c.classList.add('border', 'border-outline-variant', 'bg-surface');
+            const check = c.querySelector('.theme-check');
+            check.classList.add('hidden');
+            check.classList.remove('inline-flex');
+          });
+          card.classList.remove('border', 'border-outline-variant', 'bg-surface');
+          card.classList.add('border-2', 'border-primary', 'bg-surface-container-lowest');
+          const activeCheck = card.querySelector('.theme-check');
+          activeCheck.classList.remove('hidden');
+          activeCheck.classList.add('inline-flex');
+
+          const themeKey = card.getAttribute('data-theme');
+          previewThemeLabel.textContent = `Theme: ${themeNames[themeKey]}`;
+          if (themeKey === 'minimal') {
+            previewCanvas.className = 'bg-surface-container-lowest text-on-surface transition-colors duration-300';
+          } else if (themeKey === 'celebration') {
+            previewCanvas.className = 'bg-secondary-container/20 text-on-surface transition-colors duration-300';
+          } else {
+            previewCanvas.className = 'bg-surface text-on-surface transition-colors duration-300';
+          }
+        });
+      });
+
+      // Copy Link feedback
+      const copyBtn = document.getElementById('copy-link-btn');
+      const copyLabel = document.getElementById('copy-link-label');
+      copyBtn.addEventListener('click', () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText('https://makemymarriage.com/aditi-and-rahul').catch(() => {});
+        }
+        copyLabel.textContent = 'Copied!';
+        setTimeout(() => {
+          copyLabel.textContent = 'Copy Link';
+        }, 2000);
+      });
+
+      // Publish / Unpublish toggle
+      const unpublishBtn = document.getElementById('unpublish-btn');
+      const statusBadge = document.getElementById('status-badge');
+      let isPublished = true;
+      unpublishBtn.addEventListener('click', () => {
+        isPublished = !isPublished;
+        if (isPublished) {
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm';
+          statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed-variant"></span>Published';
+          unpublishBtn.textContent = 'Unpublish';
+        } else {
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm';
+          statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant"></span>Draft';
+          unpublishBtn.textContent = 'Publish';
+        }
+      });
+    })();
+  </script>
+</body></html>

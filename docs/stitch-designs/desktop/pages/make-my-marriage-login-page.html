@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Log In — Make My Marriage</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#c3c8c3",
+            "secondary-fixed-dim": "#dfc1a4",
+            "surface-container": "#f0eee9",
+            "primary-fixed": "#dfe4df",
+            "primary": "#0b100d",
+            "error-container": "#ffdad6",
+            "outline": "#747874",
+            "on-secondary-fixed-variant": "#57432c",
+            "tertiary": "#041109",
+            "on-tertiary": "#ffffff",
+            "on-secondary-container": "#776048",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed-dim": "#bacbbd",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "surface-tint": "#5a605c",
+            "on-tertiary-container": "#7f8f82",
+            "on-secondary": "#ffffff",
+            "surface-container-low": "#f5f3ee",
+            "inverse-surface": "#30312e",
+            "on-error-container": "#93000a",
+            "on-primary-container": "#878c88",
+            "surface-container-high": "#eae8e3",
+            "on-background": "#1b1c19",
+            "on-error": "#ffffff",
+            "tertiary-fixed": "#d6e7d8",
+            "surface-bright": "#fbf9f4",
+            "background": "#fbf9f4",
+            "surface-variant": "#e4e2dd",
+            "on-primary-fixed": "#181d1a",
+            "on-surface": "#1b1c19",
+            "on-surface-variant": "#444845",
+            "outline-variant": "#c4c7c3",
+            "secondary-container": "#fcddbe",
+            "inverse-on-surface": "#f2f1ec",
+            "secondary-fixed": "#fcddbe",
+            "secondary": "#715a42",
+            "on-tertiary-fixed": "#101f16",
+            "inverse-primary": "#c3c8c3",
+            "on-tertiary-fixed-variant": "#3b4a40",
+            "surface": "#fbf9f4",
+            "surface-container-highest": "#e4e2dd",
+            "on-secondary-fixed": "#281806",
+            "on-primary-fixed-variant": "#434844",
+            "tertiary-container": "#19271e",
+            "primary-container": "#202522",
+            "surface-dim": "#dbdad5"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-lg": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "DM Serif Display"
+            ],
+            "headline-lg": [
+              "DM Serif Display"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "title-md": [
+              "Inter"
+            ],
+            "title-lg": [
+              "Inter"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "display-lg-mobile": [
+              "DM Serif Display"
+            ],
+            "display-lg": [
+              "DM Serif Display"
+            ],
+            "headline-md": [
+              "DM Serif Display"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "headline-lg-mobile": [
+              "DM Serif Display"
+            ]
+          },
+          "fontSize": {
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "400"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "500"
+              }
+            ],
+            "title-lg": [
+              "18px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "500"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "500"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg": [
+              "48px",
+              {
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.05em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "34px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin 0.9s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-fixed">
+<main class="min-h-screen flex flex-col-reverse lg:grid lg:grid-cols-12">
+<!-- Left Column: Brand & Visual Storytelling -->
+<section class="lg:col-span-6 bg-surface-container-low border-t lg:border-t-0 lg:border-r border-outline-variant flex flex-col justify-between p-6 sm:p-10 lg:p-14">
+<!-- Top Brand Mark -->
+<div class="hidden lg:flex items-center gap-3">
+<span aria-hidden="true" class="w-8 h-8 rounded border border-outline-variant bg-surface flex items-center justify-center">
+<svg class="text-primary" fill="none" height="18" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="18">
+<circle cx="9.5" cy="12" r="5.5"></circle>
+<circle cx="14.5" cy="12" r="5.5"></circle>
+</svg>
+</span>
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Make My Marriage</span>
+</div>
+<!-- Editorial Photograph & Copy -->
+<div class="my-auto py-6 lg:py-10 max-w-xl mx-auto w-full">
+<div class="relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container aspect-[4/3] mb-8">
+<img alt="Bride and groom smiling together in traditional ivory wedding attire under sandstone palace arches" class="w-full h-full object-cover object-center" src="https://lh3.googleusercontent.com/aida/ALJJyrCZ-cHGtL6EobVrv0e0NiKOEmMOmElJb-7WRuVLOa8HcOr7gkGXWJJ4EwugCjL0liCiS1unFbvptSlz-3q-mLQICzqrbWceZTHdGR4CYHp-mD_mk97yzQNfowNSiYR7wqXxwq4JG7DwnGlLgbFPGBWcm3UPeXHDdTlOA9EaEaTQm7ikKJyluvJjwVm2mpkepUOP8OmvW29o5uaFMwiPWOVYb_qPFfylaDwHPOfbKA79"/>
+</div>
+<div class="space-y-3">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:font-headline-lg lg:text-headline-lg text-on-surface">
+            Your wedding journey, all in one place.
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            Welcome back. Pick up where you left off and keep every detail beautifully together.
+          </p>
+</div>
+</div>
+<!-- Subtle Editorial Footer Note -->
+<div class="pt-4 border-t border-outline-variant flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">EDITORIAL WEDDING SANCTUARY</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Est. 2025</span>
+</div>
+</section>
+<!-- Right Column: Login Form -->
+<section class="lg:col-span-6 bg-surface flex flex-col justify-center items-center p-6 sm:p-10 lg:p-14">
+<!-- Mobile Brand Mark -->
+<div class="flex lg:hidden items-center gap-3 w-full max-w-md mb-8">
+<span aria-hidden="true" class="w-8 h-8 rounded border border-outline-variant bg-surface-container-low flex items-center justify-center">
+<svg class="text-primary" fill="none" height="18" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="18">
+<circle cx="9.5" cy="12" r="5.5"></circle>
+<circle cx="14.5" cy="12" r="5.5"></circle>
+</svg>
+</span>
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Make My Marriage</span>
+</div>
+<div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl p-6 sm:p-10">
+<div class="mb-8">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Welcome back</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Log in to your wedding workspace.</p>
+</div>
+<!-- Inline Error Alert (Hidden by default) -->
+<div class="hidden mb-6 p-3.5 rounded-lg bg-error-container border border-error/20 flex items-start gap-3" id="form-error-banner" role="alert">
+<span class="material-symbols-outlined text-on-error-container text-[20px] shrink-0 mt-0.5" data-icon="error">error</span>
+<p class="font-body-sm text-body-sm text-on-error-container" id="form-error-text">
+            The email or password you entered is incorrect. Please try again.
+          </p>
+</div>
+<form class="space-y-5" id="login-form" novalidate="">
+<!-- Email Field -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="email">
+              Email address
+            </label>
+<input autocomplete="email" class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-outline-variant text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-0 transition-colors duration-200" id="email" name="email" placeholder="Enter your email address" required="" type="email"/>
+<p class="hidden mt-1.5 font-body-sm text-body-sm text-error" id="email-error">
+              Please enter a valid email address.
+            </p>
+</div>
+<!-- Password Field -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<label class="block font-label-md text-label-md text-on-surface" for="password">
+                Password
+              </label>
+<a class="font-body-sm text-body-sm text-secondary hover:text-on-surface transition-colors duration-200" href="#forgot-password">
+                Forgot password?
+              </a>
+</div>
+<div class="relative">
+<input autocomplete="current-password" class="w-full pl-3.5 pr-11 py-2.5 rounded-lg bg-surface border border-outline-variant text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-0 transition-colors duration-200" id="password" name="password" placeholder="Enter your password" required="" type="password"/>
+<button aria-label="Show password" aria-pressed="false" class="absolute inset-y-0 right-0 px-3 flex items-center text-on-surface-variant hover:text-on-surface transition-colors duration-200 focus:outline-none" id="toggle-password" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility" id="toggle-password-icon">visibility</span>
+</button>
+</div>
+<p class="hidden mt-1.5 font-body-sm text-body-sm text-error" id="password-error">
+              Please enter your password.
+            </p>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center justify-between pt-1">
+<label class="inline-flex items-center gap-2.5 cursor-pointer select-none" for="remember-me">
+<input class="w-4 h-4 rounded border-outline-variant bg-surface text-primary-container focus:ring-0 focus:ring-offset-0 cursor-pointer" id="remember-me" name="remember-me" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant">Remember me</span>
+</label>
+</div>
+<!-- Submit Button -->
+<div class="pt-2">
+<button class="w-full py-3 px-4 rounded-lg bg-primary-container text-on-primary font-body-md text-body-md font-medium hover:bg-primary active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed" id="submit-btn" type="submit">
+<svg class="hidden w-4 h-4 animate-spin-slow text-on-primary" fill="none" id="submit-spinner" viewbox="0 0 24 24">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2.5"></circle>
+<path class="opacity-90" d="M4 12a8 8 0 018-8v2.5A5.5 5.5 0 006.5 12H4z" fill="currentColor"></path>
+</svg>
+<span id="submit-label">Log In</span>
+</button>
+</div>
+</form>
+<!-- Sign Up Link -->
+<div class="mt-8 pt-6 border-t border-outline-variant text-center">
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Don't have an account?
+            <a class="text-on-surface font-medium underline underline-offset-4 decoration-outline-variant hover:decoration-on-surface transition-colors duration-200 ml-1" href="#signup">
+              Sign up
+            </a>
+</p>
+</div>
+</div>
+</section>
+</main>
+<script>
+    (function () {
+      const form = document.getElementById('login-form');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const emailError = document.getElementById('email-error');
+      const passwordError = document.getElementById('password-error');
+      const formErrorBanner = document.getElementById('form-error-banner');
+      const formErrorText = document.getElementById('form-error-text');
+      const togglePasswordBtn = document.getElementById('toggle-password');
+      const togglePasswordIcon = document.getElementById('toggle-password-icon');
+      const submitBtn = document.getElementById('submit-btn');
+      const submitSpinner = document.getElementById('submit-spinner');
+      const submitLabel = document.getElementById('submit-label');
+
+      // Password visibility toggle
+      togglePasswordBtn.addEventListener('click', function () {
+        const isPassword = passwordInput.getAttribute('type') === 'password';
+        passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+        togglePasswordBtn.setAttribute('aria-pressed', String(isPassword));
+        togglePasswordBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        togglePasswordIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+
+      function clearFieldError(input, errorEl) {
+        input.classList.remove('border-error');
+        input.classList.add('border-outline-variant');
+        errorEl.classList.add('hidden');
+      }
+
+      function showFieldError(input, errorEl) {
+        input.classList.remove('border-outline-variant');
+        input.classList.add('border-error');
+        errorEl.classList.remove('hidden');
+      }
+
+      emailInput.addEventListener('input', function () {
+        clearFieldError(emailInput, emailError);
+        formErrorBanner.classList.add('hidden');
+      });
+
+      passwordInput.addEventListener('input', function () {
+        clearFieldError(passwordInput, passwordError);
+        formErrorBanner.classList.add('hidden');
+      });
+
+      function setLoading(isLoading) {
+        submitBtn.disabled = isLoading;
+        if (isLoading) {
+          submitSpinner.classList.remove('hidden');
+          submitLabel.textContent = 'Logging in...';
+        } else {
+          submitSpinner.classList.add('hidden');
+          submitLabel.textContent = 'Log In';
+        }
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        formErrorBanner.classList.add('hidden');
+
+        const emailVal = emailInput.value.trim();
+        const passwordVal = passwordInput.value;
+        let hasError = false;
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailVal || !emailRegex.test(emailVal)) {
+          showFieldError(emailInput, emailError);
+          hasError = true;
+        }
+
+        if (!passwordVal) {
+          showFieldError(passwordInput, passwordError);
+          hasError = true;
+        }
+
+        if (hasError) {
+          return;
+        }
+
+        setLoading(true);
+
+        // Simulate authentication request
+        setTimeout(function () {
+          setLoading(false);
+          // Demonstrate invalid-credential error presentation for specific test input
+          if (emailVal.toLowerCase() === 'invalid@example.com' || passwordVal === 'wrong') {
+            formErrorText.textContent = 'The email or password you entered is incorrect. Please try again.';
+            formErrorBanner.classList.remove('hidden');
+          } else {
+            submitLabel.textContent = 'Welcome back';
+          }
+        }, 900);
+      });
+    })();
+  </script>
+</body></html>

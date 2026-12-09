@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings &amp; Profile — Make My Marriage</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#fbf9f4",
+            "tertiary-fixed": "#d6e7d8",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#dfc1a4",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#c3c8c3",
+            "on-surface": "#1b1c19",
+            "surface-variant": "#e4e2dd",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#dbdad5",
+            "background": "#fbf9f4",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f5f3ee",
+            "inverse-primary": "#c3c8c3",
+            "on-tertiary-fixed-variant": "#3b4a40",
+            "surface-container-highest": "#e4e2dd",
+            "inverse-on-surface": "#f2f1ec",
+            "on-primary-fixed-variant": "#434844",
+            "inverse-surface": "#30312e",
+            "on-background": "#1b1c19",
+            "on-surface-variant": "#444845",
+            "surface-bright": "#fbf9f4",
+            "outline": "#747874",
+            "primary-container": "#202522",
+            "outline-variant": "#c4c7c3",
+            "tertiary-fixed-dim": "#bacbbd",
+            "secondary-container": "#fcddbe",
+            "secondary": "#715a42",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#101f16",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#eae8e3",
+            "surface-tint": "#5a605c",
+            "on-secondary-fixed": "#281806",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#57432c",
+            "surface-container": "#f0eee9",
+            "on-secondary-container": "#776048",
+            "tertiary": "#041109",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#7f8f82",
+            "secondary-fixed": "#fcddbe",
+            "tertiary-container": "#19271e",
+            "on-primary-container": "#878c88",
+            "on-primary-fixed": "#181d1a",
+            "primary-fixed": "#dfe4df",
+            "primary": "#0b100d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "display-lg": ["DM Serif Display"],
+            "headline-sm": ["DM Serif Display"],
+            "headline-lg-mobile": ["DM Serif Display"],
+            "title-lg": ["Inter"],
+            "headline-md": ["DM Serif Display"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg-mobile": ["DM Serif Display"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["DM Serif Display"]
+          },
+          "fontSize": {
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-fixed">
+<div class="flex min-h-screen w-full">
+<!-- Left Sidebar (SideNavBar) -->
+<aside class="hidden md:flex flex-col justify-between h-screen sticky top-0 w-64 px-4 py-6 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shrink-0" id="sidebar">
+<div class="flex flex-col gap-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<img alt="Aditi &amp; Rahul wedding crest" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0" data-alt="A refined, minimalist wedding crest monogram featuring intertwined initials A and R in delicate muted bronze linework on a warm ivory paper background, framed by a subtle botanical olive branch motif in soft sage tones, editorial luxury stationery aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-3fa_BVfUbHahhKCnL4sYZB2EWNVJib5-XVMS1vlcvmLo5ZW82Us9NbCgS5MVJMehuzdN3BDLKcD1Dt5FhMCxR4kOSmyeulHkM7YmdXFeBfJxSYOT0vQUh11zxJ2Ekdoj6aKTLSH-_nX-VbrlmFLIzfcToZeUlT_5dwFDtxISUPYLQPx_T67KTY2Tp9kuu-ofNHRs_CcKDs_64aly78vUb9hBIFiIGF3Ih7QdaK8"/>
+<div class="flex flex-col min-w-0">
+<span class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary truncate">Make My Marriage</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant truncate">Aditi &amp; Rahul</span>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="event">event</span>
+<span>Events</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle">check_circle</span>
+<span>Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="group">group</span>
+<span>Guests</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="mail">mail</span>
+<span>Invitations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="manage_accounts">manage_accounts</span>
+<span>Members</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="storefront">storefront</span>
+<span>Vendors</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="payments">payments</span>
+<span>Expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="web">web</span>
+<span>Wedding Website</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="photo_library">photo_library</span>
+<span>Gallery</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="live_tv">live_tv</span>
+<span>Livestream</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="flex flex-col gap-1 pt-4 border-t border-outline-variant">
+<a aria-current="page" class="flex items-center gap-3 py-2 rounded-lg text-body-md font-body-md text-primary dark:text-inverse-primary font-medium border-l-2 border-primary dark:border-inverse-primary pl-3 bg-surface-container/60 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="person">person</span>
+<span>Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+<span>Log out</span>
+</a>
+</div>
+</aside>
+<!-- Main Column -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- Top Navigation Bar (TopNavBar) -->
+<header class="sticky top-0 z-20 flex justify-between items-center w-full px-4 md:px-8 h-16 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-3 min-w-0">
+<button aria-label="Open navigation" class="md:hidden p-2 -ml-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="menu">menu</span>
+</button>
+<span class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary truncate">Aditi &amp; Rahul • 18 February 2027</span>
+</div>
+<div class="flex items-center gap-3 md:gap-4">
+<!-- Search Bar on Right -->
+<div class="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg focus-within:border-secondary transition-colors duration-200 w-56 lg:w-64">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-transparent border-0 p-0 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0 focus:outline-none" placeholder="Search settings..." type="text"/>
+</div>
+<!-- Primary Action: Save Changes -->
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary text-body-md font-body-md font-medium hover:bg-primary transition-colors duration-200" id="save-changes-btn" type="button">
+<span>Save Changes</span>
+</button>
+<!-- Trailing Icon Action: Notifications -->
+<button aria-label="Notifications" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+</button>
+<!-- Profile Avatar -->
+<img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Editorial portrait of Aditi Verma, an Indian woman in her late twenties wearing a minimalist ivory linen blouse, warm natural window lighting, soft neutral stone background, serene and composed expression, luxury lifestyle photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEO6jjg5GGcB4WomI6sB5wCbXyqZdDJzKpdLwAuEyYa3e7JITLEeZ659h8yv3BhCdiL1A-AJc2TbrCE62Sx8B6nE_yCynkAIoabYopJ4GDSAkcLfvAtmW5kUWi123bYZ9p4nSU61Ut5aIoE5tnyCpzG6aR1PrZSSpBzlzu2-vxffxXmzix-_JQuYVIQ9HmrAdNViY15a3Uj9w4VsipKqMqNZ6pHh65LRAzEIDvZE8"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-[1280px] mx-auto px-4 md:px-8 py-8 md:py-10">
+<div class="max-w-3xl mx-auto flex flex-col gap-8">
+<!-- Editorial Page Header -->
+<div class="flex flex-col gap-2 pb-6 border-b border-outline-variant">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">Settings &amp; Profile</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage your personal account and wedding workspace details.</p>
+</div>
+<!-- Section 1: User Profile -->
+<section aria-labelledby="section-user-profile" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-8 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface" id="section-user-profile">User Profile</h2>
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Account Owner</span>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-outline-variant">
+<img alt="Aditi Verma avatar" class="w-16 h-16 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Editorial portrait of Aditi Verma, an Indian woman in her late twenties wearing a minimalist ivory linen blouse, warm natural window lighting, soft neutral stone background, serene and composed expression, luxury lifestyle photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ34ZxPNtQdcHRnyE5_RGzniBKuD8t-hH_-y8Y1T4NaJnhc8FzaRzfioLGpF3THA7J61aHyjWwBvsqxvNMaGULVsBm7sv2dr4CEiuUS6xbFyLzRSbdm8xQ6VARUdlQQdomCco1tZjuNOp-nAnt7TIdmz25wJtl-EYQ5ne9caLrSVZqmhLvL4bSVPPvkmyIsXR_tgFTC7VXjugK1WrKnUL_nCxyh4wLCIzIsQKV0Qo"/>
+<div class="flex flex-col gap-1">
+<span class="font-title-md text-title-md text-on-surface">Aditi Verma</span>
+<span class="font-body-md text-body-md text-on-surface-variant">aditi.verma@example.com</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="full-name">Full Name</label>
+<input class="w-full px-3.5 py-2.5 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-0 focus:outline-none transition-colors duration-200" id="full-name" type="text" value="Aditi Verma"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="email-address">Email</label>
+<input class="w-full px-3.5 py-2.5 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-0 focus:outline-none transition-colors duration-200" id="email-address" type="email" value="aditi.verma@example.com"/>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex flex-col gap-0.5">
+<span class="font-body-md text-body-md text-on-surface font-medium">Password</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Keep your personal account secure with a strong password.</span>
+</div>
+<a class="font-body-md text-body-md font-medium text-secondary hover:text-on-surface underline underline-offset-4 transition-colors duration-200 shrink-0" href="#">Change Password</a>
+</div>
+</section>
+<!-- Section 2: Wedding Workspace Details -->
+<section aria-labelledby="section-workspace-details" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-8 flex flex-col gap-6">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-md text-headline-md text-on-surface" id="section-workspace-details">Wedding Workspace Details</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">These details appear across your timeline, invitations, and shared guest views.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2 sm:col-span-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="workspace-name">Workspace Name</label>
+<input class="w-full px-3.5 py-2.5 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-0 focus:outline-none transition-colors duration-200" id="workspace-name" type="text" value="Aditi &amp; Rahul"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="wedding-date">Wedding Date</label>
+<input class="w-full px-3.5 py-2.5 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-0 focus:outline-none transition-colors duration-200" id="wedding-date" type="text" value="18 February 2027"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="wedding-location">Location</label>
+<input class="w-full px-3.5 py-2.5 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-0 focus:outline-none transition-colors duration-200" id="wedding-location" type="text" value="Udaipur, Rajasthan"/>
+</div>
+</div>
+</section>
+<!-- Section 3: Workspace Collaboration -->
+<section aria-labelledby="section-workspace-collaboration" class="bg-surface-container-low border border-outline-variant rounded-xl p-6 md:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-md text-headline-md text-on-surface" id="section-workspace-collaboration">Workspace Collaboration</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">4 members in workspace</p>
+</div>
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md font-medium hover:bg-surface-container-high transition-colors duration-200 self-start sm:self-auto shrink-0" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="manage_accounts">manage_accounts</span>
+<span>Manage Members</span>
+</a>
+</section>
+<!-- Section 4: Account Actions -->
+<section aria-labelledby="section-account-actions" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-md text-headline-md text-on-surface" id="section-account-actions">Account Actions</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sign out of your current session on this device.</p>
+</div>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-outline-variant bg-transparent text-on-surface font-body-md text-body-md font-medium hover:bg-surface-container-high transition-colors duration-200 self-start sm:self-auto shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="logout">logout</span>
+<span>Log out</span>
+</button>
+</section>
+</div>
+</main>
+</div>
+</div>
+<!-- Toast Feedback for Save Changes -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-primary-container text-on-primary border border-outline-variant shadow-sm font-body-md text-body-md" id="save-toast">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed" data-icon="check_circle">check_circle</span>
+<span>Changes saved</span>
+</div>
+<script>
+    const saveBtn = document.getElementById('save-changes-btn');
+    const saveToast = document.getElementById('save-toast');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const sidebar = document.getElementById('sidebar');
+
+    if (saveBtn && saveToast) {
+      saveBtn.addEventListener('click', () => {
+        saveToast.classList.remove('hidden');
+        saveToast.classList.add('flex');
+        setTimeout(() => {
+          saveToast.classList.add('hidden');
+          saveToast.classList.remove('flex');
+        }, 2500);
+      });
+    }
+
+    if (mobileMenuBtn && sidebar) {
+      mobileMenuBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('hidden');
+        sidebar.classList.toggle('fixed');
+        sidebar.classList.toggle('inset-y-0');
+        sidebar.classList.toggle('left-0');
+        sidebar.classList.toggle('z-40');
+      });
+    }
+  </script>
+</body></html>

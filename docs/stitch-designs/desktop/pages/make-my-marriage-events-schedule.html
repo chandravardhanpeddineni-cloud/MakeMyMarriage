@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wedding Events — Make My Marriage</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#fbf9f4",
+            "tertiary-fixed": "#d6e7d8",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#dfc1a4",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#c3c8c3",
+            "on-surface": "#1b1c19",
+            "surface-variant": "#e4e2dd",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#dbdad5",
+            "background": "#fbf9f4",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f5f3ee",
+            "inverse-primary": "#c3c8c3",
+            "on-tertiary-fixed-variant": "#3b4a40",
+            "surface-container-highest": "#e4e2dd",
+            "inverse-on-surface": "#f2f1ec",
+            "on-primary-fixed-variant": "#434844",
+            "inverse-surface": "#30312e",
+            "on-background": "#1b1c19",
+            "on-surface-variant": "#444845",
+            "surface-bright": "#fbf9f4",
+            "outline": "#747874",
+            "primary-container": "#202522",
+            "outline-variant": "#c4c7c3",
+            "tertiary-fixed-dim": "#bacbbd",
+            "secondary-container": "#fcddbe",
+            "secondary": "#715a42",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#101f16",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#eae8e3",
+            "surface-tint": "#5a605c",
+            "on-secondary-fixed": "#281806",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#57432c",
+            "surface-container": "#f0eee9",
+            "on-secondary-container": "#776048",
+            "tertiary": "#041109",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#7f8f82",
+            "secondary-fixed": "#fcddbe",
+            "tertiary-container": "#19271e",
+            "on-primary-container": "#878c88",
+            "on-primary-fixed": "#181d1a",
+            "primary-fixed": "#dfe4df",
+            "primary": "#0b100d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "display-lg": [
+              "DM Serif Display"
+            ],
+            "headline-sm": [
+              "DM Serif Display"
+            ],
+            "headline-lg-mobile": [
+              "DM Serif Display"
+            ],
+            "title-lg": [
+              "Inter"
+            ],
+            "headline-md": [
+              "DM Serif Display"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "title-md": [
+              "Inter"
+            ],
+            "display-lg-mobile": [
+              "DM Serif Display"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "DM Serif Display"
+            ]
+          },
+          "fontSize": {
+            "display-lg": [
+              "48px",
+              {
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "34px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "400"
+              }
+            ],
+            "title-lg": [
+              "18px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "500"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "500"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.05em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-fixed">
+<div class="flex h-screen overflow-hidden bg-surface">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col justify-between h-full w-64 px-4 py-6 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shrink-0">
+<div class="flex flex-col gap-6 overflow-y-auto">
+<!-- Header -->
+<div class="flex items-center gap-3 px-2">
+<img alt="Aditi &amp; Rahul wedding crest" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0" data-alt="A minimalist luxury wedding crest monogram featuring intertwined botanical olive leaves and delicate serif initials A and R in muted bronze foil on a warm ivory paper background, editorial print aesthetic, soft natural studio lighting, refined and timeless." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUZIB0LGnRGN-imUzMF5av3gvh6eS7y_nDSzWt9pq_fC208u7E0Li6Ki4-myr8nHwkA_2E-WXz2AMro-gCYsxFRqo548bHqt3oUMr1mhh6A0mr3pRHOKko_QK4mqLtHphEPN_i9B10WTcCr9oBGCXu76P2uRizDJ1Z8ZVMPibFFsVvgej3sf5r0oLy7MiQ4K8EuhWZiGqVeGNC6LLzZuxt8biwxmfVV9dvN9pCS3o"/>
+<div class="min-w-0">
+<div class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary truncate">Make My Marriage</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant truncate">Aditi &amp; Rahul</div>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2 pr-3 rounded-lg text-body-md font-body-md text-primary dark:text-inverse-primary font-medium border-l-2 border-primary dark:border-inverse-primary pl-3 bg-surface-container/60 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1, 'wght' 400;">event</span>
+<span>Events</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Guests</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+<span>Invitations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+<span>Members</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+<span>Vendors</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>Expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">web</span>
+<span>Wedding Website</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">photo_library</span>
+<span>Gallery</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">live_tv</span>
+<span>Livestream</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="pt-4 border-t border-outline-variant flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span>Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Log out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- TopNavBar -->
+<header class="docked full-width top-0 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-6 md:px-8 h-16 shrink-0">
+<div class="flex items-center gap-3 min-w-0">
+<button aria-label="Open menu" class="md:hidden p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary truncate">Aditi &amp; Rahul • 18 February 2027</h1>
+</div>
+<div class="flex items-center gap-4">
+<!-- Search Bar on Right -->
+<div class="relative hidden sm:block w-64">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-secondary focus:ring-0 transition-colors" id="eventSearch" placeholder="Search events or venues..." type="text"/>
+</div>
+<!-- Primary Action -->
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container text-on-primary text-body-md font-body-md font-medium hover:bg-primary transition-colors duration-200" id="openAddEventBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Event</span>
+</button>
+<!-- Notifications -->
+<button aria-label="Notifications" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary absolute top-2 right-2"></span>
+</button>
+<!-- User Profile Avatar -->
+<img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Editorial portrait of a stylish young South Asian woman in a cream linen blazer, warm natural window light, soft neutral ivory background, calm and confident expression, luxury minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkFDjudTUvgX2i_Aqtm5XEgY0XklPBFYp3V2UtRw9-Sa_kt8cYgRugAZeZqUaC7PId_uqnAUzD9Wztkl8uTZEnAsRHQ3BqixzLwS-esTcFZIXk2zShaXNKqleiVxI3IPsIZ3QpokCTgi_Z3ko1I6KN_dtLBhhfW49YzILDDoybZe4gSaFsWADvGNyga-nruMr3NSMK-xChbdToOXdSZsh6GPdL0l-EI1iZPa48yf4"/>
+</div>
+</header>
+<!-- Scrollable Main Canvas -->
+<main class="flex-1 overflow-y-auto bg-surface">
+<div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
+<!-- Editorial Page Header -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-outline-variant">
+<div class="max-w-2xl">
+<p class="font-label-sm text-label-sm uppercase tracking-widest text-secondary mb-2">Celebration Itinerary</p>
+<h2 class="font-headline-lg text-headline-lg text-primary">Wedding Events</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Your complete celebration schedule from Haldi to Reception.</p>
+</div>
+<!-- View Toggle -->
+<div aria-label="Event View Mode" class="inline-flex items-center p-1 bg-surface-container-low border border-outline-variant rounded-lg self-start lg:self-auto" role="tablist">
+<button aria-selected="true" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-body-sm font-body-sm font-medium bg-surface-container-lowest text-primary border border-outline-variant/60 transition-colors" id="listViewBtn" role="tab" type="button">
+<span class="material-symbols-outlined text-[16px]">view_agenda</span>
+<span>List View</span>
+</button>
+<button aria-selected="false" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-body-sm font-body-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors" id="calendarViewBtn" role="tab" type="button">
+<span class="material-symbols-outlined text-[16px]">calendar_month</span>
+<span>Calendar View</span>
+</button>
+</div>
+</div>
+<!-- Filter Bar -->
+<div class="flex flex-wrap items-center justify-between gap-4 py-5 border-b border-outline-variant">
+<div aria-label="Filter by wedding day" class="flex flex-wrap items-center gap-2" role="group">
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-primary-container text-on-primary transition-colors" data-filter="all" type="button">
+                All Celebrations (5)
+              </button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container transition-colors" data-filter="16 Feb 2027" type="button">
+                Day 1 • 16 Feb
+              </button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container transition-colors" data-filter="17 Feb 2027" type="button">
+                Day 2 • 17 Feb
+              </button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container transition-colors" data-filter="18 Feb 2027" type="button">
+                Day 3 • 18 Feb
+              </button>
+</div>
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-secondary">location_on</span>
+<span>Udaipur, Rajasthan</span>
+</div>
+</div>
+<!-- List View Container -->
+<section aria-label="Chronological Wedding Events" class="mt-8 space-y-5" id="listViewContainer">
+<!-- Event 1: Haldi Ceremony -->
+<article class="event-card group bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-7 transition-colors hover:border-secondary/60" data-date="16 Feb 2027" data-search="haldi ceremony courtyard garden udaipur">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Date & Time Column -->
+<div class="lg:col-span-3 flex lg:flex-col justify-between lg:justify-start gap-1.5 border-b lg:border-b-0 lg:border-r border-outline-variant pb-4 lg:pb-0 lg:pr-6">
+<div>
+<span class="inline-block px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm mb-2">Day 1</span>
+<div class="font-headline-sm text-headline-sm text-primary">16 Feb 2027</div>
+</div>
+<div class="flex items-center gap-1.5 text-body-md font-body-md text-on-surface-variant tabular-nums">
+<span class="material-symbols-outlined text-[17px] text-secondary">schedule</span>
+<span>10:00 AM – 1:00 PM</span>
+</div>
+</div>
+<!-- Event Details Column -->
+<div class="lg:col-span-6 space-y-2">
+<h3 class="font-headline-md text-headline-md text-primary">Haldi Ceremony</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    An intimate morning ritual of turmeric, marigold petals, and folk melodies celebrating new beginnings under the open sky.
+                  </p>
+</div>
+<!-- Venue & Actions Column -->
+<div class="lg:col-span-3 flex flex-col justify-between h-full gap-4 lg:pl-4">
+<div class="space-y-1">
+<div class="flex items-start gap-2 text-body-md font-body-md font-medium text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-secondary mt-0.5 shrink-0">location_on</span>
+<span>Courtyard Garden</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant pl-6">Udaipur, Rajasthan</p>
+</div>
+<div class="flex items-center justify-end gap-1 pt-2 lg:pt-0">
+<button aria-label="Edit Haldi Ceremony" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" title="Edit" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Delete Haldi Ceremony" class="p-2 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" title="Delete" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Event 2: Mehendi -->
+<article class="event-card group bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-7 transition-colors hover:border-secondary/60" data-date="16 Feb 2027" data-search="mehendi sandstone terrace udaipur">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<div class="lg:col-span-3 flex lg:flex-col justify-between lg:justify-start gap-1.5 border-b lg:border-b-0 lg:border-r border-outline-variant pb-4 lg:pb-0 lg:pr-6">
+<div>
+<span class="inline-block px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm mb-2">Day 1</span>
+<div class="font-headline-sm text-headline-sm text-primary">16 Feb 2027</div>
+</div>
+<div class="flex items-center gap-1.5 text-body-md font-body-md text-on-surface-variant tabular-nums">
+<span class="material-symbols-outlined text-[17px] text-secondary">schedule</span>
+<span>4:00 PM – 7:30 PM</span>
+</div>
+</div>
+<div class="lg:col-span-6 space-y-2">
+<h3 class="font-headline-md text-headline-md text-primary">Mehendi</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    A golden-hour afternoon of intricate henna artistry, artisanal chai, and acoustic sitar music overlooking the Aravalli hills.
+                  </p>
+</div>
+<div class="lg:col-span-3 flex flex-col justify-between h-full gap-4 lg:pl-4">
+<div class="space-y-1">
+<div class="flex items-start gap-2 text-body-md font-body-md font-medium text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-secondary mt-0.5 shrink-0">location_on</span>
+<span>Sandstone Terrace</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant pl-6">Udaipur, Rajasthan</p>
+</div>
+<div class="flex items-center justify-end gap-1 pt-2 lg:pt-0">
+<button aria-label="Edit Mehendi" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" title="Edit" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Delete Mehendi" class="p-2 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" title="Delete" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Event 3: Sangeet -->
+<article class="event-card group bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-7 transition-colors hover:border-secondary/60" data-date="17 Feb 2027" data-search="sangeet darbar hall udaipur">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<div class="lg:col-span-3 flex lg:flex-col justify-between lg:justify-start gap-1.5 border-b lg:border-b-0 lg:border-r border-outline-variant pb-4 lg:pb-0 lg:pr-6">
+<div>
+<span class="inline-block px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm mb-2">Day 2</span>
+<div class="font-headline-sm text-headline-sm text-primary">17 Feb 2027</div>
+</div>
+<div class="flex items-center gap-1.5 text-body-md font-body-md text-on-surface-variant tabular-nums">
+<span class="material-symbols-outlined text-[17px] text-secondary">schedule</span>
+<span>7:00 PM – 11:30 PM</span>
+</div>
+</div>
+<div class="lg:col-span-6 space-y-2">
+<h3 class="font-headline-md text-headline-md text-primary">Sangeet</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    An evening of choreographed family performances, candlelit dining, and celebratory music beneath the grand arches.
+                  </p>
+</div>
+<div class="lg:col-span-3 flex flex-col justify-between h-full gap-4 lg:pl-4">
+<div class="space-y-1">
+<div class="flex items-start gap-2 text-body-md font-body-md font-medium text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-secondary mt-0.5 shrink-0">location_on</span>
+<span>Darbar Hall</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant pl-6">Udaipur, Rajasthan</p>
+</div>
+<div class="flex items-center justify-end gap-1 pt-2 lg:pt-0">
+<button aria-label="Edit Sangeet" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" title="Edit" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Delete Sangeet" class="p-2 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" title="Delete" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Event 4: Wedding Ceremony -->
+<article class="event-card group bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-7 transition-colors hover:border-secondary/60" data-date="18 Feb 2027" data-search="wedding ceremony jagmandir courtyard udaipur">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<div class="lg:col-span-3 flex lg:flex-col justify-between lg:justify-start gap-1.5 border-b lg:border-b-0 lg:border-r border-outline-variant pb-4 lg:pb-0 lg:pr-6">
+<div>
+<span class="inline-block px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm mb-2">Day 3 • Main</span>
+<div class="font-headline-sm text-headline-sm text-primary">18 Feb 2027</div>
+</div>
+<div class="flex items-center gap-1.5 text-body-md font-body-md text-on-surface-variant tabular-nums">
+<span class="material-symbols-outlined text-[17px] text-secondary">schedule</span>
+<span>11:00 AM – 2:30 PM</span>
+</div>
+</div>
+<div class="lg:col-span-6 space-y-2">
+<h3 class="font-headline-md text-headline-md text-primary">Wedding Ceremony</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    The sacred pheras and varmala exchange beside the tranquil waters of Lake Pichola, followed by a traditional ceremonial lunch.
+                  </p>
+</div>
+<div class="lg:col-span-3 flex flex-col justify-between h-full gap-4 lg:pl-4">
+<div class="space-y-1">
+<div class="flex items-start gap-2 text-body-md font-body-md font-medium text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-secondary mt-0.5 shrink-0">location_on</span>
+<span>Jagmandir Courtyard</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant pl-6">Udaipur, Rajasthan</p>
+</div>
+<div class="flex items-center justify-end gap-1 pt-2 lg:pt-0">
+<button aria-label="Edit Wedding Ceremony" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" title="Edit" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Delete Wedding Ceremony" class="p-2 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" title="Delete" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Event 5: Reception -->
+<article class="event-card group bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-7 transition-colors hover:border-secondary/60" data-date="18 Feb 2027" data-search="reception lakeview pavilion udaipur">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<div class="lg:col-span-3 flex lg:flex-col justify-between lg:justify-start gap-1.5 border-b lg:border-b-0 lg:border-r border-outline-variant pb-4 lg:pb-0 lg:pr-6">
+<div>
+<span class="inline-block px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm mb-2">Day 3 • Finale</span>
+<div class="font-headline-sm text-headline-sm text-primary">18 Feb 2027</div>
+</div>
+<div class="flex items-center gap-1.5 text-body-md font-body-md text-on-surface-variant tabular-nums">
+<span class="material-symbols-outlined text-[17px] text-secondary">schedule</span>
+<span>8:00 PM – 11:30 PM</span>
+</div>
+</div>
+<div class="lg:col-span-6 space-y-2">
+<h3 class="font-headline-md text-headline-md text-primary">Reception</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    A black-tie formal dinner, champagne toasts, and live jazz ensemble to close the three-day celebration.
+                  </p>
+</div>
+<div class="lg:col-span-3 flex flex-col justify-between h-full gap-4 lg:pl-4">
+<div class="space-y-1">
+<div class="flex items-start gap-2 text-body-md font-body-md font-medium text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-secondary mt-0.5 shrink-0">location_on</span>
+<span>Lakeview Pavilion</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant pl-6">Udaipur, Rajasthan</p>
+</div>
+<div class="flex items-center justify-end gap-1 pt-2 lg:pt-0">
+<button aria-label="Edit Reception" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" title="Edit" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Delete Reception" class="p-2 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" title="Delete" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+</section>
+<!-- Calendar View Container (Hidden by default) -->
+<section aria-label="Calendar View" class="hidden mt-8" id="calendarViewContainer">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Day 1 Column -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 space-y-4">
+<div class="pb-3 border-b border-outline-variant">
+<span class="font-label-sm text-label-sm uppercase text-secondary">Tuesday</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">16 Feb 2027</h3>
+</div>
+<div class="space-y-3">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 space-y-1">
+<div class="text-label-sm font-label-sm text-secondary tabular-nums">10:00 AM – 1:00 PM</div>
+<div class="font-title-md text-title-md text-primary">Haldi Ceremony</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Courtyard Garden, Udaipur</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 space-y-1">
+<div class="text-label-sm font-label-sm text-secondary tabular-nums">4:00 PM – 7:30 PM</div>
+<div class="font-title-md text-title-md text-primary">Mehendi</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Sandstone Terrace, Udaipur</div>
+</div>
+</div>
+</div>
+<!-- Day 2 Column -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 space-y-4">
+<div class="pb-3 border-b border-outline-variant">
+<span class="font-label-sm text-label-sm uppercase text-secondary">Wednesday</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">17 Feb 2027</h3>
+</div>
+<div class="space-y-3">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 space-y-1">
+<div class="text-label-sm font-label-sm text-secondary tabular-nums">7:00 PM – 11:30 PM</div>
+<div class="font-title-md text-title-md text-primary">Sangeet</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Darbar Hall, Udaipur</div>
+</div>
+</div>
+</div>
+<!-- Day 3 Column -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 space-y-4">
+<div class="pb-3 border-b border-outline-variant">
+<span class="font-label-sm text-label-sm uppercase text-secondary">Thursday</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">18 Feb 2027</h3>
+</div>
+<div class="space-y-3">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 space-y-1">
+<div class="text-label-sm font-label-sm text-secondary tabular-nums">11:00 AM – 2:30 PM</div>
+<div class="font-title-md text-title-md text-primary">Wedding Ceremony</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Jagmandir Courtyard, Udaipur</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 space-y-1">
+<div class="text-label-sm font-label-sm text-secondary tabular-nums">8:00 PM – 11:30 PM</div>
+<div class="font-title-md text-title-md text-primary">Reception</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Lakeview Pavilion, Udaipur</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+<script>
+    (function () {
+      const listViewBtn = document.getElementById('listViewBtn');
+      const calendarViewBtn = document.getElementById('calendarViewBtn');
+      const listViewContainer = document.getElementById('listViewContainer');
+      const calendarViewContainer = document.getElementById('calendarViewContainer');
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const eventCards = document.querySelectorAll('.event-card');
+      const searchInput = document.getElementById('eventSearch');
+
+      let activeDateFilter = 'all';
+
+      function setView(mode) {
+        if (mode === 'list') {
+          listViewContainer.classList.remove('hidden');
+          calendarViewContainer.classList.add('hidden');
+          listViewBtn.classList.add('bg-surface-container-lowest', 'text-primary', 'border', 'border-outline-variant/60');
+          listViewBtn.classList.remove('text-on-surface-variant');
+          listViewBtn.setAttribute('aria-selected', 'true');
+
+          calendarViewBtn.classList.remove('bg-surface-container-lowest', 'text-primary', 'border', 'border-outline-variant/60');
+          calendarViewBtn.classList.add('text-on-surface-variant');
+          calendarViewBtn.setAttribute('aria-selected', 'false');
+        } else {
+          listViewContainer.classList.add('hidden');
+          calendarViewContainer.classList.remove('hidden');
+          calendarViewBtn.classList.add('bg-surface-container-lowest', 'text-primary', 'border', 'border-outline-variant/60');
+          calendarViewBtn.classList.remove('text-on-surface-variant');
+          calendarViewBtn.setAttribute('aria-selected', 'true');
+
+          listViewBtn.classList.remove('bg-surface-container-lowest', 'text-primary', 'border', 'border-outline-variant/60');
+          listViewBtn.classList.add('text-on-surface-variant');
+          listViewBtn.setAttribute('aria-selected', 'false');
+        }
+      }
+
+      function applyFilters() {
+        const query = (searchInput?.value || '').trim().toLowerCase();
+        eventCards.forEach(card => {
+          const cardDate = card.getAttribute('data-date');
+          const cardSearch = card.getAttribute('data-search') || '';
+          const matchesDate = activeDateFilter === 'all' || cardDate === activeDateFilter;
+          const matchesSearch = !query || cardSearch.includes(query);
+          card.style.display = matchesDate && matchesSearch ? '' : 'none';
+        });
+      }
+
+      listViewBtn.addEventListener('click', () => setView('list'));
+      calendarViewBtn.addEventListener('click', () => setView('calendar'));
+
+      filterPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          activeDateFilter = pill.getAttribute('data-filter');
+          filterPills.forEach(p => {
+            p.classList.remove('bg-primary-container', 'text-on-primary');
+            p.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-outline-variant');
+          });
+          pill.classList.add('bg-primary-container', 'text-on-primary');
+          pill.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-outline-variant');
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+    })();
+  </script>
+</body></html>

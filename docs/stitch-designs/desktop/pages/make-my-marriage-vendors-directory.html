@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vendors — Make My Marriage</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#fbf9f4",
+            "tertiary-fixed": "#d6e7d8",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#dfc1a4",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#c3c8c3",
+            "on-surface": "#1b1c19",
+            "surface-variant": "#e4e2dd",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#dbdad5",
+            "background": "#fbf9f4",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f5f3ee",
+            "inverse-primary": "#c3c8c3",
+            "on-tertiary-fixed-variant": "#3b4a40",
+            "surface-container-highest": "#e4e2dd",
+            "inverse-on-surface": "#f2f1ec",
+            "on-primary-fixed-variant": "#434844",
+            "inverse-surface": "#30312e",
+            "on-background": "#1b1c19",
+            "on-surface-variant": "#444845",
+            "surface-bright": "#fbf9f4",
+            "outline": "#747874",
+            "primary-container": "#202522",
+            "outline-variant": "#c4c7c3",
+            "tertiary-fixed-dim": "#bacbbd",
+            "secondary-container": "#fcddbe",
+            "secondary": "#715a42",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#101f16",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#eae8e3",
+            "surface-tint": "#5a605c",
+            "on-secondary-fixed": "#281806",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#57432c",
+            "surface-container": "#f0eee9",
+            "on-secondary-container": "#776048",
+            "tertiary": "#041109",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#7f8f82",
+            "secondary-fixed": "#fcddbe",
+            "tertiary-container": "#19271e",
+            "on-primary-container": "#878c88",
+            "on-primary-fixed": "#181d1a",
+            "primary-fixed": "#dfe4df",
+            "primary": "#0b100d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "display-lg": ["DM Serif Display"],
+            "headline-sm": ["DM Serif Display"],
+            "headline-lg-mobile": ["DM Serif Display"],
+            "title-lg": ["Inter"],
+            "headline-md": ["DM Serif Display"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg-mobile": ["DM Serif Display"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["DM Serif Display"]
+          },
+          "fontSize": {
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-fixed">
+<div class="flex min-h-screen">
+<!-- Left Sidebar (SideNavBar) -->
+<aside class="hidden lg:flex flex-col justify-between h-screen sticky top-0 w-64 px-4 py-6 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shrink-0">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<img alt="Aditi &amp; Rahul wedding crest" class="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0" data-alt="A refined, minimalist wedding crest monogram featuring intertwined initials A and R in muted bronze and deep charcoal on a warm ivory paper background, editorial luxury print style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBf4darqn1BlNtgMPiVIER-XdumJDLnut681jbrhH6MW4eeRXpvOD8s5G47luZv13xt2pEIaCXQ676QlzAxHfaNg2NLqDWCIPewQzD4XSq9mDfvG-KcN1krk9ZOdawrpaLYpqjzkpCNkLqW1yKlvPWIyaXe2iYhJy7ldB3nrGo6izq7dDrTWjp0t1xRwvs3vpnevouJXEpPyZ0ho-b2NMNXygMgi2eev6I12Rutwtc"/>
+<div class="min-w-0">
+<div class="font-headline-sm text-headline-sm text-primary dark:text-inverse-primary leading-tight truncate">Make My Marriage</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">Aditi &amp; Rahul</div>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Main Navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">event</span>
+<span>Events</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Guests</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+<span>Invitations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+<span>Members</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2 font-body-md text-body-md text-primary dark:text-inverse-primary font-medium border-l-2 border-primary dark:border-inverse-primary pl-3 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">storefront</span>
+<span>Vendors</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>Expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">web</span>
+<span>Wedding Website</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">photo_library</span>
+<span>Gallery</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">live_tv</span>
+<span>Livestream</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="pt-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span>Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Log out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 bg-surface dark:bg-inverse-surface flex justify-between items-center w-full px-4 sm:px-8 h-16">
+<div class="flex items-center gap-3 min-w-0">
+<button aria-label="Open menu" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-sm text-headline-sm text-primary dark:text-inverse-primary tracking-tight truncate">Aditi &amp; Rahul • 18 February 2027</span>
+</div>
+<div class="flex items-center gap-3 sm:gap-4">
+<!-- Search Bar on right -->
+<div class="relative hidden md:block w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary focus:ring-0 transition-colors" id="vendor-search" placeholder="Search vendors, locations..." type="search"/>
+</div>
+<!-- Primary Action -->
+<button class="inline-flex items-center gap-1.5 px-4 py-2 bg-primary-container text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary transition-colors duration-200 shrink-0" id="open-add-vendor-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Vendor</span>
+</button>
+<!-- Trailing Icon Action -->
+<button aria-label="Notifications" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<!-- Profile Avatar -->
+<img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Editorial portrait of a stylish South Asian couple smiling softly in natural warm sunlight, wearing understated ivory and sand linen attire, soft warm background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvUEE_VBiJLFLhl8R-jC_wny9bjXfNLP5NYzllbX7PU0qfJxl80qh2-Z25UL1BSSoDICj98GD6atzuig_gLuv8IyXLxKTzMuu9OEaWVIpIIlCswTZc4bYCSoLiEn1wEskHNYxATMKNq2sTSp2Z3LmcjzF0U3bnqBMkaVeXaOOJQiqbVWCJyEr-3ddArcB9_dcGRIEmSXymK_C5lREWkt_dikFfrPTEbsjjxs9qPYg"/>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 px-4 sm:px-8 py-8 max-w-[1280px] w-full mx-auto">
+<!-- Editorial Header -->
+<section class="mb-8">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Vendors</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Discover wedding vendors and keep your saved directory organized.</p>
+</section>
+<!-- Two Clearly Separated Tabs -->
+<div aria-label="Vendor directory views" class="flex items-center gap-8 border-b border-outline-variant mb-6" role="tablist">
+<button aria-selected="true" class="pb-3 font-title-md text-title-md text-primary border-b-2 border-primary transition-colors duration-200" id="tab-saved" role="tab" type="button">
+            Saved Vendors (<span id="saved-count">6</span>)
+          </button>
+<button aria-selected="false" class="pb-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface border-b-2 border-transparent transition-colors duration-200" id="tab-discover" role="tab" type="button">
+            Discover Vendors
+          </button>
+</div>
+<!-- Category Filter Pills -->
+<div aria-label="Filter vendors by category" class="flex flex-wrap items-center gap-2 mb-8" id="category-filters" role="group">
+<button class="filter-pill px-4 py-1.5 rounded-full font-label-md text-label-md bg-primary-container text-on-primary transition-colors duration-200" data-category="All" type="button">All</button>
+<button class="filter-pill px-4 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container transition-colors duration-200" data-category="Venues" type="button">Venues</button>
+<button class="filter-pill px-4 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container transition-colors duration-200" data-category="Photographers" type="button">Photographers</button>
+<button class="filter-pill px-4 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container transition-colors duration-200" data-category="Caterers" type="button">Caterers</button>
+<button class="filter-pill px-4 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container transition-colors duration-200" data-category="Makeup Artists" type="button">Makeup Artists</button>
+<button class="filter-pill px-4 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container transition-colors duration-200" data-category="Decorators" type="button">Decorators</button>
+</div>
+<!-- Saved Vendors Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" id="saved-vendors-panel">
+<!-- Card 1: Jagmandir Courtyard -->
+<article class="vendor-card bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between transition-colors duration-200 hover:border-outline" data-category="Venues" data-location="Udaipur, Rajasthan" data-name="Jagmandir Courtyard">
+<div>
+<div class="flex items-start justify-between gap-3 mb-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">Venues</span>
+<div class="flex items-center gap-1">
+<button aria-label="Edit Jagmandir Courtyard" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Remove Jagmandir Courtyard" class="remove-vendor-btn p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-1">Jagmandir Courtyard</h2>
+<p class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Udaipur, Rajasthan</span>
+</p>
+<div class="space-y-2 py-3 border-t border-b border-outline-variant font-body-sm text-body-sm text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">call</span>
+<span>+91 294 252 8000</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">mail</span>
+<span class="truncate">events@jagmandircourtyard.in</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">language</span>
+<span class="truncate">jagmandircourtyard.in</span>
+</div>
+</div>
+</div>
+<div class="mt-4">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Personal Notes</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-0 resize-none" rows="2">Shortlisted for the sunset Sangeet &amp; lakeside reception. Capacity 350 guests.</textarea>
+</div>
+</article>
+<!-- Card 2: Atelier Veda Studios -->
+<article class="vendor-card bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between transition-colors duration-200 hover:border-outline" data-category="Photographers" data-location="Udaipur, Rajasthan" data-name="Atelier Veda Studios">
+<div>
+<div class="flex items-start justify-between gap-3 mb-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-container text-on-secondary-fixed-variant">Photographers</span>
+<div class="flex items-center gap-1">
+<button aria-label="Edit Atelier Veda Studios" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Remove Atelier Veda Studios" class="remove-vendor-btn p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-1">Atelier Veda Studios</h2>
+<p class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Udaipur, Rajasthan</span>
+</p>
+<div class="space-y-2 py-3 border-t border-b border-outline-variant font-body-sm text-body-sm text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">call</span>
+<span>+91 98290 44120</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">mail</span>
+<span class="truncate">hello@atelierveda.com</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">language</span>
+<span class="truncate">atelierveda.com</span>
+</div>
+</div>
+</div>
+<div class="mt-4">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Personal Notes</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-0 resize-none" rows="2">Love their editorial film photography aesthetic. Schedule portfolio review call.</textarea>
+</div>
+</article>
+<!-- Card 3: Saffron & Spice Catering -->
+<article class="vendor-card bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between transition-colors duration-200 hover:border-outline" data-category="Caterers" data-location="Udaipur, Rajasthan" data-name="Saffron &amp; Spice Catering">
+<div>
+<div class="flex items-start justify-between gap-3 mb-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container-high text-on-surface">Caterers</span>
+<div class="flex items-center gap-1">
+<button aria-label="Edit Saffron &amp; Spice Catering" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Remove Saffron &amp; Spice Catering" class="remove-vendor-btn p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-1">Saffron &amp; Spice Catering</h2>
+<p class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Udaipur, Rajasthan</span>
+</p>
+<div class="space-y-2 py-3 border-t border-b border-outline-variant font-body-sm text-body-sm text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">call</span>
+<span>+91 98112 77340</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">mail</span>
+<span class="truncate">menus@saffronandspice.in</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">language</span>
+<span class="truncate">saffronandspice.in</span>
+</div>
+</div>
+</div>
+<div class="mt-4">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Personal Notes</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-0 resize-none" rows="2">Requested Rajasthani royal thali tasting and vegan dessert stations.</textarea>
+</div>
+</article>
+<!-- Card 4: Meera Bridal Artistry -->
+<article class="vendor-card bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between transition-colors duration-200 hover:border-outline" data-category="Makeup Artists" data-location="Udaipur, Rajasthan" data-name="Meera Bridal Artistry">
+<div>
+<div class="flex items-start justify-between gap-3 mb-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-container text-on-secondary-fixed-variant">Makeup Artists</span>
+<div class="flex items-center gap-1">
+<button aria-label="Edit Meera Bridal Artistry" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Remove Meera Bridal Artistry" class="remove-vendor-btn p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-1">Meera Bridal Artistry</h2>
+<p class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Udaipur, Rajasthan</span>
+</p>
+<div class="space-y-2 py-3 border-t border-b border-outline-variant font-body-sm text-body-sm text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">call</span>
+<span>+91 99280 51902</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">mail</span>
+<span class="truncate">meera@meerabridal.in</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">language</span>
+<span class="truncate">meerabridal.in</span>
+</div>
+</div>
+</div>
+<div class="mt-4">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Personal Notes</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-0 resize-none" rows="2">Confirmed availability for Feb 17–18. Trial session in December.</textarea>
+</div>
+</article>
+<!-- Card 5: Marigold & Moss Decor -->
+<article class="vendor-card bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between transition-colors duration-200 hover:border-outline" data-category="Decorators" data-location="Udaipur, Rajasthan" data-name="Marigold &amp; Moss Decor">
+<div>
+<div class="flex items-start justify-between gap-3 mb-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">Decorators</span>
+<div class="flex items-center gap-1">
+<button aria-label="Edit Marigold &amp; Moss Decor" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Remove Marigold &amp; Moss Decor" class="remove-vendor-btn p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-1">Marigold &amp; Moss Decor</h2>
+<p class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Udaipur, Rajasthan</span>
+</p>
+<div class="space-y-2 py-3 border-t border-b border-outline-variant font-body-sm text-body-sm text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">call</span>
+<span>+91 97845 33019</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">mail</span>
+<span class="truncate">studio@marigoldandmoss.com</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">language</span>
+<span class="truncate">marigoldandmoss.com</span>
+</div>
+</div>
+</div>
+<div class="mt-4">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Personal Notes</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-0 resize-none" rows="2">Mandap floral moodboard with ivory mogra, brass bells, and olive foliage.</textarea>
+</div>
+</article>
+<!-- Card 6: Taj Lake Palace -->
+<article class="vendor-card bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between transition-colors duration-200 hover:border-outline" data-category="Venues" data-location="Udaipur, Rajasthan" data-name="Taj Lake Palace">
+<div>
+<div class="flex items-start justify-between gap-3 mb-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">Venues</span>
+<div class="flex items-center gap-1">
+<button aria-label="Edit Taj Lake Palace" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Remove Taj Lake Palace" class="remove-vendor-btn p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-1">Taj Lake Palace</h2>
+<p class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Udaipur, Rajasthan</span>
+</p>
+<div class="space-y-2 py-3 border-t border-b border-outline-variant font-body-sm text-body-sm text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">call</span>
+<span>+91 294 242 8800</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">mail</span>
+<span class="truncate">weddings.lakepalace@tajhotels.com</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">language</span>
+<span class="truncate">tajhotels.com</span>
+</div>
+</div>
+</div>
+<div class="mt-4">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Personal Notes</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-0 resize-none" rows="2">Backup option for intimate family welcome dinner on Feb 16.</textarea>
+</div>
+</article>
+</section>
+<!-- Discover Vendors Panel (Hidden by default) -->
+<section class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" id="discover-vendors-panel">
+<article class="vendor-card bg-surface-container-low border border-outline-variant rounded-xl p-6 flex flex-col justify-between" data-category="Photographers" data-location="Mumbai, Maharashtra" data-name="House on the Clouds">
+<div>
+<div class="flex items-start justify-between gap-3 mb-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-container text-on-secondary-fixed-variant">Photographers</span>
+<button class="inline-flex items-center gap-1 px-3 py-1 rounded-lg font-label-sm text-label-sm bg-primary-container text-on-primary hover:bg-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">bookmark_add</span>
+<span>Save</span>
+</button>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-1">House on the Clouds</h2>
+<p class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Mumbai, Maharashtra</span>
+</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Fine-art wedding cinema and candid storytelling across destination venues in India.</p>
+</div>
+</article>
+<article class="vendor-card bg-surface-container-low border border-outline-variant rounded-xl p-6 flex flex-col justify-between" data-category="Decorators" data-location="New Delhi, Delhi" data-name="Devika Narain &amp; Company">
+<div>
+<div class="flex items-start justify-between gap-3 mb-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">Decorators</span>
+<button class="inline-flex items-center gap-1 px-3 py-1 rounded-lg font-label-sm text-label-sm bg-primary-container text-on-primary hover:bg-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">bookmark_add</span>
+<span>Save</span>
+</button>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-1">Devika Narain &amp; Company</h2>
+<p class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>New Delhi, Delhi</span>
+</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Bespoke architectural installations, sustainable florals, and heirloom textile styling.</p>
+</div>
+</article>
+<article class="vendor-card bg-surface-container-low border border-outline-variant rounded-xl p-6 flex flex-col justify-between" data-category="Caterers" data-location="Jaipur, Rajasthan" data-name="Kitchen Art Company">
+<div>
+<div class="flex items-start justify-between gap-3 mb-3">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container-high text-on-surface">Caterers</span>
+<button class="inline-flex items-center gap-1 px-3 py-1 rounded-lg font-label-sm text-label-sm bg-primary-container text-on-primary hover:bg-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">bookmark_add</span>
+<span>Save</span>
+</button>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-1">Kitchen Art Company</h2>
+<p class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Jaipur, Rajasthan</span>
+</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Curated regional Indian banquets paired with modern artisanal tasting menus.</p>
+</div>
+</article>
+</section>
+</main>
+</div>
+</div>
+<!-- Add Vendor Modal -->
+<div aria-labelledby="modal-title" aria-modal="true" class="hidden fixed inset-0 z-50 bg-primary/30 flex items-center justify-center p-4" id="add-vendor-modal" role="dialog">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl max-w-lg w-full p-6 shadow-lg">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md text-primary" id="modal-title">Add Vendor</h2>
+<button aria-label="Close modal" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" id="close-add-vendor-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="space-y-4" id="add-vendor-form">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Vendor Name</label>
+<input class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-0" placeholder="e.g., Udaipur Floral Atelier" required="" type="text"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Category</label>
+<select class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-0">
+<option>Venues</option>
+<option>Photographers</option>
+<option>Caterers</option>
+<option>Makeup Artists</option>
+<option>Decorators</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Location</label>
+<input class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-0" type="text" value="Udaipur, Rajasthan"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Phone</label>
+<input class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-0" placeholder="+91 98..." type="tel"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Email</label>
+<input class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-0" placeholder="contact@vendor.in" type="email"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Personal Notes</label>
+<textarea class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-0 resize-none" placeholder="Add notes about availability, style, or guest capacity..." rows="2"></textarea>
+</div>
+<div class="flex justify-end gap-3 pt-2">
+<button class="px-4 py-2 rounded-lg border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container transition-colors" id="cancel-add-vendor-btn" type="button">Cancel</button>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-colors" type="submit">Save to Directory</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    (function () {
+      const tabSaved = document.getElementById('tab-saved');
+      const tabDiscover = document.getElementById('tab-discover');
+      const savedPanel = document.getElementById('saved-vendors-panel');
+      const discoverPanel = document.getElementById('discover-vendors-panel');
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const searchInput = document.getElementById('vendor-search');
+      const modal = document.getElementById('add-vendor-modal');
+      const openModalBtn = document.getElementById('open-add-vendor-btn');
+      const closeModalBtn = document.getElementById('close-add-vendor-btn');
+      const cancelModalBtn = document.getElementById('cancel-add-vendor-btn');
+      const addVendorForm = document.getElementById('add-vendor-form');
+      const savedCountEl = document.getElementById('saved-count');
+
+      let activeCategory = 'All';
+
+      function setActiveTab(tab) {
+        if (tab === 'saved') {
+          tabSaved.classList.add('text-primary', 'border-primary');
+          tabSaved.classList.remove('text-on-surface-variant', 'border-transparent');
+          tabSaved.setAttribute('aria-selected', 'true');
+
+          tabDiscover.classList.remove('text-primary', 'border-primary');
+          tabDiscover.classList.add('text-on-surface-variant', 'border-transparent');
+          tabDiscover.setAttribute('aria-selected', 'false');
+
+          savedPanel.classList.remove('hidden');
+          discoverPanel.classList.add('hidden');
+        } else {
+          tabDiscover.classList.add('text-primary', 'border-primary');
+          tabDiscover.classList.remove('text-on-surface-variant', 'border-transparent');
+          tabDiscover.setAttribute('aria-selected', 'true');
+
+          tabSaved.classList.remove('text-primary', 'border-primary');
+          tabSaved.classList.add('text-on-surface-variant', 'border-transparent');
+          tabSaved.setAttribute('aria-selected', 'false');
+
+          discoverPanel.classList.remove('hidden');
+          savedPanel.classList.add('hidden');
+        }
+      }
+
+      tabSaved.addEventListener('click', () => setActiveTab('saved'));
+      tabDiscover.addEventListener('click', () => setActiveTab('discover'));
+
+      function applyFilters() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        document.querySelectorAll('.vendor-card').forEach(card => {
+          const cat = card.getAttribute('data-category');
+          const name = (card.getAttribute('data-name') || '').toLowerCase();
+          const loc = (card.getAttribute('data-location') || '').toLowerCase();
+          const matchesCat = activeCategory === 'All' || cat === activeCategory;
+          const matchesQuery = !query || name.includes(query) || loc.includes(query) || cat.toLowerCase().includes(query);
+          card.style.display = (matchesCat && matchesQuery) ? '' : 'none';
+        });
+      }
+
+      filterPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          activeCategory = pill.getAttribute('data-category');
+          filterPills.forEach(p => {
+            p.classList.remove('bg-primary-container', 'text-on-primary');
+            p.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-outline-variant');
+          });
+          pill.classList.add('bg-primary-container', 'text-on-primary');
+          pill.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-outline-variant');
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+
+      document.querySelectorAll('.remove-vendor-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.vendor-card');
+          if (card) {
+            card.remove();
+            const remaining = savedPanel.querySelectorAll('.vendor-card').length;
+            savedCountEl.textContent = remaining;
+          }
+        });
+      });
+
+      function toggleModal(show) {
+        modal.classList.toggle('hidden', !show);
+      }
+
+      openModalBtn.addEventListener('click', () => toggleModal(true));
+      closeModalBtn.addEventListener('click', () => toggleModal(false));
+      cancelModalBtn.addEventListener('click', () => toggleModal(false));
+      addVendorForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        toggleModal(false);
+        addVendorForm.reset();
+      });
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Workspace Members — Make My Marriage</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#fbf9f4",
+            "tertiary-fixed": "#d6e7d8",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#dfc1a4",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#c3c8c3",
+            "on-surface": "#1b1c19",
+            "surface-variant": "#e4e2dd",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#dbdad5",
+            "background": "#fbf9f4",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f5f3ee",
+            "inverse-primary": "#c3c8c3",
+            "on-tertiary-fixed-variant": "#3b4a40",
+            "surface-container-highest": "#e4e2dd",
+            "inverse-on-surface": "#f2f1ec",
+            "on-primary-fixed-variant": "#434844",
+            "inverse-surface": "#30312e",
+            "on-background": "#1b1c19",
+            "on-surface-variant": "#444845",
+            "surface-bright": "#fbf9f4",
+            "outline": "#747874",
+            "primary-container": "#202522",
+            "outline-variant": "#c4c7c3",
+            "tertiary-fixed-dim": "#bacbbd",
+            "secondary-container": "#fcddbe",
+            "secondary": "#715a42",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#101f16",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#eae8e3",
+            "surface-tint": "#5a605c",
+            "on-secondary-fixed": "#281806",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#57432c",
+            "surface-container": "#f0eee9",
+            "on-secondary-container": "#776048",
+            "tertiary": "#041109",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#7f8f82",
+            "secondary-fixed": "#fcddbe",
+            "tertiary-container": "#19271e",
+            "on-primary-container": "#878c88",
+            "on-primary-fixed": "#181d1a",
+            "primary-fixed": "#dfe4df",
+            "primary": "#0b100d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "display-lg": ["DM Serif Display"],
+            "headline-sm": ["DM Serif Display"],
+            "headline-lg-mobile": ["DM Serif Display"],
+            "title-lg": ["Inter"],
+            "headline-md": ["DM Serif Display"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg-mobile": ["DM Serif Display"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["DM Serif Display"]
+          },
+          "fontSize": {
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<div class="flex h-screen overflow-hidden">
+<!-- Left SideNavBar -->
+<aside class="hidden md:flex flex-col justify-between h-full w-64 px-4 py-6 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shrink-0">
+<div class="flex flex-col gap-6 overflow-y-auto pr-1">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="font-headline-sm text-headline-sm">M</span>
+</div>
+<div class="min-w-0">
+<div class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary truncate">Make My Marriage</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant truncate">Aditi &amp; Rahul</div>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Workspace navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span>Events</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+<span>Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Guests</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+<span>Invitations</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2 rounded-r-lg text-label-md font-label-md text-primary dark:text-inverse-primary font-medium border-l-2 border-primary dark:border-inverse-primary pl-3 bg-surface-container/60 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="manage_accounts">manage_accounts</span>
+<span>Members</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span>Vendors</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="web">web</span>
+<span>Wedding Website</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="photo_library">photo_library</span>
+<span>Gallery</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="live_tv">live_tv</span>
+<span>Livestream</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="flex flex-col gap-1 pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Log out</span>
+</a>
+</div>
+</aside>
+<!-- Main Column -->
+<div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-8 h-16 shrink-0">
+<div class="flex items-center gap-3 min-w-0">
+<button aria-label="Open navigation" class="md:hidden p-2 -ml-2 rounded-lg text-on-surface-variant hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary truncate">Aditi &amp; Rahul • 18 February 2027</h1>
+</div>
+<div class="flex items-center gap-4">
+<!-- Search Bar on Right -->
+<div class="hidden sm:flex items-center relative w-64">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none" data-icon="search">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary transition-colors" id="member-search" placeholder="Search members..." type="text"/>
+</div>
+<!-- Primary Action -->
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-md font-label-md hover:bg-tertiary-container transition-colors duration-200" id="open-invite-modal" type="button">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+<span>Invite Member</span>
+</button>
+<!-- Notifications -->
+<button aria-label="Notifications" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors duration-200 relative" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</button>
+<!-- Profile Avatar -->
+<img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="Editorial portrait of an Indian woman in her late twenties wearing a minimalist ivory linen blouse, warm natural window lighting, soft neutral studio background, serene and refined expression, luxury magazine aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvp4mv8LMdv3wV0_TCWCtHNx-lUBndNfZKUjDSbQsiVBLpw-fHvuD_aFbaSIVfO5KOf9hSiduPO8SG5e9QO6CCigU8ya-VONQ4VlBJu4E5ADIjvRK16rVEcOMZhKmUmdxUvxW61VOgUbncKHL19Wvitf8De1mrWPMyZqQLbuzT-tOhbFQMvpAUjSXbZZboLukRKg87FzMT3v2OOdUcfxhjtFHi8MLi9NCbo4BP95Q"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto px-6 md:px-8 py-8">
+<div class="max-w-5xl mx-auto flex flex-col gap-8">
+<!-- Editorial Header -->
+<section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div class="flex flex-col gap-2">
+<span class="text-label-sm font-label-sm text-secondary uppercase tracking-widest">Collaboration</span>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Workspace Members</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl">
+                Collaborate with family and close friends in one shared wedding workspace.
+              </p>
+</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant tabular-nums">
+<span id="member-count">4</span> members in workspace
+            </div>
+</section>
+<!-- Two-Role Explanation Banner -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined" data-icon="shield_person">shield_person</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="text-title-md font-title-md text-on-surface">Owner</div>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                  Full control over the wedding workspace, including member invitations, event schedules, and budget settings.
+                </p>
+</div>
+</div>
+<div class="flex items-start gap-3 md:border-l md:border-outline-variant md:pl-6">
+<div class="w-8 h-8 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="text-title-md font-title-md text-on-surface">Member</div>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                  Collaborates on assigned tasks, guest lists, vendor notes, and shared event timelines.
+                </p>
+</div>
+</div>
+</section>
+<!-- Clean Member List -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+<span class="text-label-md font-label-md text-on-surface-variant">All Members</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Role &amp; Status</span>
+</div>
+<div class="divide-y divide-outline-variant" id="member-list">
+<!-- Member 1: Aditi Verma -->
+<div class="member-row px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface-container-low/50 transition-colors" data-email="aditi.verma@example.com" data-name="aditi verma">
+<div class="flex items-center gap-4 min-w-0">
+<img alt="Aditi Verma" class="w-11 h-11 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Editorial portrait of Aditi Verma, a poised Indian bride-to-be in her late twenties wearing a cream silk kurta, warm natural daylight, soft ivory background, serene expression, luxury wedding magazine style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBJ2ixIJas0gYcBsjE8lpL4-pdMKvVK5shnJ1xpdAYdOdqw4jnK8II8362-3qR3n3oH8TvfbJiaUfwYHwMfQXy8UdM1jGH-ZTcdowDgq8OEcYYinReRQW3eU5fTD5JkzVhrxbizZeaSgFWCMLj1dtemufrAuu2hgtZ0IMQHwKWldS5Z0p9zqWOvlcxZyDmkyY7o0bXgC7PzkU_ikyXsFqP7dnT_M0R7RW0v1xEVo0"/>
+<div class="min-w-0">
+<div class="text-title-md font-title-md text-on-surface truncate">Aditi Verma</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant truncate">aditi.verma@example.com</div>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3 sm:justify-end">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-primary-container text-on-primary">
+                    Owner
+                  </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed-variant"></span>
+                    Active
+                  </span>
+<div class="w-36 text-right">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Workspace Creator</span>
+</div>
+</div>
+</div>
+<!-- Member 2: Rahul Kapoor -->
+<div class="member-row px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface-container-low/50 transition-colors" data-email="rahul.kapoor@example.com" data-name="rahul kapoor">
+<div class="flex items-center gap-4 min-w-0">
+<img alt="Rahul Kapoor" class="w-11 h-11 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Editorial portrait of Rahul Kapoor, an Indian groom-to-be in his late twenties wearing a tailored charcoal linen shirt, warm natural studio lighting, soft sand-toned background, calm and confident expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQnjhrtP69wBKBF6FR1d47h9gHCe0N8mFtBgMjTHYwSCRrMvOroNvrGUCNynx7dMzaSfVq9QsdH2ns9mB4DVI9rCqBqE3VP70G2ykatBC99Pa7voPU7dnKD70tCBus8uPrDTbx9oyfQ_kjV3dNUZ9Qd5YjRjLT1-DuGkRVtX1g_Pu4n8jMF9Ri1OLSutOa-bVV7wtUhonDiNmAPavgD6YaW4bQRE5P9ERupnDYJBI"/>
+<div class="min-w-0">
+<div class="text-title-md font-title-md text-on-surface truncate">Rahul Kapoor</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant truncate">rahul.kapoor@example.com</div>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3 sm:justify-end">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-primary-container text-on-primary">
+                    Owner
+                  </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed-variant"></span>
+                    Active
+                  </span>
+<div class="w-36 text-right">
+<button class="remove-member-btn text-label-md font-label-md text-on-surface-variant hover:text-error transition-colors" type="button">
+                      Remove
+                    </button>
+</div>
+</div>
+</div>
+<!-- Member 3: Meera Sharma -->
+<div class="member-row px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface-container-low/50 transition-colors" data-email="meera.sharma@example.com" data-name="meera sharma">
+<div class="flex items-center gap-4 min-w-0">
+<img alt="Meera Sharma" class="w-11 h-11 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Editorial portrait of Meera Sharma, a graceful Indian woman in her fifties wearing a muted bronze silk saree, soft natural window light, warm ivory backdrop, gentle welcoming smile, refined editorial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-fprD0HGFnDYs5eBMWW9CHJ1L0KFe_83S2vFO9yezsHKrxxcXtG6MwbOOTDX9321XbrgsfYwl0DzMp0qkRm5JhTA3PuVP_VzhpVu-S0b_EiPTvOXD_gqUuT7ubuL8yAz8h7O6vm1BwrAl9AJMabpmi0v1ohZvIVR0CWLRt7tbAXXdQmAZUf1PYa5nqqPQeOe1n12T2hIJ67MZ_IJj9PmmXA6UccQTDO0NRey-2rU"/>
+<div class="min-w-0">
+<div class="text-title-md font-title-md text-on-surface truncate">Meera Sharma</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant truncate">meera.sharma@example.com</div>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3 sm:justify-end">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface">
+                    Member
+                  </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed-variant"></span>
+                    Active
+                  </span>
+<div class="w-36 text-right">
+<button class="remove-member-btn text-label-md font-label-md text-on-surface-variant hover:text-error transition-colors" type="button">
+                      Remove
+                    </button>
+</div>
+</div>
+</div>
+<!-- Member 4: Vikram Kapoor -->
+<div class="member-row px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface-container-low/50 transition-colors" data-email="vikram.kapoor@example.com" data-name="vikram kapoor">
+<div class="flex items-center gap-4 min-w-0">
+<img alt="Vikram Kapoor" class="w-11 h-11 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Editorial portrait of Vikram Kapoor, an Indian man in his early thirties wearing a sand-colored linen jacket over a white shirt, soft natural daylight, neutral warm stone background, composed and friendly expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2ruGmQH8DQiyijaTw7WKEkiNbt5j0aLkQSbMho0jcLmVFicGhpHR-ECEVhF2CFtA-mPeaDaBO2ZN9EBIV7TWv4ZX0bbrFalwJJHajOokukwjz9kCBGo2SxJLoCdcC60GXXjaIKlkX70OLUziQHn8HxJgTsPZ-EfAA4MG8Zd3zNbTizwabdmD7cZEWimBFVJo3RUbLqgj4I0-imyd14Ai3OWUdup6eZwrZWDAvqD4"/>
+<div class="min-w-0">
+<div class="text-title-md font-title-md text-on-surface truncate">Vikram Kapoor</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant truncate">vikram.kapoor@example.com</div>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3 sm:justify-end">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface">
+                    Member
+                  </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary-container text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Invited
+                  </span>
+<div class="flex items-center gap-3 sm:justify-end">
+<button class="copy-invite-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant text-label-md font-label-md text-on-surface hover:bg-surface-container transition-colors" data-link="https://makemymarriage.app/invite/aditi-rahul-9482" type="button">
+<span class="material-symbols-outlined" data-icon="link">link</span>
+<span>Copy Invitation Link</span>
+</button>
+<button class="remove-member-btn text-label-md font-label-md text-on-surface-variant hover:text-error transition-colors" type="button">
+                      Remove
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+<!-- Invite Member Modal -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-primary/30 backdrop-blur-[2px] p-4" id="invite-modal">
+<div class="bg-surface border border-outline-variant rounded-xl w-full max-w-md p-6 shadow-lg flex flex-col gap-5">
+<div class="flex items-start justify-between">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Invite Member</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Send a workspace invitation to family or friends.</p>
+</div>
+<button aria-label="Close modal" class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container" id="close-invite-modal" type="button">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<form class="flex flex-col gap-4" id="invite-form">
+<div class="flex flex-col gap-1.5">
+<label class="text-label-md font-label-md text-on-surface" for="invite-name">Full Name</label>
+<input class="px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-secondary" id="invite-name" placeholder="e.g. Rohan Verma" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-label-md font-label-md text-on-surface" for="invite-email">Email Address</label>
+<input class="px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-secondary" id="invite-email" placeholder="rohan.verma@example.com" required="" type="email"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-label-md font-label-md text-on-surface" for="invite-role">Role</label>
+<select class="px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-secondary" id="invite-role">
+<option value="Member">Member</option>
+<option value="Owner">Owner</option>
+</select>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2 rounded-lg border border-outline-variant text-label-md font-label-md text-on-surface hover:bg-surface-container transition-colors" id="cancel-invite-modal" type="button">
+            Cancel
+          </button>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-md font-label-md hover:bg-tertiary-container transition-colors" type="submit">
+            Send Invitation
+          </button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    (function () {
+      const searchInput = document.getElementById('member-search');
+      const memberList = document.getElementById('member-list');
+      const memberCount = document.getElementById('member-count');
+      const inviteModal = document.getElementById('invite-modal');
+      const openModalBtn = document.getElementById('open-invite-modal');
+      const closeModalBtn = document.getElementById('close-invite-modal');
+      const cancelModalBtn = document.getElementById('cancel-invite-modal');
+      const inviteForm = document.getElementById('invite-form');
+
+      function updateCount() {
+        const visibleRows = memberList.querySelectorAll('.member-row:not(.hidden)');
+        memberCount.textContent = visibleRows.length;
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function (e) {
+          const query = e.target.value.trim().toLowerCase();
+          memberList.querySelectorAll('.member-row').forEach(function (row) {
+            const name = row.getAttribute('data-name') || '';
+            const email = row.getAttribute('data-email') || '';
+            if (name.includes(query) || email.includes(query)) {
+              row.classList.remove('hidden');
+            } else {
+              row.classList.add('hidden');
+            }
+          });
+          updateCount();
+        });
+      }
+
+      memberList.addEventListener('click', function (e) {
+        const copyBtn = e.target.closest('.copy-invite-btn');
+        if (copyBtn) {
+          const link = copyBtn.getAttribute('data-link');
+          if (navigator.clipboard && link) {
+            navigator.clipboard.writeText(link).catch(function () {});
+          }
+          const label = copyBtn.querySelector('span:last-child');
+          const originalText = label.textContent;
+          label.textContent = 'Copied!';
+          setTimeout(function () {
+            label.textContent = originalText;
+          }, 2000);
+          return;
+        }
+
+        const removeBtn = e.target.closest('.remove-member-btn');
+        if (removeBtn) {
+          const row = removeBtn.closest('.member-row');
+          if (row) {
+            row.remove();
+            updateCount();
+          }
+        }
+      });
+
+      function toggleModal(show) {
+        if (show) {
+          inviteModal.classList.remove('hidden');
+        } else {
+          inviteModal.classList.add('hidden');
+        }
+      }
+
+      openModalBtn.addEventListener('click', function () { toggleModal(true); });
+      closeModalBtn.addEventListener('click', function () { toggleModal(false); });
+      cancelModalBtn.addEventListener('click', function () { toggleModal(false); });
+
+      inviteForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('invite-name').value.trim();
+        const email = document.getElementById('invite-email').value.trim();
+        const role = document.getElementById('invite-role').value;
+        if (!name || !email) return;
+
+        const roleBadgeClass = role === 'Owner'
+          ? 'bg-primary-container text-on-primary'
+          : 'bg-surface-container-high text-on-surface';
+
+        const row = document.createElement('div');
+        row.className = 'member-row px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface-container-low/50 transition-colors';
+        row.setAttribute('data-name', name.toLowerCase());
+        row.setAttribute('data-email', email.toLowerCase());
+        row.innerHTML = `
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-11 h-11 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-title-md font-title-md text-on-surface shrink-0">
+              ${name.charAt(0).toUpperCase()}
+            </div>
+            <div class="min-w-0">
+              <div class="text-title-md font-title-md text-on-surface truncate">${name}</div>
+              <div class="text-body-sm font-body-sm text-on-surface-variant truncate">${email}</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 sm:justify-end">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm ${roleBadgeClass}">
+              ${role}
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary-container text-on-secondary-container">
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              Invited
+            </span>
+            <div class="flex items-center gap-3 sm:justify-end">
+              <button type="button" class="copy-invite-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant text-label-md font-label-md text-on-surface hover:bg-surface-container transition-colors" data-link="https://makemymarriage.app/invite/aditi-rahul-new">
+                <span class="material-symbols-outlined" data-icon="link">link</span>
+                <span>Copy Invitation Link</span>
+              </button>
+              <button type="button" class="remove-member-btn text-label-md font-label-md text-on-surface-variant hover:text-error transition-colors">
+                Remove
+              </button>
+            </div>
+          </div>
+        `;
+        memberList.appendChild(row);
+        updateCount();
+        inviteForm.reset();
+        toggleModal(false);
+      });
+    })();
+  </script>
+</body></html>

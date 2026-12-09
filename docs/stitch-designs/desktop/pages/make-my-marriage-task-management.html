@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Planning Tasks — Make My Marriage</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#fbf9f4",
+            "tertiary-fixed": "#d6e7d8",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#dfc1a4",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#c3c8c3",
+            "on-surface": "#1b1c19",
+            "surface-variant": "#e4e2dd",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#dbdad5",
+            "background": "#fbf9f4",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f5f3ee",
+            "inverse-primary": "#c3c8c3",
+            "on-tertiary-fixed-variant": "#3b4a40",
+            "surface-container-highest": "#e4e2dd",
+            "inverse-on-surface": "#f2f1ec",
+            "on-primary-fixed-variant": "#434844",
+            "inverse-surface": "#30312e",
+            "on-background": "#1b1c19",
+            "on-surface-variant": "#444845",
+            "surface-bright": "#fbf9f4",
+            "outline": "#747874",
+            "primary-container": "#202522",
+            "outline-variant": "#c4c7c3",
+            "tertiary-fixed-dim": "#bacbbd",
+            "secondary-container": "#fcddbe",
+            "secondary": "#715a42",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#101f16",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#eae8e3",
+            "surface-tint": "#5a605c",
+            "on-secondary-fixed": "#281806",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#57432c",
+            "surface-container": "#f0eee9",
+            "on-secondary-container": "#776048",
+            "tertiary": "#041109",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#7f8f82",
+            "secondary-fixed": "#fcddbe",
+            "tertiary-container": "#19271e",
+            "on-primary-container": "#878c88",
+            "on-primary-fixed": "#181d1a",
+            "primary-fixed": "#dfe4df",
+            "primary": "#0b100d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "display-lg": ["DM Serif Display"],
+            "headline-sm": ["DM Serif Display"],
+            "headline-lg-mobile": ["DM Serif Display"],
+            "title-lg": ["Inter"],
+            "headline-md": ["DM Serif Display"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg-mobile": ["DM Serif Display"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["DM Serif Display"]
+          },
+          "fontSize": {
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<div class="flex h-screen overflow-hidden">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden md:flex flex-col justify-between h-full w-64 px-4 py-6 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shrink-0" id="sidebar">
+<div class="flex flex-col gap-6 overflow-y-auto pr-1">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="font-headline-sm text-headline-sm">A&amp;R</span>
+</div>
+<div class="min-w-0">
+<div class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary truncate">Make My Marriage</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant truncate">Aditi &amp; Rahul</div>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">event</span>
+<span>Events</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2 rounded-lg text-label-md font-label-md text-primary dark:text-inverse-primary font-medium border-l-2 border-primary dark:border-inverse-primary pl-3 bg-surface-container/60 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Guests</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+<span>Invitations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+<span>Members</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+<span>Vendors</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>Expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">web</span>
+<span>Wedding Website</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">photo_library</span>
+<span>Gallery</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">live_tv</span>
+<span>Livestream</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="flex flex-col gap-1 pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span>Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Log out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Column -->
+<div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-6 md:px-8 h-16 bg-surface dark:bg-inverse-surface shrink-0">
+<div class="flex items-center gap-3 min-w-0">
+<button aria-label="Open navigation" class="md:hidden p-2 -ml-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary font-bold tracking-tight truncate">
+            Aditi &amp; Rahul • 18 February 2027
+          </span>
+</div>
+<div class="flex items-center gap-3 md:gap-4">
+<!-- Search Bar -->
+<div class="relative hidden sm:block w-56 lg:w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary focus:ring-0 transition-colors" id="task-search" placeholder="Search tasks..." type="text"/>
+</div>
+<!-- Primary Action -->
+<button class="inline-flex items-center gap-1.5 px-4 py-2 bg-primary-container text-on-primary rounded-lg text-body-md font-body-md font-medium hover:bg-tertiary-container transition-colors duration-200" id="open-add-modal-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Task</span>
+</button>
+<!-- Notifications -->
+<button aria-label="Notifications" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<!-- User Avatar -->
+<img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Editorial portrait of a smiling South Asian bride-to-be in minimal ivory linen attire, soft natural daylight, warm cream background, refined luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFKDh3UgtaAZovChrtbMdjTZ4fBqsMDm2fMSUy1AT1A4gZqlnN9BnhvnUJE__dWh88AfMdr_1dxF3kZANN8novTJEHesT11q5FAhZKlka4lDtzm8_BHaSpHMfoUVcT3BnxVofVqSS7-vIKXpffBsLazkY9f5hAKJtWdcuOcfH7Ivc1zcS8IM7_HTZsDvc0IO2_l6t71aBN0HQ1gLLcOJFD-4_0Zq3PcLZRZ5LW9dg"/>
+</div>
+</header>
+<!-- Scrollable Workspace Canvas -->
+<main class="flex-1 overflow-y-auto px-6 md:px-8 py-8">
+<div class="max-w-[1280px] mx-auto space-y-8">
+<!-- Editorial Header -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary">
+                Planning Tasks
+              </h1>
+<p class="mt-1.5 font-body-lg text-body-lg text-on-surface-variant">
+                Keep every responsibility organized across your wedding workspace.
+              </p>
+</div>
+</section>
+<!-- Filter Tabs & Mobile Search -->
+<section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline-variant pb-3">
+<div aria-label="Task status filters" class="flex items-center gap-2 overflow-x-auto" role="tablist">
+<button aria-selected="true" class="filter-tab px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-primary-container text-on-primary transition-colors duration-200 whitespace-nowrap" data-filter="all" role="tab" type="button">
+                All Tasks (18)
+              </button>
+<button aria-selected="false" class="filter-tab px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200 whitespace-nowrap" data-filter="pending" role="tab" type="button">
+                Pending (6)
+              </button>
+<button aria-selected="false" class="filter-tab px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200 whitespace-nowrap" data-filter="completed" role="tab" type="button">
+                Completed (12)
+              </button>
+</div>
+<div class="relative sm:hidden">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary focus:ring-0" id="task-search-mobile" placeholder="Search tasks..." type="text"/>
+</div>
+</section>
+<!-- Checklist / Table Interface -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<!-- Table Header (Desktop) -->
+<div class="hidden md:grid md:grid-cols-12 gap-4 px-6 py-3.5 bg-surface-container-low border-b border-outline-variant text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">
+<div class="col-span-5">Task</div>
+<div class="col-span-2">Event</div>
+<div class="col-span-2">Due Date</div>
+<div class="col-span-2">Assigned To</div>
+<div class="col-span-1 text-right">Actions</div>
+</div>
+<!-- Task Rows Container -->
+<div class="divide-y divide-outline-variant" id="task-list">
+<!-- Rows rendered by JS -->
+</div>
+<!-- Empty State -->
+<div class="hidden py-14 px-6 text-center" id="empty-state">
+<span class="material-symbols-outlined text-on-surface-variant text-[32px] mb-2">task_alt</span>
+<p class="font-title-md text-title-md text-primary">No matching tasks</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Try adjusting your search or filter selection.</p>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+<!-- Add / Edit Task Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-primary/30 p-4" id="task-modal">
+<div class="w-full max-w-md bg-surface border border-outline-variant rounded-xl p-6 shadow-lg">
+<div class="flex items-center justify-between mb-5">
+<h2 class="font-headline-md text-headline-md text-primary" id="modal-title">Add Task</h2>
+<button aria-label="Close modal" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" id="close-modal-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="space-y-4" id="task-form">
+<input id="edit-task-id" type="hidden"/>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="task-title-input">Task Title</label>
+<input class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-0" id="task-title-input" placeholder="e.g., Confirm floral centerpiece samples" required="" type="text"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="task-event-input">Associated Event</label>
+<select class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-0" id="task-event-input">
+<option value="Wedding Ceremony">Wedding Ceremony</option>
+<option value="Sangeet">Sangeet</option>
+<option value="Haldi &amp; Mehendi">Haldi &amp; Mehendi</option>
+<option value="Reception">Reception</option>
+<option value="General">General</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="task-due-input">Due Date</label>
+<input class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-0" id="task-due-input" placeholder="e.g., 15 Nov 2026" required="" type="text"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="task-member-input">Assigned Workspace Member</label>
+<select class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-0" id="task-member-input">
+<option value="Aditi">Aditi</option>
+<option value="Rahul">Rahul</option>
+<option value="Meera Sharma">Meera Sharma</option>
+</select>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2 border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface hover:bg-surface-container transition-colors" id="cancel-modal-btn" type="button">
+            Cancel
+          </button>
+<button class="px-4 py-2 bg-primary-container text-on-primary rounded-lg text-body-md font-body-md font-medium hover:bg-tertiary-container transition-colors" type="submit">
+            Save Task
+          </button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    const tasksData = [
+      { id: 1, title: "Finalize wedding venue", event: "Wedding Ceremony", dueDate: "12 Oct 2026", member: "Aditi", completed: false },
+      { id: 2, title: "Confirm photographer", event: "General", dueDate: "20 Oct 2026", member: "Rahul", completed: false },
+      { id: 3, title: "Review digital invitations", event: "General", dueDate: "02 Nov 2026", member: "Aditi", completed: true },
+      { id: 4, title: "Finalize guest list", event: "Wedding Ceremony", dueDate: "15 Nov 2026", member: "Meera Sharma", completed: false },
+      { id: 5, title: "Coordinate decoration", event: "Sangeet", dueDate: "28 Nov 2026", member: "Meera Sharma", completed: false },
+      { id: 6, title: "Book airport transfers", event: "General", dueDate: "10 Dec 2026", member: "Rahul", completed: false },
+      { id: 7, title: "Approve Sangeet DJ playlist", event: "Sangeet", dueDate: "18 Dec 2026", member: "Rahul", completed: true },
+      { id: 8, title: "Schedule bridal trousseau fitting", event: "Wedding Ceremony", dueDate: "05 Jan 2027", member: "Aditi", completed: false },
+      { id: 9, title: "Confirm catering tasting menu", event: "Reception", dueDate: "14 Jan 2027", member: "Meera Sharma", completed: true },
+      { id: 10, title: "Order welcome hampers for guests", event: "General", dueDate: "22 Jan 2027", member: "Aditi", completed: true }
+    ];
+
+    let currentFilter = "all";
+    let searchQuery = "";
+
+    const taskListEl = document.getElementById("task-list");
+    const emptyStateEl = document.getElementById("empty-state");
+    const filterTabs = document.querySelectorAll(".filter-tab");
+    const searchInputDesktop = document.getElementById("task-search");
+    const searchInputMobile = document.getElementById("task-search-mobile");
+
+    const modalEl = document.getElementById("task-modal");
+    const modalTitleEl = document.getElementById("modal-title");
+    const taskForm = document.getElementById("task-form");
+    const editTaskIdInput = document.getElementById("edit-task-id");
+    const taskTitleInput = document.getElementById("task-title-input");
+    const taskEventInput = document.getElementById("task-event-input");
+    const taskDueInput = document.getElementById("task-due-input");
+    const taskMemberInput = document.getElementById("task-member-input");
+
+    function getMemberInitials(name) {
+      return name.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase();
+    }
+
+    function renderTasks() {
+      const filtered = tasksData.filter(task => {
+        const matchesFilter =
+          currentFilter === "all" ||
+          (currentFilter === "pending" && !task.completed) ||
+          (currentFilter === "completed" && task.completed);
+        const matchesSearch =
+          task.title.toLowerCase().includes(searchQuery) ||
+          task.event.toLowerCase().includes(searchQuery) ||
+          task.member.toLowerCase().includes(searchQuery);
+        return matchesFilter && matchesSearch;
+      });
+
+      taskListEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        emptyStateEl.classList.remove("hidden");
+        return;
+      }
+      emptyStateEl.classList.add("hidden");
+
+      filtered.forEach(task => {
+        const row = document.createElement("div");
+        row.className = "grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-start md:items-center px-6 py-4 hover:bg-surface-container-low/60 transition-colors duration-150";
+
+        const badgeClass = task.completed
+          ? "bg-tertiary-fixed text-on-tertiary-fixed-variant"
+          : "bg-surface-container text-on-surface-variant";
+
+        row.innerHTML = `
+          <div class="md:col-span-5 flex items-center gap-3.5 min-w-0">
+            <button
+              type="button"
+              onclick="toggleTask(${task.id})"
+              aria-label="Mark ${task.title} as ${task.completed ? 'pending' : 'completed'}"
+              class="w-5 h-5 rounded border flex items-center justify-center shrink-0 transition-colors duration-150 ${
+                task.completed
+                  ? "bg-on-tertiary-fixed-variant border-on-tertiary-fixed-variant text-on-primary"
+                  : "bg-surface-container-lowest border-outline-variant hover:border-secondary"
+              }"
+            >
+              ${task.completed ? '<span class="material-symbols-outlined text-[15px]">check</span>' : ''}
+            </button>
+            <span class="font-body-md text-body-md truncate ${
+              task.completed ? "line-through text-on-surface-variant" : "text-primary font-medium"
+            }">
+              ${task.title}
+            </span>
+          </div>
+
+          <div class="md:col-span-2 flex items-center">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm ${badgeClass}">
+              ${task.event}
+            </span>
+          </div>
+
+          <div class="md:col-span-2 font-body-md text-body-md text-on-surface-variant tabular-nums">
+            ${task.dueDate}
+          </div>
+
+          <div class="md:col-span-2 flex items-center gap-2 min-w-0">
+            <span class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm flex items-center justify-center shrink-0">
+              ${getMemberInitials(task.member)}
+            </span>
+            <span class="font-body-md text-body-md text-on-surface truncate">${task.member}</span>
+          </div>
+
+          <div class="md:col-span-1 flex items-center justify-end gap-1">
+            <button
+              type="button"
+              onclick="openEditModal(${task.id})"
+              class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors"
+              aria-label="Edit task"
+            >
+              <span class="material-symbols-outlined text-[18px]">edit</span>
+            </button>
+            <button
+              type="button"
+              onclick="deleteTask(${task.id})"
+              class="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors"
+              aria-label="Delete task"
+            >
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+            </button>
+          </div>
+        `;
+        taskListEl.appendChild(row);
+      });
+    }
+
+    window.toggleTask = function(id) {
+      const task = tasksData.find(t => t.id === id);
+      if (task) {
+        task.completed = !task.completed;
+        renderTasks();
+      }
+    };
+
+    window.deleteTask = function(id) {
+      const idx = tasksData.findIndex(t => t.id === id);
+      if (idx !== -1) {
+        tasksData.splice(idx, 1);
+        renderTasks();
+      }
+    };
+
+    window.openEditModal = function(id) {
+      const task = tasksData.find(t => t.id === id);
+      if (!task) return;
+      modalTitleEl.textContent = "Edit Task";
+      editTaskIdInput.value = task.id;
+      taskTitleInput.value = task.title;
+      taskEventInput.value = task.event;
+      taskDueInput.value = task.dueDate;
+      taskMemberInput.value = task.member;
+      modalEl.classList.remove("hidden");
+      modalEl.classList.add("flex");
+    };
+
+    function openAddModal() {
+      modalTitleEl.textContent = "Add Task";
+      editTaskIdInput.value = "";
+      taskForm.reset();
+      modalEl.classList.remove("hidden");
+      modalEl.classList.add("flex");
+    }
+
+    function closeModal() {
+      modalEl.classList.add("hidden");
+      modalEl.classList.remove("flex");
+    }
+
+    document.getElementById("open-add-modal-btn").addEventListener("click", openAddModal);
+    document.getElementById("close-modal-btn").addEventListener("click", closeModal);
+    document.getElementById("cancel-modal-btn").addEventListener("click", closeModal);
+
+    taskForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const id = editTaskIdInput.value;
+      if (id) {
+        const task = tasksData.find(t => t.id === Number(id));
+        if (task) {
+          task.title = taskTitleInput.value.trim();
+          task.event = taskEventInput.value;
+          task.dueDate = taskDueInput.value.trim();
+          task.member = taskMemberInput.value;
+        }
+      } else {
+        tasksData.unshift({
+          id: Date.now(),
+          title: taskTitleInput.value.trim(),
+          event: taskEventInput.value,
+          dueDate: taskDueInput.value.trim(),
+          member: taskMemberInput.value,
+          completed: false
+        });
+      }
+      closeModal();
+      renderTasks();
+    });
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        currentFilter = tab.dataset.filter;
+        filterTabs.forEach(t => {
+          const isActive = t === tab;
+          t.setAttribute("aria-selected", isActive ? "true" : "false");
+          t.className = isActive
+            ? "filter-tab px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-primary-container text-on-primary transition-colors duration-200 whitespace-nowrap"
+            : "filter-tab px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200 whitespace-nowrap";
+        });
+        renderTasks();
+      });
+    });
+
+    function handleSearch(e) {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderTasks();
+    }
+
+    searchInputDesktop.addEventListener("input", handleSearch);
+    searchInputMobile.addEventListener("input", handleSearch);
+
+    renderTasks();
+  </script>
+</body></html>

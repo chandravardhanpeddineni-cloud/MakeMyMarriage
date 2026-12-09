@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Digital Invitations • Make My Marriage</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#fbf9f4",
+            "tertiary-fixed": "#d6e7d8",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#dfc1a4",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#c3c8c3",
+            "on-surface": "#1b1c19",
+            "surface-variant": "#e4e2dd",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#dbdad5",
+            "background": "#fbf9f4",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f5f3ee",
+            "inverse-primary": "#c3c8c3",
+            "on-tertiary-fixed-variant": "#3b4a40",
+            "surface-container-highest": "#e4e2dd",
+            "inverse-on-surface": "#f2f1ec",
+            "on-primary-fixed-variant": "#434844",
+            "inverse-surface": "#30312e",
+            "on-background": "#1b1c19",
+            "on-surface-variant": "#444845",
+            "surface-bright": "#fbf9f4",
+            "outline": "#747874",
+            "primary-container": "#202522",
+            "outline-variant": "#c4c7c3",
+            "tertiary-fixed-dim": "#bacbbd",
+            "secondary-container": "#fcddbe",
+            "secondary": "#715a42",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#101f16",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#eae8e3",
+            "surface-tint": "#5a605c",
+            "on-secondary-fixed": "#281806",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#57432c",
+            "surface-container": "#f0eee9",
+            "on-secondary-container": "#776048",
+            "tertiary": "#041109",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#7f8f82",
+            "secondary-fixed": "#fcddbe",
+            "tertiary-container": "#19271e",
+            "on-primary-container": "#878c88",
+            "on-primary-fixed": "#181d1a",
+            "primary-fixed": "#dfe4df",
+            "primary": "#0b100d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "display-lg": ["DM Serif Display"],
+            "headline-sm": ["DM Serif Display"],
+            "headline-lg-mobile": ["DM Serif Display"],
+            "title-lg": ["Inter"],
+            "headline-md": ["DM Serif Display"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg-mobile": ["DM Serif Display"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["DM Serif Display"]
+          },
+          "fontSize": {
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-fixed">
+<div class="flex h-screen overflow-hidden">
+<!-- Left Sidebar (SideNavBar) -->
+<aside class="hidden lg:flex flex-col justify-between h-full w-64 px-4 py-6 bg-surface-container-low border-r border-outline-variant shrink-0">
+<div class="flex flex-col gap-6 overflow-y-auto pr-1">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="font-headline-sm text-headline-sm">A&amp;R</span>
+</div>
+<div class="min-w-0">
+<div class="font-headline-sm text-headline-sm text-primary truncate">Make My Marriage</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">Aditi &amp; Rahul</div>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Main Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[20px]">event</span>
+<span>Events</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Guests</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2 rounded-r-lg text-primary font-medium border-l-2 border-primary pl-3 bg-surface-container/60 transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1, 'wght' 400;">mail</span>
+<span>Invitations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+<span>Members</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+<span>Vendors</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>Expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[20px]">web</span>
+<span>Wedding Website</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[20px]">photo_library</span>
+<span>Gallery</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[20px]">live_tv</span>
+<span>Livestream</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="pt-4 border-t border-outline-variant flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span>Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Log out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center w-full px-4 md:px-8 h-16 shrink-0">
+<div class="flex items-center gap-3">
+<button aria-label="Open menu" class="lg:hidden p-2 -ml-2 rounded-lg text-on-surface-variant hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-sm text-headline-sm text-primary">Aditi &amp; Rahul • 18 February 2027</span>
+</div>
+<div class="flex items-center gap-3 md:gap-4">
+<!-- Search Bar -->
+<div class="hidden sm:flex items-center relative w-56 md:w-64">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary transition-colors" id="guestSearchInput" placeholder="Search guests or families..." type="text"/>
+</div>
+<!-- Primary Action -->
+<button class="inline-flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary rounded-lg font-body-md text-body-md font-medium hover:opacity-95 transition-opacity" onclick="showToast('New invitation composer opened')" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Create Invitation</span>
+</button>
+<!-- Notifications -->
+<button aria-label="Notifications" class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+</button>
+<!-- User Profile Avatar -->
+<img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="Editorial portrait of an Indian couple in minimal ivory traditional attire, warm natural daylight, soft neutral linen backdrop, serene luxury wedding aesthetic with warm ivory and muted bronze tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChbE-s_l2SCGrmZNIu14gmxPpBCPkLsXIIMonSzHPGGpLO6FYt6RZ8a6srtp6br_q34-oZjit1Vd6c6xk_xv7mCgViv9qqWbEy9so_VBeeB3RnOEJ5P_E2VL0zMMpjgDnD_0-lLH77_nxzVSjC_Mv5Za_6PevFvGw4WsHaspe46I35i-HriaTOUr5_5o3K5qLcct19IbYG7Vi5a_5F9t6sBX9vp5mzd462ykchCeo"/>
+</div>
+</header>
+<!-- Scrollable Workspace -->
+<main class="flex-1 overflow-y-auto px-4 md:px-8 py-8">
+<div class="max-w-[1280px] mx-auto space-y-8">
+<!-- Editorial Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-outline-variant">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Digital Invitations</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Create, send, and track digital invitations for your guests.</p>
+</div>
+<!-- Compact RSVP Summary Bar -->
+<div class="flex items-center gap-6 bg-surface-container-low border border-outline-variant rounded-xl px-5 py-3">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-fixed-variant"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Accepted</span>
+<span class="font-title-md text-title-md text-on-surface tabular-nums">142</span>
+</div>
+<div class="w-px h-4 bg-outline-variant"></div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pending</span>
+<span class="font-title-md text-title-md text-on-surface tabular-nums">38</span>
+</div>
+<div class="w-px h-4 bg-outline-variant"></div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Declined</span>
+<span class="font-title-md text-title-md text-on-surface tabular-nums">12</span>
+</div>
+</div>
+</div>
+<!-- Two-Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column: Invitation List -->
+<section class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<!-- Filter Bar -->
+<div class="px-5 py-4 border-b border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-3">
+<div aria-label="Invitation status filters" class="flex flex-wrap items-center gap-1.5" role="tablist">
+<button class="filter-btn px-3 py-1.5 rounded-full font-label-md text-label-md bg-primary-container text-on-primary transition-colors" data-filter="All" type="button">All</button>
+<button class="filter-btn px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors" data-filter="Draft" type="button">Draft</button>
+<button class="filter-btn px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors" data-filter="Queued" type="button">Queued</button>
+<button class="filter-btn px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors" data-filter="Sent" type="button">Sent</button>
+<button class="filter-btn px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors" data-filter="Failed" type="button">Failed</button>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant tabular-nums" id="listCount">6 invitations</span>
+</div>
+<!-- Invitation Rows -->
+<div class="divide-y divide-outline-variant" id="invitationList">
+<!-- Populated by JS -->
+</div>
+</section>
+<!-- Right Column: Live Invitation Preview Card -->
+<aside class="lg:col-span-5 lg:sticky lg:top-6">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-5 md:p-6">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant">Live Invitation Preview</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm" id="previewGuestBadge">For: Vikram &amp; Meera Kapoor</span>
+</div>
+<!-- Editorial Card Surface -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+<!-- Subtle Editorial Header Image -->
+<div class="h-36 w-full bg-surface-container relative overflow-hidden">
+<img alt="Udaipur wedding venue" class="w-full h-full object-cover" data-alt="Serene luxury Indian palace courtyard in Udaipur at golden hour, warm ivory sandstone arches, calm reflective water, soft natural sunlight, editorial minimalist wedding aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV1Yk1edPXgEFrHRxidjHJ-xsydLhXUCgOxCD_8PQMs2s7bavqm5K-OoeORlxYvUb8pOPJMQhITyv4B3MISt2Wtn99B-cb_2nUbayAQxYVYxsDeGGR5H-7saIvxHRsKhSliKqTvBFFfvFRZSX9Ntfm9c0EgMKHGzF4fJupxHWh5sff1ciVIoZBEio5rYZBfYXyHW7YYm7THUxCUlfdRkJ9luip3G55q_rC20SuBpc"/>
+<div class="absolute inset-0 bg-primary-container/25"></div>
+<div class="absolute bottom-3 left-5 right-5 flex items-center justify-between text-on-primary">
+<span class="font-label-sm text-label-sm tracking-widest">UDAIPUR, RAJASTHAN</span>
+<span class="font-label-sm text-label-sm">18 FEB 2027</span>
+</div>
+</div>
+<div class="p-6 md:p-7 text-center space-y-6">
+<!-- Monogram -->
+<div class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-outline-variant bg-surface-container-low font-headline-sm text-headline-sm text-primary">
+                      A&amp;R
+                    </div>
+<!-- Invitation Copy -->
+<div class="space-y-2">
+<h2 class="font-headline-md text-headline-md text-on-surface">Aditi &amp; Rahul</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        Together with their families, Aditi &amp; Rahul invite you to celebrate their wedding on 18 February 2027 in Udaipur
+                      </p>
+</div>
+<div class="w-12 h-px bg-outline-variant mx-auto"></div>
+<!-- Associated Events -->
+<div class="text-left space-y-3">
+<div class="font-label-sm text-label-sm text-on-surface-variant text-center">CELEBRATION SCHEDULE</div>
+<div class="divide-y divide-outline-variant border border-outline-variant rounded-lg bg-surface-container-lowest">
+<div class="px-4 py-3 flex items-center justify-between">
+<div>
+<div class="font-title-md text-title-md text-on-surface">Haldi</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">17 Feb • 10:30 AM</div>
+</div>
+<span class="font-body-sm text-body-sm text-secondary">Courtyard Lawn</span>
+</div>
+<div class="px-4 py-3 flex items-center justify-between">
+<div>
+<div class="font-title-md text-title-md text-on-surface">Sangeet</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">17 Feb • 7:30 PM</div>
+</div>
+<span class="font-body-sm text-body-sm text-secondary">zenana Mahal</span>
+</div>
+<div class="px-4 py-3 flex items-center justify-between">
+<div>
+<div class="font-title-md text-title-md text-on-surface">Wedding Ceremony</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">18 Feb • 4:00 PM</div>
+</div>
+<span class="font-body-sm text-body-sm text-secondary">Jagmandir Island</span>
+</div>
+</div>
+</div>
+<!-- Venue Details -->
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 text-left flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-secondary mt-0.5">location_on</span>
+<div>
+<div class="font-body-md text-body-md font-medium text-on-surface">Taj Lake Palace &amp; Jagmandir Island</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Pichola, Udaipur, Rajasthan 313001</div>
+</div>
+</div>
+<!-- Submit RSVP Preview Button -->
+<div class="pt-1">
+<button class="w-full py-2.5 px-5 bg-primary-container text-on-primary rounded-lg font-body-md text-body-md font-medium hover:opacity-95 transition-opacity" onclick="showToast('RSVP preview submitted for ' + selectedGuest.name)" type="button">
+                        Submit RSVP
+                      </button>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</div>
+<!-- Subtle Editorial Toast -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-primary-container text-on-primary border border-outline-variant font-body-md text-body-md shadow-sm" id="toast">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed">check_circle</span>
+<span id="toastMessage">Action completed</span>
+</div>
+<script>
+    const invitations = [
+      {
+        id: 1,
+        name: "Vikram & Meera Kapoor",
+        email: "vikram.kapoor@example.com",
+        guestsCount: 2,
+        status: "Sent",
+        rsvp: "Accepted",
+        events: ["Haldi", "Sangeet", "Wedding Ceremony"]
+      },
+      {
+        id: 2,
+        name: "Ananya Sharma",
+        email: "ananya.sharma@example.com",
+        guestsCount: 1,
+        status: "Sent",
+        rsvp: "Pending",
+        events: ["Sangeet", "Wedding Ceremony"]
+      },
+      {
+        id: 3,
+        name: "Dr. Arvind & Sunita Rao",
+        email: "arvind.rao@example.com",
+        guestsCount: 4,
+        status: "Queued",
+        rsvp: "Pending",
+        events: ["Haldi", "Sangeet", "Wedding Ceremony"]
+      },
+      {
+        id: 4,
+        name: "Rohan Malhotra",
+        email: "rohan.m@example.com",
+        guestsCount: 2,
+        status: "Draft",
+        rsvp: "Pending",
+        events: ["Wedding Ceremony"]
+      },
+      {
+        id: 5,
+        name: "Neha & Kabir Verma",
+        email: "neha.verma@example.com",
+        guestsCount: 2,
+        status: "Sent",
+        rsvp: "Declined",
+        events: ["Haldi", "Sangeet", "Wedding Ceremony"]
+      },
+      {
+        id: 6,
+        name: "Siddharth Joshi",
+        email: "siddharth.j@example.com",
+        guestsCount: 1,
+        status: "Failed",
+        rsvp: "Pending",
+        events: ["Sangeet", "Wedding Ceremony"]
+      }
+    ];
+
+    let activeFilter = "All";
+    let searchQuery = "";
+    let selectedGuest = invitations[0];
+
+    function getRsvpBadgeClasses(rsvp) {
+      if (rsvp === "Accepted") return "bg-tertiary-fixed text-on-tertiary-fixed-variant";
+      if (rsvp === "Pending") return "bg-secondary-container text-on-secondary-container";
+      return "bg-surface-container-highest text-on-surface-variant";
+    }
+
+    function getStatusTextClasses(status) {
+      if (status === "Failed") return "text-error";
+      if (status === "Sent") return "text-on-tertiary-fixed-variant";
+      return "text-on-surface-variant";
+    }
+
+    function renderList() {
+      const container = document.getElementById("invitationList");
+      const filtered = invitations.filter(item => {
+        const matchesFilter = activeFilter === "All" || item.status === activeFilter;
+        const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                              item.email.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesFilter && matchesSearch;
+      });
+
+      document.getElementById("listCount").textContent = `${filtered.length} invitation${filtered.length === 1 ? "" : "s"}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="p-10 text-center text-on-surface-variant font-body-md text-body-md">
+            No invitations match your current filter.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isSelected = selectedGuest && selectedGuest.id === item.id;
+        return `
+          <div
+            onclick="selectGuest(${item.id})"
+            class="p-5 cursor-pointer transition-colors ${isSelected ? "bg-surface-container-low" : "hover:bg-surface-container-low/50"}"
+          >
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="font-title-md text-title-md text-on-surface">${item.name}</span>
+                  <span class="px-2.5 py-0.5 rounded-full font-label-sm text-label-sm ${getRsvpBadgeClasses(item.rsvp)}">${item.rsvp}</span>
+                </div>
+                <div class="flex items-center gap-2 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+                  <span>${item.email}</span>
+                  <span>•</span>
+                  <span class="tabular-nums">${item.guestsCount} ${item.guestsCount === 1 ? "Guest" : "Guests"}</span>
+                  <span>•</span>
+                  <span class="font-medium ${getStatusTextClasses(item.status)}">${item.status}</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0" onclick="event.stopPropagation()">
+                <button
+                  type="button"
+                  onclick="showToast('Email invitation sent to ${item.name}')"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface text-on-surface font-body-sm text-body-sm font-medium hover:bg-surface-container transition-colors"
+                >
+                  <span class="material-symbols-outlined text-[16px]">mail</span>
+                  <span>Send by Email</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="copyLink('${item.name}')"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface text-on-surface font-body-sm text-body-sm font-medium hover:bg-surface-container transition-colors"
+                >
+                  <span class="material-symbols-outlined text-[16px]">link</span>
+                  <span>Copy Sharing Link</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectGuest(id) {
+      const found = invitations.find(i => i.id === id);
+      if (found) {
+        selectedGuest = found;
+        document.getElementById("previewGuestBadge").textContent = `For: ${found.name}`;
+        renderList();
+      }
+    }
+
+    function copyLink(name) {
+      showToast(`Sharing link copied for ${name}`);
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMessage").textContent = message;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2800);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("bg-primary-container", "text-on-primary");
+          b.classList.add("text-on-surface-variant", "hover:bg-surface-container");
+        });
+        btn.classList.add("bg-primary-container", "text-on-primary");
+        btn.classList.remove("text-on-surface-variant", "hover:bg-surface-container");
+        renderList();
+      });
+    });
+
+    document.getElementById("guestSearchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderList();
+    });
+
+    renderList();
+  </script>
+</body></html>

@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Guest Directory — Make My Marriage</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#fbf9f4",
+            "tertiary-fixed": "#d6e7d8",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#dfc1a4",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#c3c8c3",
+            "on-surface": "#1b1c19",
+            "surface-variant": "#e4e2dd",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#dbdad5",
+            "background": "#fbf9f4",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f5f3ee",
+            "inverse-primary": "#c3c8c3",
+            "on-tertiary-fixed-variant": "#3b4a40",
+            "surface-container-highest": "#e4e2dd",
+            "inverse-on-surface": "#f2f1ec",
+            "on-primary-fixed-variant": "#434844",
+            "inverse-surface": "#30312e",
+            "on-background": "#1b1c19",
+            "on-surface-variant": "#444845",
+            "surface-bright": "#fbf9f4",
+            "outline": "#747874",
+            "primary-container": "#202522",
+            "outline-variant": "#c4c7c3",
+            "tertiary-fixed-dim": "#bacbbd",
+            "secondary-container": "#fcddbe",
+            "secondary": "#715a42",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#101f16",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#eae8e3",
+            "surface-tint": "#5a605c",
+            "on-secondary-fixed": "#281806",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#57432c",
+            "surface-container": "#f0eee9",
+            "on-secondary-container": "#776048",
+            "tertiary": "#041109",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#7f8f82",
+            "secondary-fixed": "#fcddbe",
+            "tertiary-container": "#19271e",
+            "on-primary-container": "#878c88",
+            "on-primary-fixed": "#181d1a",
+            "primary-fixed": "#dfe4df",
+            "primary": "#0b100d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "display-lg": ["DM Serif Display"],
+            "headline-sm": ["DM Serif Display"],
+            "headline-lg-mobile": ["DM Serif Display"],
+            "title-lg": ["Inter"],
+            "headline-md": ["DM Serif Display"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg-mobile": ["DM Serif Display"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["DM Serif Display"]
+          },
+          "fontSize": {
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-fixed">
+<div class="flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col justify-between h-screen sticky top-0 w-64 px-4 py-6 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shrink-0">
+<div class="flex flex-col gap-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<img alt="Aditi &amp; Rahul wedding crest" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0" data-alt="A refined, minimalist luxury wedding crest monogram for Aditi and Rahul featuring delicate botanical linework in muted bronze and deep charcoal on a warm ivory background, editorial stationery aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcY0VN6OolSUEXQw3JlKXGOJ9UqwhKw3Tc2SL52LnPlEmDJsILQA6FrecyKQgXHA18fZpHDETDzU7INlTpkzybJ0-OmdBoBC8qFOMwIddxoF1hBqNbIbT1HVPUbgDhz0klckLo5xpPjr5izldI_W6LsMoIuVUmJl31Mk_tMTZwbHNNGNiwZ965k0n33NGKOkmD4CbPst3aF_WYOfPoKC1f-SDnW1s4-YlF898K1N0"/>
+<div class="min-w-0">
+<div class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary truncate">Make My Marriage</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant truncate">Aditi &amp; Rahul</div>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-body-md text-body-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">event</span>
+<span class="font-body-md text-body-md">Events</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span class="font-body-md text-body-md">Tasks</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2 rounded-r-lg text-primary dark:text-inverse-primary font-medium border-l-2 border-primary dark:border-inverse-primary pl-3 bg-surface-container/60 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-body-md text-body-md">Guests</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+<span class="font-body-md text-body-md">Invitations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+<span class="font-body-md text-body-md">Members</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+<span class="font-body-md text-body-md">Vendors</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="font-body-md text-body-md">Expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">web</span>
+<span class="font-body-md text-body-md">Wedding Website</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">photo_library</span>
+<span class="font-body-md text-body-md">Gallery</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">live_tv</span>
+<span class="font-body-md text-body-md">Livestream</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="flex flex-col gap-1 pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span class="font-body-md text-body-md">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-body-md text-body-md">Log out</span>
+</a>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 bg-surface dark:bg-inverse-surface flex justify-between items-center w-full px-4 md:px-8 h-16">
+<div class="flex items-center gap-3">
+<button aria-label="Open navigation" class="md:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-headline-sm font-headline-sm font-bold tracking-tight text-primary dark:text-inverse-primary">Aditi &amp; Rahul • 18 February 2027</span>
+</div>
+<div class="flex items-center gap-3 md:gap-4">
+<div class="hidden sm:flex items-center relative">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3 pointer-events-none">search</span>
+<input class="pl-9 pr-3 py-1.5 w-48 lg:w-64 bg-surface-container-low border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary transition-colors" id="top-search" placeholder="Search..." type="search"/>
+</div>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 bg-primary-container text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary transition-colors" id="open-add-guest-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add Guest</span>
+</button>
+<button aria-label="Notifications" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors relative" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary absolute top-2 right-2"></span>
+</button>
+<img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="Editorial portrait of a stylish wedding planner in neutral linen attire, soft natural daylight, warm ivory studio backdrop, refined minimalist luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6cVrmZrYMc3VLgMQI3mudq1GcC5PorgnHWGnoRmNeeoc4aqYy5R0x9amzlwByWBLFpqrYX3XEpX_EdjHfR_pOKICeQZcI_SiC1OVt6iza2hbKwS3cUp1o6yJqCgMJM2xqPINdneHreN1hY95K5sbT749-5EYYWCbnOsXcupJl2W9JsN2ql8bjsAHOs8IW0bg6v2jKi7GFFML97f_aDGL9HMclSx013sjGCtu5yGI"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-4 md:px-8 py-8 max-w-[1280px] w-full mx-auto">
+<!-- Editorial Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">Guest Directory</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage your guest list, invitations, and RSVP responses.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 bg-transparent border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+<!-- Top RSVP Summary Strip -->
+<section aria-label="RSVP Summary" class="bg-surface-container-low border border-outline-variant rounded-xl p-6 mb-8">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Invited</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">240</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">guests</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 lg:border-l lg:border-outline-variant lg:pl-6">
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant uppercase tracking-wider">Accepted</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">164</span>
+<span class="font-body-sm text-body-sm text-on-tertiary-fixed-variant tabular-nums">68%</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 lg:border-l lg:border-outline-variant lg:pl-6">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Declined</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">24</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">10%</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 lg:border-l lg:border-outline-variant lg:pl-6">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Pending</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">52</span>
+<span class="font-body-sm text-body-sm text-secondary tabular-nums">22%</span>
+</div>
+</div>
+</div>
+<!-- Segmented RSVP Bar -->
+<div class="mt-5 h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden flex">
+<div class="bg-on-tertiary-fixed-variant h-full" style="width: 68.3%;" title="Accepted: 164"></div>
+<div class="bg-secondary-fixed-dim h-full" style="width: 21.7%;" title="Pending: 52"></div>
+<div class="bg-outline-variant h-full" style="width: 10%;" title="Declined: 24"></div>
+</div>
+</section>
+<!-- Search & Filter Controls -->
+<section aria-label="Filter Guests" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-6">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-4 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary transition-colors" id="guest-search" placeholder="Search by guest name, email, or notes..." type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<select aria-label="Filter by RSVP Status" class="px-3.5 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary transition-colors" id="rsvp-filter">
+<option value="All">All Statuses</option>
+<option value="Accepted">Accepted</option>
+<option value="Pending">Pending</option>
+<option value="Declined">Declined</option>
+</select>
+<select aria-label="Filter by Invitation Status" class="px-3.5 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary transition-colors" id="invite-filter">
+<option value="All">All Invitations</option>
+<option value="Sent">Sent</option>
+<option value="Draft">Draft</option>
+</select>
+</div>
+</section>
+<!-- Spacious Guest Table -->
+<section aria-label="Guest List" class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low">
+<th class="py-3.5 px-5 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Guest Name</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Email Address</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Phone Number</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">Party Size</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Notes</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Invitation</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">RSVP</th>
+<th class="py-3.5 px-5 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="guest-table-body">
+<!-- Row 1 -->
+<tr class="guest-row hover:bg-surface-container-low/60 transition-colors" data-invite="Sent" data-rsvp="Accepted">
+<td class="py-4 px-5 font-title-md text-title-md text-on-surface whitespace-nowrap">Vikram &amp; Ananya Sharma</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">vikram.sharma@example.com</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">+91 98201 44512</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface text-center tabular-nums">2</td>
+<td class="py-4 px-4 font-body-sm text-body-sm text-on-surface-variant max-w-[200px] truncate">Vegetarian menu; arriving Feb 17</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant">Sent</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">Accepted</span>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button aria-label="Edit Vikram &amp; Ananya Sharma" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Edit guest" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Remove Vikram &amp; Ananya Sharma" class="remove-guest-btn p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" title="Remove guest" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="guest-row hover:bg-surface-container-low/60 transition-colors" data-invite="Sent" data-rsvp="Pending">
+<td class="py-4 px-5 font-title-md text-title-md text-on-surface whitespace-nowrap">Dr. Kavita Iyer</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">kavita.iyer@example.org</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">+91 98450 77821</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface text-center tabular-nums">1</td>
+<td class="py-4 px-4 font-body-sm text-body-sm text-on-surface-variant max-w-[200px] truncate">Requires airport transfer</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant">Sent</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-container text-on-secondary-container">Pending</span>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button aria-label="Edit Dr. Kavita Iyer" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Edit guest" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Remove Dr. Kavita Iyer" class="remove-guest-btn p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" title="Remove guest" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="guest-row hover:bg-surface-container-low/60 transition-colors" data-invite="Sent" data-rsvp="Declined">
+<td class="py-4 px-5 font-title-md text-title-md text-on-surface whitespace-nowrap">Rohan Malhotra</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">rohan.malhotra@example.com</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">+44 7700 900412</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface text-center tabular-nums">1</td>
+<td class="py-4 px-4 font-body-sm text-body-sm text-on-surface-variant max-w-[200px] truncate">Unable to travel from London</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant">Sent</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant">Declined</span>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button aria-label="Edit Rohan Malhotra" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Edit guest" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Remove Rohan Malhotra" class="remove-guest-btn p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" title="Remove guest" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="guest-row hover:bg-surface-container-low/60 transition-colors" data-invite="Sent" data-rsvp="Accepted">
+<td class="py-4 px-5 font-title-md text-title-md text-on-surface whitespace-nowrap">Priya &amp; Siddharth Nair</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">priya.nair@example.com</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">+91 99102 33489</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface text-center tabular-nums">3</td>
+<td class="py-4 px-4 font-body-sm text-body-sm text-on-surface-variant max-w-[200px] truncate">Attending Sangeet &amp; Ceremony</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant">Sent</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">Accepted</span>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button aria-label="Edit Priya &amp; Siddharth Nair" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Edit guest" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Remove Priya &amp; Siddharth Nair" class="remove-guest-btn p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" title="Remove guest" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="guest-row hover:bg-surface-container-low/60 transition-colors" data-invite="Draft" data-rsvp="Pending">
+<td class="py-4 px-5 font-title-md text-title-md text-on-surface whitespace-nowrap">Meera &amp; Arjun Kapoor</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">arjun.kapoor@example.com</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">+91 98111 62094</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface text-center tabular-nums">2</td>
+<td class="py-4 px-4 font-body-sm text-body-sm text-on-surface-variant max-w-[200px] truncate">Confirming suite preference</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm border border-outline-variant text-on-surface-variant">Draft</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-container text-on-secondary-container">Pending</span>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button aria-label="Edit Meera &amp; Arjun Kapoor" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Edit guest" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Remove Meera &amp; Arjun Kapoor" class="remove-guest-btn p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" title="Remove guest" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="guest-row hover:bg-surface-container-low/60 transition-colors" data-invite="Sent" data-rsvp="Accepted">
+<td class="py-4 px-5 font-title-md text-title-md text-on-surface whitespace-nowrap">Nandini Deshmukh</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">nandini.d@example.com</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">+1 415 555 0198</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface text-center tabular-nums">1</td>
+<td class="py-4 px-4 font-body-sm text-body-sm text-on-surface-variant max-w-[200px] truncate">Nut allergy; bridesmaid</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant">Sent</span>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">Accepted</span>
+</td>
+<td class="py-4 px-5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button aria-label="Edit Nandini Deshmukh" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Edit guest" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Remove Nandini Deshmukh" class="remove-guest-btn p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" title="Remove guest" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Empty State (hidden by default) -->
+<div class="hidden py-12 px-6 text-center" id="empty-state">
+<p class="font-title-md text-title-md text-on-surface">No guests match your current filters.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Try adjusting your search query or status dropdowns.</p>
+</div>
+<!-- Table Footer -->
+<div class="flex items-center justify-between px-5 py-3.5 border-t border-outline-variant bg-surface-container-low">
+<span class="font-body-sm text-body-sm text-on-surface-variant tabular-nums" id="table-count">Showing 6 of 240 guests</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 border border-outline-variant rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container transition-colors disabled:opacity-50" disabled="" type="button">Previous</button>
+<button class="px-3 py-1 border border-outline-variant rounded-lg font-label-sm text-label-sm text-on-surface hover:bg-surface-container transition-colors" type="button">Next</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+<!-- Add Guest Modal -->
+<div aria-labelledby="modal-title" aria-modal="true" class="hidden fixed inset-0 z-50 bg-primary/30 flex items-center justify-center p-4" id="add-guest-modal" role="dialog">
+<div class="bg-surface border border-outline-variant rounded-xl w-full max-w-lg p-6 shadow-[0_8px_24px_rgba(32,37,34,0.06)]">
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant">
+<h2 class="font-headline-md text-headline-md text-on-surface" id="modal-title">Add Guest</h2>
+<button aria-label="Close modal" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" id="close-modal-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="mt-5 space-y-4" id="add-guest-form">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1" for="new-guest-name">Guest Name</label>
+<input class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary" id="new-guest-name" placeholder="e.g., Kabir &amp; Zara Merchant" required="" type="text"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1" for="new-guest-email">Email Address</label>
+<input class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary" id="new-guest-email" placeholder="guest@example.com" required="" type="email"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1" for="new-guest-phone">Phone Number</label>
+<input class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary" id="new-guest-phone" placeholder="+91 98200 00000" type="tel"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1" for="new-guest-size">Invited Party Size</label>
+<input class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary" id="new-guest-size" min="1" type="number" value="1"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1" for="new-guest-invite">Invitation Status</label>
+<select class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary" id="new-guest-invite">
+<option value="Draft">Draft</option>
+<option value="Sent">Sent</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1" for="new-guest-notes">Notes</label>
+<input class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary" id="new-guest-notes" placeholder="Dietary requirements, travel details..." type="text"/>
+</div>
+<div class="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant">
+<button class="px-4 py-2 border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors" id="cancel-modal-btn" type="button">Cancel</button>
+<button class="px-4 py-2 bg-primary-container text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary transition-colors" type="submit">Save Guest</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    const searchInput = document.getElementById('guest-search');
+    const rsvpFilter = document.getElementById('rsvp-filter');
+    const inviteFilter = document.getElementById('invite-filter');
+    const tableBody = document.getElementById('guest-table-body');
+    const emptyState = document.getElementById('empty-state');
+    const tableCount = document.getElementById('table-count');
+
+    function filterGuests() {
+      const query = searchInput.value.toLowerCase().trim();
+      const rsvp = rsvpFilter.value;
+      const invite = inviteFilter.value;
+      const rows = tableBody.querySelectorAll('.guest-row');
+      let visibleCount = 0;
+
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const rowRsvp = row.getAttribute('data-rsvp');
+        const rowInvite = row.getAttribute('data-invite');
+
+        const matchesSearch = text.includes(query);
+        const matchesRsvp = rsvp === 'All' || rowRsvp === rsvp;
+        const matchesInvite = invite === 'All' || rowInvite === invite;
+
+        if (matchesSearch && matchesRsvp && matchesInvite) {
+          row.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      emptyState.classList.toggle('hidden', visibleCount > 0);
+      tableCount.textContent = `Showing ${visibleCount} of 240 guests`;
+    }
+
+    searchInput.addEventListener('input', filterGuests);
+    rsvpFilter.addEventListener('change', filterGuests);
+    inviteFilter.addEventListener('change', filterGuests);
+
+    tableBody.addEventListener('click', (e) => {
+      const removeBtn = e.target.closest('.remove-guest-btn');
+      if (removeBtn) {
+        const row = removeBtn.closest('.guest-row');
+        row.remove();
+        filterGuests();
+      }
+    });
+
+    const modal = document.getElementById('add-guest-modal');
+    const openModalBtn = document.getElementById('open-add-guest-btn');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const cancelModalBtn = document.getElementById('cancel-modal-btn');
+    const addGuestForm = document.getElementById('add-guest-form');
+
+    function toggleModal(show) {
+      modal.classList.toggle('hidden', !show);
+    }
+
+    openModalBtn.addEventListener('click', () => toggleModal(true));
+    closeModalBtn.addEventListener('click', () => toggleModal(false));
+    cancelModalBtn.addEventListener('click', () => toggleModal(false));
+
+    addGuestForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('new-guest-name').value;
+      const email = document.getElementById('new-guest-email').value;
+      const phone = document.getElementById('new-guest-phone').value || '—';
+      const size = document.getElementById('new-guest-size').value;
+      const inviteStatus = document.getElementById('new-guest-invite').value;
+      const notes = document.getElementById('new-guest-notes').value || '—';
+
+      const inviteBadge = inviteStatus === 'Sent'
+        ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant">Sent</span>'
+        : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm border border-outline-variant text-on-surface-variant">Draft</span>';
+
+      const newRow = document.createElement('tr');
+      newRow.className = 'guest-row hover:bg-surface-container-low/60 transition-colors';
+      newRow.setAttribute('data-rsvp', 'Pending');
+      newRow.setAttribute('data-invite', inviteStatus);
+      newRow.innerHTML = `
+        <td class="py-4 px-5 font-title-md text-title-md text-on-surface whitespace-nowrap">${name}</td>
+        <td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">${email}</td>
+        <td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">${phone}</td>
+        <td class="py-4 px-4 font-body-md text-body-md text-on-surface text-center tabular-nums">${size}</td>
+        <td class="py-4 px-4 font-body-sm text-body-sm text-on-surface-variant max-w-[200px] truncate">${notes}</td>
+        <td class="py-4 px-4 whitespace-nowrap">${inviteBadge}</td>
+        <td class="py-4 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-container text-on-secondary-container">Pending</span></td>
+        <td class="py-4 px-5 text-right whitespace-nowrap">
+          <div class="inline-flex items-center gap-1">
+            <button type="button" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Edit guest"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+            <button type="button" class="remove-guest-btn p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" title="Remove guest"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+          </div>
+        </td>
+      `;
+      tableBody.prepend(newRow);
+      addGuestForm.reset();
+      toggleModal(false);
+      filterGuests();
+    });
+  </script>
+</body></html>

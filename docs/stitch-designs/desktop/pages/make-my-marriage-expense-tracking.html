@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Expenses — Make My Marriage</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#fbf9f4",
+            "tertiary-fixed": "#d6e7d8",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#dfc1a4",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#c3c8c3",
+            "on-surface": "#1b1c19",
+            "surface-variant": "#e4e2dd",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#dbdad5",
+            "background": "#fbf9f4",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f5f3ee",
+            "inverse-primary": "#c3c8c3",
+            "on-tertiary-fixed-variant": "#3b4a40",
+            "surface-container-highest": "#e4e2dd",
+            "inverse-on-surface": "#f2f1ec",
+            "on-primary-fixed-variant": "#434844",
+            "inverse-surface": "#30312e",
+            "on-background": "#1b1c19",
+            "on-surface-variant": "#444845",
+            "surface-bright": "#fbf9f4",
+            "outline": "#747874",
+            "primary-container": "#202522",
+            "outline-variant": "#c4c7c3",
+            "tertiary-fixed-dim": "#bacbbd",
+            "secondary-container": "#fcddbe",
+            "secondary": "#715a42",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#101f16",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#eae8e3",
+            "surface-tint": "#5a605c",
+            "on-secondary-fixed": "#281806",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#57432c",
+            "surface-container": "#f0eee9",
+            "on-secondary-container": "#776048",
+            "tertiary": "#041109",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#7f8f82",
+            "secondary-fixed": "#fcddbe",
+            "tertiary-container": "#19271e",
+            "on-primary-container": "#878c88",
+            "on-primary-fixed": "#181d1a",
+            "primary-fixed": "#dfe4df",
+            "primary": "#0b100d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "display-lg": ["DM Serif Display"],
+            "headline-sm": ["DM Serif Display"],
+            "headline-lg-mobile": ["DM Serif Display"],
+            "title-lg": ["Inter"],
+            "headline-md": ["DM Serif Display"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg-mobile": ["DM Serif Display"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["DM Serif Display"]
+          },
+          "fontSize": {
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-fixed">
+<div class="flex min-h-screen w-full">
+<!-- Left Sidebar (SideNavBar) -->
+<aside class="hidden md:flex flex-col justify-between h-screen sticky top-0 w-64 px-4 py-6 bg-surface-container-low border-r border-outline-variant shrink-0">
+<div class="flex flex-col gap-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<img class="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0" data-alt="A refined, minimalist luxury wedding crest featuring delicate interlocking botanical olive branches and fine serif monogram initials in muted bronze and deep charcoal on a warm ivory paper background, lit by soft natural studio light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVtWAtvUfBTxaT3S3dOxigx0oxd_uels830Ev_kxjH9Ik-xactWpY91aHxD-3BzO3tzPfR2D3GwlmvGtMGnqzeSCk6cVVD5_zgvcXhXyblzu9assFUf6dnpCLK3INiiNlGHPFKyWfMCAdUZ4XOpWxDZe2ASIfkbrdIT8wePqmA2jft3n5jQrKtM5nWDayDZPWxi_gBmOCCsNM5OcY_mxcnUoAOB2Qsg2zTDwdOf_M"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-primary truncate">Make My Marriage</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Aditi &amp; Rahul</span>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Main Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">event</span>
+<span>Events</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Guests</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+<span>Invitations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+<span>Members</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+<span>Vendors</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2 rounded-lg text-primary font-medium border-l-2 border-primary pl-3 bg-surface-container/60 font-body-md text-body-md transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span>Expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">web</span>
+<span>Wedding Website</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">photo_library</span>
+<span>Gallery</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">live_tv</span>
+<span>Livestream</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="flex flex-col gap-1 pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span>Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Log out</span>
+</a>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 flex justify-between items-center w-full px-4 md:px-8 h-16 bg-surface/95 backdrop-blur-sm">
+<div class="flex items-center gap-3">
+<button aria-label="Open navigation" class="md:hidden p-2 rounded-lg text-on-surface hover:bg-surface-container transition-colors" id="mobileMenuBtn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-primary">Aditi &amp; Rahul • 18 February 2027</span>
+</div>
+<div class="flex items-center gap-3 md:gap-4">
+<!-- Search Bar (on_right) -->
+<div class="relative hidden sm:block w-56 lg:w-72">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary focus:ring-0 transition-colors" id="searchInput" placeholder="Search expenses, vendors..." type="text"/>
+</div>
+<!-- Primary Action -->
+<button class="inline-flex items-center gap-1.5 px-4 py-2 bg-primary-container text-surface rounded-lg font-body-md text-body-md font-medium hover:bg-primary transition-colors duration-200 shrink-0" id="openAddModalBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Expense</span>
+</button>
+<!-- Notifications -->
+<button aria-label="Notifications" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<!-- User Avatar -->
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Editorial portrait of an Indian bride in her late twenties wearing understated ivory silk attire and minimal gold jewelry, photographed in soft natural daylight against a warm neutral limestone wall, serene and composed expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIjfIw9qRSppd8xB31OomlZMb3fVyNWPDZUth2IXzYX3O4SIyoTXbGOPbcUOkVwEQQy-ASeruzdzUPGq6fOst6b9LXxMuJAquu7mKPdPDUGlYpKB3MscNoJ7xTWayL3uE4bNFmUUT_j2k1cpSr6pAZYPaGuyIfQ5Eob3R6vuCQwrvoTOhskPjpGBMtsefESJRZqEu6o0LvW-MExO3Hwgb1bogsXv2Jh1QOx056Uys"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-[1280px] mx-auto px-4 md:px-8 py-8 flex flex-col gap-8">
+<!-- Editorial Header -->
+<section class="flex flex-col gap-1">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Expenses</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Maintain a clear record of your wedding expenses.</p>
+</section>
+<!-- Top Summary Strip (Bento Grid) -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Total Recorded Expenses -->
+<div class="md:col-span-4 bg-surface-container-low border border-outline-variant rounded-xl p-6 flex flex-col justify-between gap-3">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Total Recorded Expenses</span>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-lg text-headline-lg text-on-surface tabular-nums" id="totalAmountDisplay">₹18,40,000</span>
+</div>
+</div>
+<!-- Total Entries -->
+<div class="md:col-span-2 bg-surface-container-low border border-outline-variant rounded-xl p-6 flex flex-col justify-between gap-3">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Total Entries</span>
+<span class="font-headline-lg text-headline-lg text-on-surface tabular-nums" id="totalEntriesDisplay">12</span>
+</div>
+<!-- Restrained Category Breakdown Bar -->
+<div class="md:col-span-6 bg-surface-container-low border border-outline-variant rounded-xl p-6 flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Category Breakdown</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">5 categories</span>
+</div>
+<!-- Segmented Bar -->
+<div aria-label="Expense distribution across Venues, Photography, Catering, Decor, and Attire" class="w-full h-2.5 rounded-full overflow-hidden flex bg-surface-container-high gap-0.5" role="img">
+<div class="h-full bg-primary-container" style="width: 38%;" title="Venues: ₹7,00,000"></div>
+<div class="h-full bg-secondary" style="width: 18%;" title="Photography: ₹3,30,000"></div>
+<div class="h-full bg-tertiary-container" style="width: 22%;" title="Catering: ₹4,05,000"></div>
+<div class="h-full bg-outline" style="width: 13%;" title="Decor: ₹2,40,000"></div>
+<div class="h-full bg-secondary-fixed-dim" style="width: 9%;" title="Attire: ₹1,65,000"></div>
+</div>
+<!-- Legend -->
+<div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Venues</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Photography</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Catering</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Decor</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed-dim"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Attire</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Filter & Sort Bar -->
+<section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-3">
+<!-- Category Filter -->
+<div class="flex items-center gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="categoryFilter">Category</label>
+<select class="bg-surface border border-outline-variant rounded-lg px-3 py-1.5 font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-0" id="categoryFilter">
+<option value="All">All Categories</option>
+<option value="Venues">Venues</option>
+<option value="Photography">Photography</option>
+<option value="Catering">Catering</option>
+<option value="Decor">Decor</option>
+<option value="Attire">Attire</option>
+</select>
+</div>
+<!-- Sort by Date -->
+<div class="flex items-center gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="sortSelect">Sort</label>
+<select class="bg-surface border border-outline-variant rounded-lg px-3 py-1.5 font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-0" id="sortSelect">
+<option value="date-desc">Date: Newest First</option>
+<option value="date-asc">Date: Oldest First</option>
+<option value="amount-desc">Amount: High to Low</option>
+<option value="amount-asc">Amount: Low to High</option>
+</select>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="showingCount">Showing 12 of 12 entries</span>
+</section>
+<!-- Expense Table -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant uppercase">Expense Title</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant uppercase">Category</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant uppercase">Associated Vendor</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant uppercase">Paid By</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant uppercase">Date</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant uppercase text-right">Amount (₹)</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant uppercase">Notes</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant uppercase text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="expenseTableBody">
+<!-- Populated by JS -->
+</tbody>
+</table>
+</div>
+<div class="hidden py-12 px-6 text-center" id="emptyState">
+<p class="font-body-md text-body-md text-on-surface-variant">No expenses match your current filter.</p>
+</div>
+</section>
+</main>
+</div>
+</div>
+<!-- Add / Edit Expense Modal -->
+<div aria-labelledby="modalTitle" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-primary/30 backdrop-blur-[2px] p-4" id="expenseModal" role="dialog">
+<div class="bg-surface border border-outline-variant rounded-xl w-full max-w-lg p-6 flex flex-col gap-5 shadow-[0_8px_24px_rgba(32,37,34,0.06)]">
+<div class="flex items-center justify-between border-b border-outline-variant pb-3">
+<h2 class="font-headline-md text-headline-md text-on-surface" id="modalTitle">Add Expense</h2>
+<button aria-label="Close modal" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" id="closeModalBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="flex flex-col gap-4" id="expenseForm">
+<input id="expenseId" type="hidden"/>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="inputTitle">Expense Title</label>
+<input class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-0" id="inputTitle" placeholder="e.g., Heritage Courtyard Advance" required="" type="text"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="inputCategory">Category</label>
+<select class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-0" id="inputCategory">
+<option value="Venues">Venues</option>
+<option value="Photography">Photography</option>
+<option value="Catering">Catering</option>
+<option value="Decor">Decor</option>
+<option value="Attire">Attire</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="inputPaidBy">Paid By</label>
+<select class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-0" id="inputPaidBy">
+<option value="Aditi">Aditi</option>
+<option value="Rahul">Rahul</option>
+<option value="Meera">Meera</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="inputVendor">Associated Vendor</label>
+<input class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-0" id="inputVendor" placeholder="e.g., Rambagh Heritage" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="inputDate">Date</label>
+<input class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-0" id="inputDate" required="" type="date"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="inputAmount">Amount (₹)</label>
+<input class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface tabular-nums focus:outline-none focus:border-secondary focus:ring-0" id="inputAmount" min="1" placeholder="e.g., 250000" required="" type="number"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="inputNotes">Notes</label>
+<input class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-0" id="inputNotes" placeholder="Optional reference or receipt note" type="text"/>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2 border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface hover:bg-surface-container transition-colors" id="cancelModalBtn" type="button">Cancel</button>
+<button class="px-4 py-2 bg-primary-container text-surface rounded-lg font-body-md text-body-md font-medium hover:bg-primary transition-colors" type="submit">Save Expense</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    const initialExpenses = [
+      { id: 1, title: "Heritage Courtyard Advance", category: "Venues", vendor: "Surya Garh Palace", paidBy: "Rahul", date: "2026-10-14", amount: 450000, notes: "Courtyard & lawn reservation" },
+      { id: 2, title: "Editorial Photography Deposit", category: "Photography", vendor: "Atelier Noor Films", paidBy: "Aditi", date: "2026-10-18", amount: 180000, notes: "3-day coverage retainer" },
+      { id: 3, title: "Floral & Decor Setup", category: "Decor", vendor: "Vana Botanicals", paidBy: "Meera", date: "2026-11-02", amount: 145000, notes: "Mandap & dining florals" },
+      { id: 4, title: "Royal Banquet Tasting & Booking", category: "Catering", vendor: "Aangan Culinary", paidBy: "Rahul", date: "2026-11-08", amount: 240000, notes: "Sangeet & reception menu" },
+      { id: 5, title: "Bridal Zardozi Lehenga", category: "Attire", vendor: "Tarun Tahiliani Studio", paidBy: "Aditi", date: "2026-11-12", amount: 165000, notes: "Custom fitting & embroidery" },
+      { id: 6, title: "Mehendi Poolside Venue", category: "Venues", vendor: "Surya Garh Palace", paidBy: "Meera", date: "2026-11-19", amount: 250000, notes: "Daytime terrace buyout" },
+      { id: 7, title: "Candid & Super 8 Reel", category: "Photography", vendor: "Atelier Noor Films", paidBy: "Aditi", date: "2026-11-24", amount: 150000, notes: "Analog film add-on" },
+      { id: 8, title: "Artisanal Mithai & Favors", category: "Catering", vendor: "Bombay Sweet Shop", paidBy: "Meera", date: "2026-12-01", amount: 85000, notes: "Welcome hamper boxes" },
+      { id: 9, title: "Brass & Candlelight Lighting", category: "Decor", vendor: "Vana Botanicals", paidBy: "Rahul", date: "2026-12-05", amount: 95000, notes: "Evening reception ambiance" },
+      { id: 10, title: "Live Chaat & High Tea", category: "Catering", vendor: "Aangan Culinary", paidBy: "Aditi", date: "2026-12-09", amount: 80000, notes: "Mehendi afternoon service" }
+    ];
+
+    let expenses = [...initialExpenses];
+    let editingId = null;
+
+    const tableBody = document.getElementById("expenseTableBody");
+    const emptyState = document.getElementById("emptyState");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const sortSelect = document.getElementById("sortSelect");
+    const searchInput = document.getElementById("searchInput");
+    const totalAmountDisplay = document.getElementById("totalAmountDisplay");
+    const totalEntriesDisplay = document.getElementById("totalEntriesDisplay");
+    const showingCount = document.getElementById("showingCount");
+
+    const modal = document.getElementById("expenseModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const expenseForm = document.getElementById("expenseForm");
+    const openAddModalBtn = document.getElementById("openAddModalBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const cancelModalBtn = document.getElementById("cancelModalBtn");
+
+    function formatINR(num) {
+      return "₹" + Number(num).toLocaleString("en-IN");
+    }
+
+    function formatDate(dateStr) {
+      const d = new Date(dateStr + "T00:00:00");
+      return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function getCategoryBadgeClass(cat) {
+      switch (cat) {
+        case "Venues": return "bg-primary-fixed text-on-primary-fixed";
+        case "Photography": return "bg-secondary-container text-on-secondary-container";
+        case "Catering": return "bg-tertiary-fixed text-on-tertiary-fixed-variant";
+        case "Decor": return "bg-surface-container-high text-on-surface";
+        case "Attire": return "bg-secondary-fixed text-on-secondary-fixed-variant";
+        default: return "bg-surface-container text-on-surface-variant";
+      }
+    }
+
+    function render() {
+      const cat = categoryFilter.value;
+      const sort = sortSelect.value;
+      const query = searchInput.value.trim().toLowerCase();
+
+      let filtered = expenses.filter(item => {
+        const matchesCat = cat === "All" || item.category === cat;
+        const matchesQuery = !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.vendor.toLowerCase().includes(query) ||
+          item.notes.toLowerCase().includes(query) ||
+          item.paidBy.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      filtered.sort((a, b) => {
+        if (sort === "date-desc") return b.date.localeCompare(a.date);
+        if (sort === "date-asc") return a.date.localeCompare(b.date);
+        if (sort === "amount-desc") return b.amount - a.amount;
+        if (sort === "amount-asc") return a.amount - b.amount;
+        return 0;
+      });
+
+      const totalSum = expenses.reduce((sum, item) => sum + Number(item.amount), 0);
+      totalAmountDisplay.textContent = formatINR(totalSum);
+      totalEntriesDisplay.textContent = expenses.length;
+      showingCount.textContent = `Showing ${filtered.length} of ${expenses.length} entries`;
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      tableBody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-surface-container-low/70 transition-colors">
+          <td class="py-3.5 px-5 font-body-md text-body-md font-medium text-on-surface">${item.title}</td>
+          <td class="py-3.5 px-4">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm ${getCategoryBadgeClass(item.category)}">${item.category}</span>
+          </td>
+          <td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant">${item.vendor}</td>
+          <td class="py-3.5 px-4 font-body-md text-body-md text-on-surface">${item.paidBy}</td>
+          <td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">${formatDate(item.date)}</td>
+          <td class="py-3.5 px-4 font-body-md text-body-md font-medium text-on-surface text-right tabular-nums whitespace-nowrap">${formatINR(item.amount)}</td>
+          <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant max-w-[200px] truncate" title="${item.notes}">${item.notes || "—"}</td>
+          <td class="py-3.5 px-5 text-right whitespace-nowrap">
+            <button type="button" onclick="openEditModal(${item.id})" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" aria-label="Edit ${item.title}">
+              <span class="material-symbols-outlined text-[18px]">edit</span>
+            </button>
+            <button type="button" onclick="deleteExpense(${item.id})" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors ml-1" aria-label="Delete ${item.title}">
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function openModal(isEdit = false) {
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      modalTitle.textContent = isEdit ? "Edit Expense" : "Add Expense";
+    }
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      expenseForm.reset();
+      editingId = null;
+    }
+
+    window.openEditModal = function(id) {
+      const item = expenses.find(e => e.id === id);
+      if (!item) return;
+      editingId = id;
+      document.getElementById("inputTitle").value = item.title;
+      document.getElementById("inputCategory").value = item.category;
+      document.getElementById("inputPaidBy").value = item.paidBy;
+      document.getElementById("inputVendor").value = item.vendor;
+      document.getElementById("inputDate").value = item.date;
+      document.getElementById("inputAmount").value = item.amount;
+      document.getElementById("inputNotes").value = item.notes;
+      openModal(true);
+    };
+
+    window.deleteExpense = function(id) {
+      expenses = expenses.filter(e => e.id !== id);
+      render();
+    };
+
+    openAddModalBtn.addEventListener("click", () => {
+      editingId = null;
+      expenseForm.reset();
+      document.getElementById("inputDate").value = new Date().toISOString().split("T")[0];
+      openModal(false);
+    });
+
+    closeModalBtn.addEventListener("click", closeModal);
+    cancelModalBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    expenseForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const payload = {
+        title: document.getElementById("inputTitle").value.trim(),
+        category: document.getElementById("inputCategory").value,
+        paidBy: document.getElementById("inputPaidBy").value,
+        vendor: document.getElementById("inputVendor").value.trim(),
+        date: document.getElementById("inputDate").value,
+        amount: Number(document.getElementById("inputAmount").value),
+        notes: document.getElementById("inputNotes").value.trim()
+      };
+
+      if (editingId !== null) {
+        expenses = expenses.map(item => item.id === editingId ? { ...item, ...payload } : item);
+      } else {
+        const nextId = expenses.length ? Math.max(...expenses.map(e => e.id)) + 1 : 1;
+        expenses.unshift({ id: nextId, ...payload });
+      }
+
+      closeModal();
+      render();
+    });
+
+    categoryFilter.addEventListener("change", render);
+    sortSelect.addEventListener("change", render);
+    searchInput.addEventListener("input", render);
+
+    render();
+  </script>
+</body></html>
