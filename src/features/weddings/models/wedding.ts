@@ -5,6 +5,10 @@ const weddingSchema = new Schema(
     name: { type: String, required: true, trim: true, maxlength: 120 },
     ownerUserId: { type: Schema.Types.ObjectId, required: true, ref: "User", index: true },
     weddingDate: { type: Date },
+    location: {
+      name: { type: String, trim: true, maxlength: 160 },
+      formattedAddress: { type: String, trim: true, maxlength: 160 },
+    },
     status: { type: String, enum: ["ACTIVE", "ARCHIVED"], default: "ACTIVE", required: true },
   },
   { timestamps: true },

@@ -1,9 +1,8 @@
 import { Brand } from "@/components/shared/brand";
-import { dashboardNavigation } from "@/config/dashboard-navigation";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentWorkspace } from "@/features/auth/session";
 import { LogoutButton } from "@/features/auth/components/logout-button";
+import { DashboardNav } from "@/features/dashboard/components/dashboard-nav";
 
 export default async function DashboardLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const workspace = await getCurrentWorkspace();
@@ -13,26 +12,27 @@ export default async function DashboardLayout({ children }: Readonly<{ children:
   return (
     <div className="dashboard-frame">
       <aside className="dashboard-sidebar">
-        <Brand />
-        <div>
-          <p className="mb-2 px-3 text-[0.68rem] tracking-[0.18em] text-[var(--color-muted)] uppercase">Workspace</p>
-          <nav aria-label="Dashboard" className="dashboard-nav">
-            {dashboardNavigation.map(({ label, href }) => (
-              <Link href={href} key={href}>{label}</Link>
-            ))}
-          </nav>
+        <div className="dashboard-sidebar-brand">
+          <Brand />
+          <p className="dashboard-wedding-name">{workspace.wedding.name}</p>
         </div>
-        <p className="mt-auto px-3 text-xs leading-5 text-[var(--color-muted)]">Planning together, one detail at a time.</p>
+        <div>
+          <p className="dashboard-sidebar-label">Workspace</p>
+          <DashboardNav />
+        </div>
+        <div className="dashboard-sidebar-footer">
+          <p>{workspace.user.firstName}{workspace.user.lastName ? ` ${workspace.user.lastName}` : ""}</p>
+          <LogoutButton />
+        </div>
       </aside>
       <div className="dashboard-main">
         <header className="dashboard-topbar">
           <div className="dashboard-topbar-context">
-            <p className="eyebrow">{workspace.wedding.name}</p>
-            <p className="dashboard-topbar-title">Planning with {workspace.user.firstName}</p>
+            <p className="dashboard-topbar-title">{workspace.wedding.name}</p>
           </div>
-          <div className="flex items-center gap-3">
-            <Link className="button button-secondary" href="/dashboard/members">Invite family</Link>
-            <LogoutButton />
+          <div className="dashboard-topbar-actions">
+            <LogoutButton className="dashboard-mobile-logout" />
+            <span aria-label={`Signed in as ${workspace.user.firstName}`} className="dashboard-user-avatar">{workspace.user.firstName.slice(0, 1).toUpperCase()}</span>
           </div>
         </header>
         <main className="dashboard-content">{children}</main>

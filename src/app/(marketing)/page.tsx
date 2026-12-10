@@ -13,6 +13,8 @@ import {
 import { Brand } from "@/components/shared/brand";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { getCurrentUser } from "@/features/auth/session";
+import { LogoutButton } from "@/features/auth/components/logout-button";
 
 export const metadata: Metadata = {
   title: "Wedding planning, beautifully together",
@@ -112,7 +114,9 @@ const moments = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const user = await getCurrentUser();
+
   return (
     <main className="marketing-page">
       <div className="marketing-shell">
@@ -125,8 +129,17 @@ export default function HomePage() {
               <a className="nav-text-link" href="#faq">FAQ</a>
             </div>
             <div className="marketing-nav-actions">
-              <ButtonLink href="/login" variant="secondary">Log in</ButtonLink>
-              <ButtonLink href="/signup">Get started</ButtonLink>
+              {user ? (
+                <>
+                  <ButtonLink href="/dashboard" variant="secondary">Dashboard</ButtonLink>
+                  <LogoutButton redirectTo="/" />
+                </>
+              ) : (
+                <>
+                  <ButtonLink href="/login" variant="secondary">Log in</ButtonLink>
+                  <ButtonLink href="/signup">Get started</ButtonLink>
+                </>
+              )}
             </div>
           </nav>
         </header>

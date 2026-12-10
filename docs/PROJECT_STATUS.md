@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 This file tracks major project milestones. Completed UI or scaffold work does not imply that its backend, authorization, or production workflow is implemented.
 
@@ -34,6 +34,16 @@ This file tracks major project milestones. Completed UI or scaffold work does no
 - Kept the existing signup and login flows functional, added an accessible password visibility toggle, and made “Remember me” control whether the login cookie persists after closing the browser.
 - The “Forgot password?” affordance is present, but password recovery is not implemented yet.
 - **Status:** UI implemented to match the supplied screenshot; included in the completed account and onboarding review.
+
+### Wedding workspace onboarding and first overview
+
+- Rebuilt the first-workspace setup page around the approved Stitch design, collecting a required workspace name plus optional wedding date and location.
+- Persisted the optional date and location on the wedding workspace, and added an owner-only way to edit these details later.
+- Replaced the dashboard placeholder with a first-time overview showing saved details and honest empty states for events, tasks, and guests.
+- Added an active workspace navigation and dashboard shell. Links to planning areas lead to their existing scaffold pages; event, task, and guest creation are not implemented by this milestone.
+- Avoided fabricated counts, progress percentages, ratings, or other workspace data.
+- **Status:** Onboarding and overview UI implemented. Event/task/guest flows and additional dashboard sections still require implementation.
+- **Verification:** Typecheck and lint pass. No test suite was run.
 
 ## In progress
 

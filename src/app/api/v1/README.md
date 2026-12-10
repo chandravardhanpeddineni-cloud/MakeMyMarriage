@@ -8,5 +8,6 @@ Current endpoints:
 - `POST /api/v1/auth/login`
 - `POST /api/v1/auth/logout`
 - `POST /api/v1/weddings`
+- `PATCH /api/v1/weddings`
 
 Wedding-scoped handlers must rely on server-side membership checks; a client-supplied `weddingId` is never authorization.
