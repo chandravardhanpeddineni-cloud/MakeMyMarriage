@@ -4,7 +4,7 @@ Make My Marriage is a Next.js modular monolith for collaborative wedding plannin
 
 ## Development
 
-Use Node.js 22 (or Node.js 20.19 or newer) and npm. Copy `.env.example` to `.env.local`; variables remain optional until their feature is implemented. Never put real credentials in `.env.example` or commit `.env.local`.
+Use Node.js 22 (or Node.js 20.19 or newer) and npm. Copy `.env.example` to `.env.local`. Account and workspace onboarding requires a MongoDB Atlas `MONGODB_URI` and a random `JWT_SECRET` of at least 32 bytes. Other provider variables remain optional until their feature is implemented. Never put real credentials in `.env.example` or commit `.env.local`.
 
 ```sh
 npm run dev

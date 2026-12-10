@@ -19,6 +19,22 @@ This file tracks major project milestones. Completed UI or scaffold work does no
 - Uses illustrative dashboard content and temporary placeholder metrics; these are not live product data or verified claims.
 - **Status:** Homepage UI complete; backend integration is not implemented.
 
+### Account and first wedding workspace onboarding
+
+- Added email/password signup and login with Argon2id password hashes and signed, HTTP-only session cookies.
+- Added transactional wedding workspace and Owner membership creation, enforcing one workspace membership per account.
+- Protected dashboard routes and connected the signup, login, workspace setup, dashboard, and logout flow.
+- **Status:** Feature implemented. Requires a configured MongoDB Atlas URI and a random `JWT_SECRET` of at least 32 bytes to run. Family invite acceptance remains a follow-on feature.
+- **Verification:** Project owner confirms testing and code review are complete.
+
+### Stitch-aligned login page
+
+- Reworked the shared auth layout to match the Stitch login composition: wedding photo card and editorial copy on the left, centered login form card on the right, and a stacked mobile layout.
+- Uses the local Stitch-exported couple photograph so it renders without relying on an external image host.
+- Kept the existing signup and login flows functional, added an accessible password visibility toggle, and made “Remember me” control whether the login cookie persists after closing the browser.
+- The “Forgot password?” affordance is present, but password recovery is not implemented yet.
+- **Status:** UI implemented to match the supplied screenshot; included in the completed account and onboarding review.
+
 ## In progress
 
 - No major feature currently recorded as in progress.
