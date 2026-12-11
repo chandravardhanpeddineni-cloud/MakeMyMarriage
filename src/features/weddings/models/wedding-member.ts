@@ -4,7 +4,7 @@ const weddingMemberSchema = new Schema(
   {
     weddingId: { type: Schema.Types.ObjectId, required: true, ref: "Wedding" },
     userId: { type: Schema.Types.ObjectId, required: true, ref: "User" },
-    role: { type: String, enum: ["OWNER", "MEMBER"], default: "OWNER", required: true },
+    role: { type: String, enum: ["OWNER", "ADMIN", "MANAGER", "MEMBER"], default: "OWNER", required: true },
     joinedAt: { type: Date, required: true, default: Date.now },
   },
   { timestamps: true },

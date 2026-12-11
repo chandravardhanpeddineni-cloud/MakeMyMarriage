@@ -40,9 +40,9 @@ export async function updateWeddingWorkspace(userId: string, input: WeddingCreat
   await connectToDatabase();
   const ownerId = new Types.ObjectId(userId);
   const membership = await WeddingMember.findOne({ userId: ownerId }).lean();
-  if (!membership || membership.role !== "OWNER") throw new WorkspaceNotFoundError();
+  if (!membership || !["OWNER", "ADMIN"].includes(membership.role)) throw new WorkspaceNotFoundError();
 
-  const wedding = await Wedding.findOne({ _id: membership.weddingId, ownerUserId: ownerId });
+  const wedding = await Wedding.findById(membership.weddingId);
   if (!wedding) throw new WorkspaceNotFoundError();
 
   wedding.name = input.name;

@@ -9,6 +9,7 @@ export const serverEnvSchema = z.object({
   MONGODB_URI: optionalEnvironmentValue,
   JWT_SECRET: optionalEnvironmentValue,
   RESEND_API_KEY: optionalEnvironmentValue,
+  RESEND_FROM_EMAIL: optionalEnvironmentValue,
   GOOGLE_PLACES_API_KEY: optionalEnvironmentValue,
   R2_ACCOUNT_ID: optionalEnvironmentValue,
   R2_ACCESS_KEY_ID: optionalEnvironmentValue,

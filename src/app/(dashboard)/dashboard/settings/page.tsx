@@ -9,7 +9,7 @@ export default async function WeddingDetailsPage() {
   const workspace = await getCurrentWorkspace();
   if (!workspace) redirect("/login");
   if (!workspace.wedding) redirect("/wedding/new");
-  if (workspace.membership?.role !== "OWNER") redirect("/dashboard");
+  if (!workspace.membership || !["OWNER", "ADMIN"].includes(workspace.membership.role)) redirect("/dashboard");
 
   const weddingDate = workspace.wedding.weddingDate?.toISOString().slice(0, 10);
   const location = workspace.wedding.location?.name ?? workspace.wedding.location?.formattedAddress ?? "";

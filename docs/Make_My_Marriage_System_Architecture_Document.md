@@ -193,7 +193,7 @@ Use Next.js App Router with TypeScript. The same application hosts the web inter
 | Auth | Signup, login, logout, session verification |
 | Users | User profile and account information |
 | Weddings | Wedding workspace creation and settings |
-| Members | Owner/member membership and invitations |
+| Members | Owner/Admin/Manager membership and invitations |
 | Events | Wedding event records and schedules |
 | Tasks | Planning tasks and completion status |
 | Guests | Guest directory and contact details |
@@ -235,7 +235,7 @@ Every protected wedding resource must be checked against the authenticated user'
 
 1. A wedding owner can invite family members using a unique invitation link or code.
 
-1. The system assigns the Owner or Member role.
+1. The system assigns the Owner, Admin, or Manager role. Owners and Admins can manage invitations, change roles of other non-owner members, and remove other workspace members; Managers can collaborate in the workspace. The Owner and the signed-in admin cannot be changed or removed through member management.
 
 # 6. Data Architecture
 

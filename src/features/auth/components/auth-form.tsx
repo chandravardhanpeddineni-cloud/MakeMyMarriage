@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 type AuthMode = "signup" | "login";
 type ApiErrorBody = { error?: { message?: string; details?: { field: string; message: string }[] } };
 
-export function AuthForm({ mode }: { mode: AuthMode }) {
+export function AuthForm({ mode, inviteToken, inviteEmail }: { mode: AuthMode; inviteToken?: string; inviteEmail?: string }) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -17,6 +17,9 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
   const [showPassword, setShowPassword] = useState(false);
   const [passwordResetNotice, setPasswordResetNotice] = useState(false);
   const isSignup = mode === "signup";
+  const alternateAuthHref = inviteToken
+    ? `${isSignup ? "/login" : "/signup"}?invite=${encodeURIComponent(inviteToken)}`
+    : isSignup ? "/login" : "/signup";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -41,7 +44,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
         setError(result.error?.message ?? "We could not complete that request.");
         return;
       }
-      router.replace(result.data?.redirectTo ?? (isSignup ? "/wedding/new" : "/dashboard"));
+      router.replace(inviteToken ? `/invite/${encodeURIComponent(inviteToken)}` : result.data?.redirectTo ?? (isSignup ? "/wedding/new" : "/dashboard"));
       router.refresh();
     } catch {
       setError("We could not reach the server. Check your connection and try again.");
@@ -69,7 +72,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
 
       <label className="grid gap-2 text-sm font-medium" htmlFor="email">
         Email address
-        <input autoComplete="email" className="auth-input" id="email" name="email" placeholder="Enter your email address" type="email" required />
+        <input autoComplete="email" className="auth-input" defaultValue={inviteEmail} id="email" name="email" placeholder="Enter your email address" readOnly={Boolean(inviteEmail)} type="email" required />
         {fieldErrors.email && <span className="auth-field-error">{fieldErrors.email}</span>}
       </label>
 
@@ -114,12 +117,12 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
 
       {error && <p className="auth-form-error" role="alert">{error}</p>}
       <Button className={isSignup ? "w-full" : "auth-submit w-full"} disabled={pending} type="submit">{pending ? "Please wait…" : isSignup ? "Create account" : "Log in"}</Button>
-      {isSignup && <p className="text-center text-xs leading-5 text-[var(--color-muted)]">Your details are used to create and secure your planning workspace.</p>}
+      {isSignup && <p className="text-center text-xs leading-5 text-[var(--color-muted)]">{inviteToken ? "Create your account to continue with this wedding invitation." : "Your details are used to create and secure your planning workspace."}</p>}
       {!isSignup && passwordResetNotice && <p className="auth-reset-notice" role="status">Password reset isn’t available yet.</p>}
       <p className="text-center text-sm text-[var(--color-muted)]">
         {!isSignup && <span aria-hidden="true" className="login-signup-divider" />}
         {isSignup ? "Already have an account? " : "Don't have an account? "}
-        <Link className="font-medium text-[var(--color-charcoal)] underline underline-offset-4" href={isSignup ? "/login" : "/signup"}>
+        <Link className="font-medium text-[var(--color-charcoal)] underline underline-offset-4" href={alternateAuthHref}>
           {isSignup ? "Log in" : "Sign up"}
         </Link>
       </p>

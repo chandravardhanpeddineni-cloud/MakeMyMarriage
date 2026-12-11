@@ -45,6 +45,18 @@ This file tracks major project milestones. Completed UI or scaffold work does no
 - **Status:** Onboarding and overview UI implemented. Event/task/guest flows and additional dashboard sections still require implementation.
 - **Verification:** Typecheck and lint pass. No test suite was run.
 
+### Member invitations
+
+- Added a responsive Members screen listing current workspace members and pending or expired invitations, with role badges and revoke actions for admins.
+- Added Admin and Manager invitations, seven-day expiring single-use links, SHA-256 token storage, Resend email delivery, and transactional acceptance after the invitee signs in or creates an account with the invited email.
+- Preserved the invitation token when switching between sign-in and sign-up so authentication returns invitees to the acceptance page instead of the new-workspace form.
+- Added an admin-only member removal action and endpoint. The workspace owner and the acting admin cannot be removed through this action.
+- Added Admin/Manager role editing for other non-owner members. Owners and Admins can change another member’s role; the workspace Owner and acting Admin’s own role are protected.
+- Added clear expired, revoked, accepted, email mismatch, already-member, and existing-workspace states. Workspace Owners and Admins can send or revoke invitations; Managers can view the member list.
+- Email sending requires `RESEND_API_KEY` and a verified `RESEND_FROM_EMAIL` in the environment used by the running server.
+- **Status:** UI and API implementation complete; end-to-end email and acceptance flow requires Resend configuration and live verification.
+- **Verification:** Typecheck and lint pass. No end-to-end test was run.
+
 ## In progress
 
 - No major feature currently recorded as in progress.

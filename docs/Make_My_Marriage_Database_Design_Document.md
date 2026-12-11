@@ -165,7 +165,7 @@ location: { name?, formattedAddress?, city?, state?, country?, latitude?, longit
 | _id | ObjectId | Primary key |
 | weddingId | ObjectId | Required reference |
 | userId | ObjectId | Required reference |
-| role | String | OWNER or MEMBER |
+| role | String | OWNER, ADMIN, MANAGER, or legacy MEMBER |
 | joinedAt | Date | Required |
 | createdAt, updatedAt | Date | Timestamps |
 
@@ -179,14 +179,19 @@ Recommended indexes: unique { userId: 1 } to enforce one wedding per user in V1,
 | weddingId | ObjectId | Required |
 | invitedByUserId | ObjectId | Required |
 | email | String | Required, normalized |
+| role | String | ADMIN or MANAGER assigned on acceptance |
 | tokenHash | String | Hash of high-entropy invite token |
 | status | String | PENDING, ACCEPTED, REVOKED, EXPIRED |
+| deliveryStatus | String | PENDING, SENT, FAILED |
+| emailId | String | Optional Resend message identifier |
 | expiresAt | Date | Required |
 | acceptedByUserId | ObjectId | Optional |
 | acceptedAt | Date | Optional |
 | createdAt, updatedAt | Date | Timestamps |
 
 On acceptance, validate expiry/status and account-email rules, create membership, and mark the invite accepted. Ensure the user is not already a member of another wedding.
+
+Recommended indexes: unique `{ tokenHash: 1 }` and unique `{ weddingId: 1, email: 1 }` for records whose status is `PENDING`. Invitation tokens are high-entropy bearer secrets; store only their SHA-256 hash and expire invitations after seven days.
 
 ## 5.5 events
 
