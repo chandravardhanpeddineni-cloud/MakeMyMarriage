@@ -200,16 +200,20 @@ Recommended indexes: unique `{ tokenHash: 1 }` and unique `{ weddingId: 1, email
 | _id | ObjectId | Primary key |
 | weddingId | ObjectId | Required |
 | name | String | Required |
+| eventType | String | CEREMONY or CUSTOM |
+| date | String | Required ISO calendar date (`YYYY-MM-DD`) |
+| startTime | String | Required local time (`HH:mm`) |
+| endTime | String | Optional local time after startTime |
+| timeZone | String | Required IANA timezone for the event |
+| venue | String | Optional |
+| address | String | Optional |
 | description | String | Optional |
-| eventType | String | Optional controlled value or free text |
-| startAt | Date | Required |
-| endAt | Date | Optional; after startAt |
-| location | Object | Optional structured location |
-| notes | String | Optional |
+| dressCode | String | Optional |
+| status | String | ACTIVE or ARCHIVED |
 | createdByUserId | ObjectId | Required |
 | createdAt, updatedAt | Date | Timestamps |
 
-Store timestamps in UTC and use the wedding timezone for local display and scheduling.
+Store the event's local calendar date and times with its IANA timezone so they remain stable across browsers. Scope all event access by weddingId.
 
 ## 5.6 tasks
 
@@ -219,14 +223,16 @@ Store timestamps in UTC and use the wedding timezone for local display and sched
 | weddingId | ObjectId | Required |
 | title | String | Required |
 | description | String | Optional |
-| status | String | TODO, IN_PROGRESS, DONE, CANCELLED |
-| priority | String | LOW, MEDIUM, HIGH; optional |
-| dueAt | Date | Optional |
+| status | String | TODO, IN_PROGRESS, COMPLETED |
+| priority | String | LOW, MEDIUM, HIGH |
+| dueDate | String | Optional ISO calendar date (`YYYY-MM-DD`), stored without a time component |
 | assignedToUserId | ObjectId | Optional; must be wedding member |
 | eventId | ObjectId | Optional reference to event |
 | createdByUserId | ObjectId | Required |
 | completedAt | Date | Optional |
 | createdAt, updatedAt | Date | Timestamps |
+
+Store the due date as an ISO calendar date so it stays on the date selected by the user across browser and server time zones. Only assign users and link events that belong to the same wedding. Members can update the status of tasks assigned to them; Owners, Admins, and Managers can manage any task in the workspace.
 
 ## 5.7 guests
 
@@ -236,20 +242,25 @@ Stores invitees without application accounts. A record represents one invitee or
 | --- | --- | --- |
 | _id | ObjectId | Primary key |
 | weddingId | ObjectId | Required |
-| displayName | String | Required |
+| name | String | Required; individual or family-group label |
 | email | String | Optional, normalized |
 | phone | String | Optional |
-| partySizeInvited | Number | Optional positive integer |
+| maxPartySize | Number | Required positive integer, capped at 50 |
+| eventIds | Array<ObjectId> | Optional references to events in the same wedding |
 | notes | String | Optional |
-| tags | Array<String> | Optional simple labels |
+| rsvpStatus | String | PENDING, ACCEPTED, DECLINED; defaults to PENDING |
+| rsvpPartySize | Number | Optional; accepted headcount, at most maxPartySize |
+| rsvpMessage | String | Optional public response note, maximum 1,000 characters |
+| rsvpRespondedAt | Date | Optional time the latest public response was saved |
 | createdByUserId | ObjectId | Required |
 | createdAt, updatedAt | Date | Timestamps |
 
 Do not make email unique within a wedding: family members may share an email, and some invitees may have no email.
+Each record represents one invitee or family group rather than separate household members. V1 derives a stable signed public RSVP token from the guest ID and the server JWT_SECRET; raw tokens are not stored. The guest record holds the latest consolidated RSVP, so there is no separate RSVP collection in this increment. Rotating JWT_SECRET invalidates existing guest links. Email delivery, invitation history, bulk sharing, and reminders remain future work.
 
 ## 5.8 invitations
 
-Represents a digital invitation sent to a guest or invited party. Delivery status is separate from RSVP response.
+Future collection for tracking invitation delivery and history. V1 link sharing does not create a stored Invitation record or send email.
 
 | Field | Type | Rules |
 | --- | --- | --- |
@@ -268,7 +279,7 @@ Store token hashes, not raw access tokens. Ensure all eventIds and guestId belon
 
 ## 5.9 rsvps
 
-Recommended baseline: one consolidated RSVP per guest/invitation. If event-by-event responses are required, add eventId and use a compound unique index.
+Future collection if RSVP history or per-event responses are needed. V1 stores one latest consolidated response on the guest record; if responses move here, confirm whether they are per guest or per event before adding uniqueness rules.
 
 | Field | Type | Rules |
 | --- | --- | --- |
@@ -277,7 +288,7 @@ Recommended baseline: one consolidated RSVP per guest/invitation. If event-by-ev
 | guestId | ObjectId | Required |
 | invitationId | ObjectId | Required |
 | response | String | PENDING, ACCEPTED, DECLINED |
-| partySizeConfirmed | Number | Optional; <= partySizeInvited |
+| partySizeConfirmed | Number | Optional; <= maxPartySize on the guest record |
 | message | String | Optional |
 | respondedAt | Date | Optional |
 | createdAt, updatedAt | Date | Timestamps |
@@ -390,11 +401,15 @@ The delivery layer must authorize access before returning an image. Do not expos
 | weddingMembers | { userId: 1 } unique | One wedding per user in V1 |
 | weddingMembers | { weddingId: 1, userId: 1 } unique | Prevent duplicate membership |
 | weddingInvites | { tokenHash: 1 } unique | Invite token lookup |
-| events | { weddingId: 1, startAt: 1 } | Chronological event listing |
-| tasks | { weddingId: 1, status: 1, dueAt: 1 } | Task filtering and due dates |
-| guests | { weddingId: 1, displayName: 1 } | Guest list sorting/search |
-| invitations | { weddingId: 1, guestId: 1 } | Guest invitation lookup |
-| rsvps | { invitationId: 1 } unique | One consolidated RSVP |
+| events | { weddingId: 1 } | Wedding-scoped event access |
+| events | { weddingId: 1, date: 1, startTime: 1 } | Chronological event listing |
+| tasks | { weddingId: 1 } | Wedding-scoped task access |
+| tasks | { weddingId: 1, status: 1, dueDate: 1 } | Task filtering and due dates |
+| tasks | { weddingId: 1, assignedToUserId: 1, status: 1 } | Tasks by assignee and status |
+| guests | { weddingId: 1 } | Wedding-scoped guest access |
+| guests | { weddingId: 1, name: 1 } | Guest list sorting |
+| guests | { weddingId: 1, rsvpStatus: 1 } | Guest RSVP-status filtering |
+| guests | { weddingId: 1, eventIds: 1 } | Guest event filtering |
 | vendors | { weddingId: 1, category: 1 } | Vendor filtering |
 | expenses | { weddingId: 1, expenseDate: -1 } | Expense listing |
 | weddingWebsites | { slug: 1 } unique; { weddingId: 1 } unique | Public slug and one website |
@@ -414,9 +429,9 @@ TTL indexes should only be used where automatic deletion is safe. For records wh
 
 - Task assignees must be members of the same wedding.
 
-- Invitation guest and event references must belong to the same wedding.
+- If stored invitation records are added later, their guest and event references must belong to the same wedding.
 
-- RSVP must match the guest/invitation and must not exceed invited party size.
+- Public RSVP writes must resolve a valid signed guest link and enforce the guest's current maximum party size. V1 stores the latest response on the guest record.
 
 - Expense vendor references and gallery upload references must belong to the same wedding.
 
@@ -463,9 +478,9 @@ Use MongoDB transactions for multi-document operations that require atomic consi
 | Use case | Query strategy |
 | --- | --- |
 | Load user's wedding | Find weddingMembers by userId, then load wedding |
-| Dashboard events | Find events by weddingId sorted by startAt |
-| Open tasks | Find tasks by weddingId and status, sorted by dueAt |
-| Guest list | Find guests by weddingId with pagination and indexed sort |
+| Dashboard events | Find events by weddingId sorted by date and startTime |
+| Open tasks | Find tasks by weddingId and status, sorted by dueDate |
+| Guest list | Find guests by weddingId sorted by name |
 | Invitation lookup | Resolve token securely, then verify invitation/guest/wedding relationship |
 | Submit RSVP | Validate invitation and guest; upsert/insert according to unique RSVP rule |
 | Gallery images | Find AVAILABLE galleryUploads by galleryId sorted newest first |

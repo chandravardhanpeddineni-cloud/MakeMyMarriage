@@ -1,5 +1,12 @@
-import { DashboardSection } from "@/features/dashboard/components/dashboard-section";
+import { redirect } from "next/navigation";
+import { getCurrentWorkspace } from "@/features/auth/session";
+import { getWeddingTaskWorkspace } from "@/features/tasks/services/task-service";
+import { TaskWorkspace } from "@/features/tasks/components/task-workspace";
 
-export default function TasksPage() {
-  return <DashboardSection title="Tasks" description="Keep wedding planning steps visible and shared." variant="tasks" />;
+export default async function TasksPage() {
+  const workspace = await getCurrentWorkspace();
+  if (!workspace) redirect("/login");
+  if (!workspace.wedding) redirect("/wedding/new");
+  const taskData = await getWeddingTaskWorkspace(String(workspace.user._id));
+  return <TaskWorkspace {...taskData} />;
 }

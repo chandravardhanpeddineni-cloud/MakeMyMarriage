@@ -1,5 +1,12 @@
-import { DashboardSection } from "@/features/dashboard/components/dashboard-section";
+import { redirect } from "next/navigation";
+import { getCurrentWorkspace } from "@/features/auth/session";
+import { getWeddingGuestWorkspace } from "@/features/guests/services/guest-service";
+import { GuestWorkspace } from "@/features/guests/components/guest-workspace";
 
-export default function GuestsPage() {
-  return <DashboardSection title="Guests" description="Keep invitee details together as your plans take shape." variant="guests" />;
+export default async function GuestsPage() {
+  const workspace = await getCurrentWorkspace();
+  if (!workspace) redirect("/login");
+  if (!workspace.wedding) redirect("/wedding/new");
+  const data = await getWeddingGuestWorkspace(String(workspace.user._id));
+  return <GuestWorkspace {...data} />;
 }

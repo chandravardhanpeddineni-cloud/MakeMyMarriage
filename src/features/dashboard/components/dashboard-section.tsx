@@ -1,7 +1,6 @@
 import Image from "next/image";
 import {
   ArrowDownToLine,
-  Check,
   ExternalLink,
   Globe2,
   ImagePlus,
@@ -13,9 +12,7 @@ import {
 } from "lucide-react";
 
 export type DashboardSectionVariant =
-  | "tasks"
   | "guests"
-  | "invitations"
   | "vendors"
   | "expenses"
   | "website"
@@ -28,16 +25,6 @@ type DashboardSectionProps = {
   variant: DashboardSectionVariant;
 };
 
-const sampleTasks = [
-  { title: "Finalize wedding venue", event: "Wedding Ceremony", due: "12 Oct 2026", owner: "Aditi", done: false },
-  { title: "Confirm photographer", event: "General", due: "20 Oct 2026", owner: "Rahul", done: false },
-  { title: "Review digital invitations", event: "General", due: "02 Nov 2026", owner: "Aditi", done: true },
-  { title: "Finalize guest list", event: "Wedding Ceremony", due: "15 Nov 2026", owner: "Meera Sharma", done: false },
-  { title: "Coordinate decoration", event: "Sangeet", due: "28 Nov 2026", owner: "Meera Sharma", done: false },
-  { title: "Approve Sangeet playlist", event: "Sangeet", due: "18 Dec 2026", owner: "Rahul", done: true },
-  { title: "Confirm catering menu", event: "Reception", due: "14 Jan 2027", owner: "Meera Sharma", done: true },
-];
-
 const sampleGuests = [
   { name: "Vikram & Ananya Sharma", email: "vikram.sharma@example.com", phone: "+91 98201 44512", party: "2", note: "Vegetarian menu", status: "Attending" },
   { name: "Dr. Kavita Iyer", email: "kavita.iyer@example.org", phone: "+91 98450 77821", party: "1", note: "Airport transfer", status: "Pending" },
@@ -45,14 +32,6 @@ const sampleGuests = [
   { name: "Priya & Siddharth Nair", email: "priya.nair@example.com", phone: "+91 99102 33489", party: "3", note: "Sangeet and ceremony", status: "Attending" },
   { name: "Meera & Arjun Kapoor", email: "arjun.kapoor@example.com", phone: "+91 98111 62094", party: "2", note: "Confirming suite preference", status: "Pending" },
   { name: "Nandini Deshmukh", email: "nandini.d@example.com", phone: "+1 415 555 0198", party: "1", note: "Nut allergy", status: "Declined" },
-];
-
-const sampleInvitations = [
-  { name: "Vikram & Meera Kapoor", email: "vikram.kapoor@example.com", guests: "2 guests", state: "Accepted", delivery: "Sent" },
-  { name: "Ananya Sharma", email: "ananya.sharma@example.com", guests: "1 guest", state: "Pending", delivery: "Sent" },
-  { name: "Dr. Arvind & Sunita Rao", email: "arvind.rao@example.com", guests: "4 guests", state: "Pending", delivery: "Queued" },
-  { name: "Rohan Malhotra", email: "rohan.m@example.com", guests: "2 guests", state: "Pending", delivery: "Draft" },
-  { name: "Neha & Kabir Verma", email: "neha.verma@example.com", guests: "2 guests", state: "Declined", delivery: "Sent" },
 ];
 
 const sampleVendors = [
@@ -81,16 +60,8 @@ function DemoSearch({ placeholder }: { placeholder: string }) {
   return <label className="dashboard-demo-search"><Search aria-hidden="true" size={17} /><input aria-label={placeholder} placeholder={placeholder} readOnly /></label>;
 }
 
-function TasksView() {
-  return <div className="dashboard-demo-page"><PageHeading eyebrow="Shared checklist" title="Planning Tasks" description="Keep every responsibility organized across your wedding workspace." action="Add Task" /><div className="dashboard-filter-row"><div><span className="selected">All Tasks (18)</span><span>Pending (6)</span><span>Completed (12)</span></div><DemoSearch placeholder="Search tasks..." /></div><SampleNotice /><div className="dashboard-data-table task-table"><div className="dashboard-table-head"><span>Task</span><span>Event</span><span>Due date</span><span>Assigned to</span></div>{sampleTasks.map((task) => <div className="dashboard-table-row" key={task.title}><span className="task-name"><i className={task.done ? "checked" : ""}>{task.done && <Check size={13} />}</i><strong className={task.done ? "completed" : ""}>{task.title}</strong></span><span><em className="demo-chip">{task.event}</em></span><span>{task.due}</span><span><i className="demo-avatar">{task.owner.slice(0, 1)}</i>{task.owner}</span></div>)}</div></div>;
-}
-
 function GuestsView() {
   return <div className="dashboard-demo-page"><PageHeading eyebrow="Guest list" title="Guest Directory" description="Manage guest details, invitations, and RSVP responses." action="Add Guest" /><div className="guest-metrics demo-panel">{[["Total invited", "240", "guests"], ["Accepted", "164", "68%"], ["Declined", "24", "10%"], ["Pending", "52", "22%"]].map(([label, value, note]) => <div key={label}><span>{label}</span><strong>{value}<small>{note}</small></strong></div>)}<div className="guest-progress"><i /></div></div><div className="dashboard-toolbar"><DemoSearch placeholder="Search by guest name, email, or notes..." /><button className="dashboard-demo-button secondary" disabled type="button"><ArrowDownToLine size={16} /> Export CSV</button></div><SampleNotice /><div className="dashboard-data-table guest-table"><div className="dashboard-table-head"><span>Guest name</span><span>Email address</span><span>Phone number</span><span>Party size</span><span>Notes</span><span>RSVP</span></div>{sampleGuests.map((guest) => <div className="dashboard-table-row" key={guest.email}><strong>{guest.name}</strong><span>{guest.email}</span><span>{guest.phone}</span><span>{guest.party}</span><span>{guest.note}</span><span><em className={`demo-chip ${guest.status.toLowerCase()}`}>{guest.status}</em></span></div>)}</div></div>;
-}
-
-function InvitationsView() {
-  return <div className="dashboard-demo-page"><PageHeading eyebrow="Guest experience" title="Digital Invitations" description="Create, send, and track digital invitations for your guests." action="Create Invitation" /><div className="invitation-summary demo-panel">{[["Accepted", "142"], ["Pending", "38"], ["Declined", "12"]].map(([label, value]) => <span key={label}><i className={label.toLowerCase()} />{label}<strong>{value}</strong></span>)}</div><SampleNotice /><div className="invitation-layout"><div className="invitation-demo-list"><div className="dashboard-filter-row"><div><span className="selected">All</span><span>Draft</span><span>Queued</span><span>Sent</span></div><span>6 sample invitations</span></div>{sampleInvitations.map((invite) => <article key={invite.email}><div><h2>{invite.name}</h2><em className={`demo-chip ${invite.state.toLowerCase()}`}>{invite.state}</em><p>{invite.email} · {invite.guests} · {invite.delivery}</p></div><div><span>Send by email</span><span>Copy sharing link</span></div></article>)}</div><aside className="invitation-card-preview"><p>Live invitation preview</p><div className="invitation-cover"><Image alt="Sample wedding celebration" fill sizes="(max-width: 800px) 90vw, 30vw" src="/images/marketing/reception-evening.jpg" /><span>UDAIPUR, RAJASTHAN · 18 FEB 2027</span></div><div className="invitation-preview-copy"><span>A&amp;R</span><h2 className="editorial">Aditi &amp; Rahul</h2><p>Together with their families, Aditi &amp; Rahul invite you to celebrate their wedding on 18 February 2027 in Udaipur.</p><strong>Celebration schedule</strong><span>Haldi · Sangeet · Wedding ceremony</span></div></aside></div></div>;
 }
 
 function VendorsView() {
@@ -115,9 +86,7 @@ function LivestreamView() {
 
 export function DashboardSection({ title, description, variant }: DashboardSectionProps) {
   switch (variant) {
-    case "tasks": return <TasksView />;
     case "guests": return <GuestsView />;
-    case "invitations": return <InvitationsView />;
     case "vendors": return <VendorsView />;
     case "expenses": return <ExpensesView />;
     case "website": return <WebsiteView />;
