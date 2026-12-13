@@ -21,6 +21,13 @@ This file tracks major project milestones. Completed UI or scaffold work does no
 - Dashboard figures and sample guest, expense, member, event, and theme content are illustrative UI examples, not live wedding data or verified claims. Several product preview areas link to features whose full workflows are still in progress or not implemented.
 - **Status:** Marketing homepage UI updated; the sample product previews are not backend-integrated.
 
+### Stitch-aligned dashboard previews
+
+- Reworked the overview screen and the static Events, Tasks, Guests, Invitations, Vendors, Expenses, Wedding Website, Gallery, and Livestream routes to resemble their corresponding Stitch dashboard screens.
+- Added clearly labeled illustrative dashboard content to these unfinished views so the workspace looks populated during UI development. Sample actions and searches are presentation-only and do not save, filter, or export data.
+- Kept actual wedding name, wedding date, location, member/invitation management, and settings connected to the existing data-backed flows. The overview countdown uses the saved wedding date; its metric cards and activity lists are labeled as sample content.
+- **Status:** Dashboard preview UI complete. The Events route was subsequently replaced with the saved Wedding Events feature below. The remaining sample rows and metrics are not persisted or connected to feature APIs; tasks, guest directory, digital invitation management, vendors, expenses, wedding website editing, gallery management, and livestream configuration still require their production data workflows.
+
 ### Account and first wedding workspace onboarding
 
 - Added email/password signup and login with Argon2id password hashes and signed, HTTP-only session cookies.
@@ -41,10 +48,10 @@ This file tracks major project milestones. Completed UI or scaffold work does no
 
 - Rebuilt the first-workspace setup page around the approved Stitch design, collecting a required workspace name plus optional wedding date and location.
 - Persisted the optional date and location on the wedding workspace, and added an owner-only way to edit these details later.
-- Replaced the dashboard placeholder with a first-time overview showing saved details and honest empty states for events, tasks, and guests.
+- Replaced the dashboard placeholder with a first-time overview showing saved details and honest empty states for events, tasks, and guests at the time of onboarding implementation.
 - Added an active workspace navigation and dashboard shell. Links to planning areas lead to their existing scaffold pages; event, task, and guest creation are not implemented by this milestone.
 - Avoided fabricated counts, progress percentages, ratings, or other workspace data.
-- **Status:** Onboarding and overview UI implemented. Event/task/guest flows and additional dashboard sections still require implementation.
+- **Status:** Onboarding and overview UI implemented. Wedding Events is now implemented below; task and guest flows and additional dashboard sections still require implementation.
 - **Verification:** Typecheck and lint pass. No test suite was run.
 
 ### Member invitations
@@ -59,9 +66,22 @@ This file tracks major project milestones. Completed UI or scaffold work does no
 - **Status:** UI and API implementation complete; end-to-end email and acceptance flow requires Resend configuration and live verification.
 - **Verification:** Typecheck and lint pass. No end-to-end test was run.
 
+### Wedding Events
+
+- Implemented wedding-scoped event storage and APIs for listing, creating, editing, archiving, restoring, and permanently deleting archived ceremonies and custom celebrations. Each record includes its local calendar date, start/end time, IANA time zone, venue, address, description, and dress code.
+- Restricted event mutations to workspace Owners, Admins, and Managers. Members can view the schedule but do not receive mutation controls. Event IDs are always resolved within the authenticated member's wedding.
+- Replaced the static Events preview with responsive list and calendar modes, search, upcoming/past/archived filters, an edit form, archive confirmation, restore action, and empty states based on the Stitch designs.
+- Added a live Events-page countdown for the next active celebration. It counts down to the next event's start, shows remaining time while an event is underway, then advances after its end; it is hidden when no active or future event remains.
+- Added permanent deletion for archived events only, with a confirmation step; active events must be archived first. Event success messages automatically dismiss after four seconds, while errors remain until dismissed.
+- Connected the overview's event count and upcoming-events panel to saved events. Other dashboard sample sections remain illustrative.
+- **Limitations:** Times are stored as local date/time strings alongside each event's IANA time zone; a wedding-wide time zone setting is not yet available. Events that span midnight are not supported. Cover-image uploads are deferred.
+- **Status:** Feature implementation complete, including the live event countdown; ready for owner verification in the running app.
+- **Verification:** `npm run typecheck`, `npm run lint`, and `git diff --check` pass. ESLint reports four pre-existing warnings in `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs`; no event feature errors remain.
+
 ## In progress
 
 - No major feature currently recorded as in progress.
+
 
 ## Planned
 

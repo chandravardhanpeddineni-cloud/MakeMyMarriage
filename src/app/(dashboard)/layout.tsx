@@ -8,6 +8,9 @@ export default async function DashboardLayout({ children }: Readonly<{ children:
   const workspace = await getCurrentWorkspace();
   if (!workspace) redirect("/login");
   if (!workspace.wedding) redirect("/wedding/new");
+  const weddingDateLabel = workspace.wedding.weddingDate
+    ? new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(workspace.wedding.weddingDate)
+    : null;
 
   return (
     <div className="dashboard-frame">
@@ -28,7 +31,7 @@ export default async function DashboardLayout({ children }: Readonly<{ children:
       <div className="dashboard-main">
         <header className="dashboard-topbar">
           <div className="dashboard-topbar-context">
-            <p className="dashboard-topbar-title">{workspace.wedding.name}</p>
+            <p className="dashboard-topbar-title">{workspace.wedding.name}{weddingDateLabel && ` · ${weddingDateLabel}`}</p>
           </div>
           <div className="dashboard-topbar-actions">
             <LogoutButton className="dashboard-mobile-logout" />
