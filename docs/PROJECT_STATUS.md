@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-11
+Last updated: 2026-12-13
 
 This file tracks major project milestones. Completed UI or scaffold work does not imply that its backend, authorization, or production workflow is implemented.
 
@@ -14,10 +14,12 @@ This file tracks major project milestones. Completed UI or scaffold work does no
 
 ### Marketing homepage
 
-- Built the homepage at `/` with a responsive hero, sample wedding workspace preview, product highlights, feature overview, moments imagery, how-it-works section, YouTube livestream note, FAQ, and signup call to action.
-- Aligned the page layout with the latest Stitch homepage design, including the centered content shell, desktop navigation, and responsive hero layout.
-- Uses illustrative dashboard content and temporary placeholder metrics; these are not live product data or verified claims.
-- **Status:** Homepage UI complete; backend integration is not implemented.
+- Built the homepage at `/` with a responsive editorial hero, illustrative wedding dashboard, planning approach comparison, six product preview sections, workspace overview, how-it-works steps, wedding theme previews, privacy information, FAQ, and a full-width signup call to action.
+- Reworked the page structure, navigation, and expanded footer to align with the Stitch “Luxury Wedding Planning Landing Page” design. Replaced the previous celebration photo strip with Stitch's private gallery collage and removed the livestream promotion.
+- The four-image collage uses the existing local Haldi, Mehendi, and reception photos plus Stitch's couple portrait image.
+- The private gallery product preview now also displays the Haldi and Mehendi photos, replacing the empty image placeholders.
+- Dashboard figures and sample guest, expense, member, event, and theme content are illustrative UI examples, not live wedding data or verified claims. Several product preview areas link to features whose full workflows are still in progress or not implemented.
+- **Status:** Marketing homepage UI updated; the sample product previews are not backend-integrated.
 
 ### Account and first wedding workspace onboarding
 
