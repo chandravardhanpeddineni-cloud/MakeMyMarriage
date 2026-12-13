@@ -11,11 +11,9 @@ export const serverEnvSchema = z.object({
   RESEND_API_KEY: optionalEnvironmentValue,
   RESEND_FROM_EMAIL: optionalEnvironmentValue,
   GOOGLE_PLACES_API_KEY: optionalEnvironmentValue,
-  R2_ACCOUNT_ID: optionalEnvironmentValue,
-  R2_ACCESS_KEY_ID: optionalEnvironmentValue,
-  R2_SECRET_ACCESS_KEY: optionalEnvironmentValue,
-  R2_BUCKET_NAME: optionalEnvironmentValue,
-  R2_DELIVERY_BASE_URL: optionalEnvironmentValue,
+  CLOUDINARY_CLOUD_NAME: optionalEnvironmentValue,
+  CLOUDINARY_API_KEY: optionalEnvironmentValue,
+  CLOUDINARY_API_SECRET: optionalEnvironmentValue,
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;

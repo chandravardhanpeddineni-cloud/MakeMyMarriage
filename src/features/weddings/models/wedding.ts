@@ -9,6 +9,8 @@ const weddingSchema = new Schema(
       name: { type: String, trim: true, maxlength: 160 },
       formattedAddress: { type: String, trim: true, maxlength: 160 },
     },
+    galleryShareEnabled: { type: Boolean, default: false, required: true },
+    galleryShareSecret: { type: String, select: false },
     status: { type: String, enum: ["ACTIVE", "ARCHIVED"], default: "ACTIVE", required: true },
   },
   { timestamps: true },

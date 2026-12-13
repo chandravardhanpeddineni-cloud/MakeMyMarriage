@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-13
+Last updated: 2026-12-14
 
 This file tracks major project milestones. Completed UI or scaffold work does not imply that its backend, authorization, or production workflow is implemented.
 
@@ -111,11 +111,18 @@ This file tracks major project milestones. Completed UI or scaffold work does no
 - **Status:** Implementation complete; verify invitation copying, public submission, repeat updates, and workspace role behavior in the running app.
 - **Verification:** `npm run typecheck`, `npm run lint`, and `git diff --check` pass. ESLint reports four existing warnings in `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs`. No live database or multi-user concurrency run has been performed.
 
-## In progress
+### Wedding Gallery
 
-- No major feature currently recorded as in progress.
-
+- Replaced the Gallery sample preview with a wedding-scoped album and photo workspace. Owners, Admins, and Managers can create/edit/delete albums, associate an active wedding event, upload JPG/PNG/WebP images, edit captions, choose album covers, and delete photos. Members can browse and download individual photos.
+- Added direct signed uploads to Cloudinary's `authenticated` image delivery using server-only credentials. The server validates uploaded Cloudinary resources before saving metadata; images are limited to 10 MB and metadata stays in MongoDB rather than storing image binaries.
+- `npm run cloudinary:check` has succeeded against the locally configured Cloudinary account. The same three server-only variables must also be configured in Vercel for production uploads and delivery.
+- Added one revocable, unlisted guest gallery link per wedding. Guests do not sign in and can see only albums explicitly marked as shared. Public gallery pages do not expose workspace management data and are excluded from search indexing.
+- Added responsive empty states, album cards, photo grids, upload progress, caption editing, cover selection, link controls, and delete confirmations, following the saved Stitch gallery reference and approved V1 scope.
+- **Limitations:** Guest uploads, comments, bulk sharing, album ZIP downloads, and photo editing are excluded. Guests can download individual photos only from albums marked as shared while the gallery link is enabled. Authenticated Cloudinary delivery URLs are signed, but previously copied image URLs are not individually time-limited; disabling the guest link blocks the public gallery page and future image URLs. Uploads are limited to 10 MB by the app and Cloudinary Free plan; verify the provider limit if the account plan changes. Production needs the three Cloudinary variables configured in Vercel.
+- **Status:** Feature implementation complete; requires owner verification with the configured Cloudinary account and more than one workspace role.
+- **Verification:** Typecheck, lint, and end-to-end gallery checks have not yet been run in this increment.
 
 ## Planned
 
+- **Guest account/dashboard flow — product decision pending:** A scratch note proposed letting guests follow an invitation link, sign in, and land on a Guest Dashboard, without being prompted to create a wedding workspace. This differs from the current no-account public RSVP link at `/rsvp/[token]`; decide whether guests should have accounts and what they can access before planning implementation.
 - Implement the approved product features described in the architecture and database design documents. Update this status file when each major feature is built or its status materially changes.

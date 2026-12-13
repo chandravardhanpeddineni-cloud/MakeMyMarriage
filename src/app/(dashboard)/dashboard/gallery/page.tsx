@@ -1,5 +1,5 @@
-import { DashboardSection } from "@/features/dashboard/components/dashboard-section";
+import { GalleryWorkspace } from "@/features/gallery/components/gallery-workspace";
 
 export default function GalleryPage() {
-  return <DashboardSection title="Gallery" description="Keep celebration photos in a private shared gallery." variant="gallery" />;
+  return <GalleryWorkspace />;
 }

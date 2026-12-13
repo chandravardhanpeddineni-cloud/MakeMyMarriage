@@ -126,8 +126,8 @@ V1 uses a Modular Monolith. The application is deployed as one Next.js applicati
 | Business modules | Domain-focused services and repositories |
 | Persistence | MongoDB Atlas with Mongoose |
 | Authentication | Custom email/password authentication; secure HTTP-only cookie session |
-| Object storage | Private Cloudflare R2 bucket |
-| Image delivery | Cloudflare Worker-mediated access to private R2 objects |
+| Image storage | Cloudinary authenticated image assets |
+| Image delivery | Server-generated signed Cloudinary URLs; application-authorized download routes |
 | Email | Resend Batch API |
 | Vendor discovery | Google Places API |
 | Hosting | Vercel |
@@ -153,7 +153,7 @@ V1 uses a Modular Monolith. The application is deployed as one Next.js applicati
 
 Browser / Next.js UI  →  Next.js Route Handlers (REST)  →  Authentication & Authorization  →  Domain Services  →  Mongoose  →  MongoDB Atlas
 
-Supporting integrations: Next.js application → Resend (email); browser → presigned upload URL → private Cloudflare R2; image request → Cloudflare Worker → private R2; vendor search → Google Places API; application deployment → Vercel.
+Supporting integrations: Next.js application → Resend (email); browser → application-issued signed upload parameters → Cloudinary; gallery reads and downloads → application authorization → signed Cloudinary delivery; vendor search → Google Places API; application deployment → Vercel.
 
 # 4. Application Architecture
 
@@ -202,8 +202,8 @@ Use Next.js App Router with TypeScript. The same application hosts the web inter
 | Vendors | Google Places discovery and saved vendor records |
 | Expenses | Wedding expense records |
 | Website | Public wedding website and predefined themes |
-| Gallery | Gallery metadata and private access links |
-| Uploads | Upload authorization and R2 object metadata |
+| Gallery | Wedding albums, photo metadata, access links, and photo downloads |
+| Cloudinary | Signed image uploads, authenticated asset delivery, and asset deletion |
 | Livestream | YouTube livestream embed configuration |
 | Email | Resend batch email integration |
 
@@ -258,8 +258,8 @@ MongoDB Atlas is the selected managed database. Mongoose is the proposed ODM for
 | vendors | Saved vendor records linked to a wedding; may retain Google Place ID |
 | expenses | Expense records belonging to a wedding |
 | weddingWebsites | Public website configuration and selected predefined theme |
-| galleries | Private gallery metadata and access configuration |
-| galleryUploads | Uploaded object metadata and gallery relationship |
+| weddingGalleryAlbums | Wedding gallery albums, event association, guest-sharing flag, and cover photo |
+| weddingGalleryPhotos | Cloudinary asset metadata scoped to a wedding and album |
 | weddingInvites | Member invitation tokens/codes and expiry/status |
 
 ## 6.3 Data Modelling Principles
@@ -288,35 +288,36 @@ MongoDB Atlas is the selected managed database. Mongoose is the proposed ODM for
 
 - invitation and join tokens: unique token hash and expiry/status fields
 
-- gallery uploads: galleryId and creation timestamp
+- gallery albums: weddingId and creation timestamp; weddingId, sharedWithGuests, and creation timestamp for guest-visible albums
+- gallery photos: weddingId, albumId, and creation timestamp; unique publicId
 
 # 7. File Storage and Gallery Architecture
 
 ## 7.1 Storage Choice
 
-Cloudflare R2 is the selected object-storage platform. Store original uploaded images only in V1; no image resizing, transformation, or processing pipeline is included.
+Cloudinary is the image-storage and delivery provider. Images use the `authenticated` delivery type. MongoDB stores album and asset metadata; image bytes and Cloudinary credentials remain in Cloudinary and server environment configuration respectively. The current implementation supports JPG, PNG, and WebP uploads up to 10 MB and does not add an image transformation pipeline.
 
 ## 7.2 Upload Flow
 
-1. The browser requests upload authorization from the application.
+1. An authorized workspace member requests upload authorization from the application for a specific wedding album.
 
-1. The application authenticates the uploader or validates the guest upload link, checks gallery access, and validates file metadata/limits.
+1. The application checks the member's wedding role and album ownership, then signs Cloudinary upload parameters for an authenticated asset with a generated asset ID and allowed image formats.
 
-1. The application creates a short-lived presigned upload URL for a private R2 object key.
+1. The browser uploads directly to Cloudinary using the signed parameters; the Cloudinary API secret remains on the server.
 
-1. The browser uploads the original file directly to R2.
+1. The application checks the resulting Cloudinary asset and enforces the 10 MB stored-photo limit before writing its metadata to MongoDB; invalid assets are removed as best-effort cleanup.
 
 1. The browser/application confirms completion; the application stores metadata in MongoDB.
 
 ## 7.3 Private Gallery Access and Delivery
 
-The gallery is private and accessible through unique links. The R2 bucket should remain private. A recommended delivery design is a Cloudflare Worker in front of R2: it validates the gallery/image access token and then retrieves the object from the private bucket. Do not expose a public bucket URL that bypasses gallery authorization.
+Workspace gallery reads require wedding membership. A single unlisted, revocable per-wedding link can expose only albums explicitly marked as shared. The public route verifies the link and sharing state before listing the selected albums. Cloudinary authenticated delivery URLs are signed on the server. Photo downloads go through an application route that rechecks workspace membership or guest-link album access before returning an attachment. Previously issued signed Cloudinary URLs are not individually time-limited, so disabling the guest link blocks future public-page access but does not revoke URLs already copied.
 
-An alternative is issuing short-lived signed GET URLs after authorization. The final access-token format, revocation behavior, and Worker implementation should be finalized during detailed design.
+The public gallery route verifies the HMAC link, wedding status, and album sharing flag on each request. Download routes repeat that authorization check before proxying the image as an attachment. Signed Cloudinary image URLs are not individually time-limited.
 
 ## 7.4 Guest Upload Links
 
-Guest upload links or QR codes should contain unguessable tokens. Store token hashes where practical, enforce expiry/revocation, scope each token to the intended gallery, and apply upload size/type limits.
+Guest uploads are outside the current increment. Guest gallery access uses one per-wedding HMAC-signed link; only shared albums and their photos are returned. Disable or rotate the link to stop access through the public gallery route.
 
 # 8. Email Architecture
 
@@ -372,8 +373,7 @@ A versioned prefix such as /api/v1 is recommended for REST endpoints. Use consis
 
 | Integration | Purpose | V1 approach |
 | --- | --- | --- |
-| Cloudflare R2 | Image object storage | Private bucket; direct browser uploads via short-lived presigned URLs |
-| Cloudflare Worker | Private image delivery | Validate access to gallery images before reading from R2 |
+| Cloudinary | Image storage and delivery | Authenticated assets; signed direct uploads and delivery URLs; server-side asset validation and deletion |
 | Resend | Email delivery | Batch API, small batches, awaited request handling |
 | Google Places API | Vendor discovery | Search and select/save vendor records |
 | YouTube | Livestream | Embed YouTube livestream; no native streaming infrastructure |
@@ -396,7 +396,7 @@ Use separate environment configuration and, where practical, separate database/s
 
 ## 12.3 Configuration
 
-Secrets and credentials (MongoDB connection string, JWT/session secrets, Resend API key, Google Places key, R2 credentials, and signing secrets) must be stored in the deployment platform's environment-variable/secret configuration, not committed to source control.
+Secrets and credentials (MongoDB connection string, JWT/session secrets, Resend API key, Google Places key, Cloudinary cloud name/API key/API secret, and signing secrets) must be stored in the deployment platform's environment-variable/secret configuration, not committed to source control.
 
 ## 12.4 Database Connections
 
@@ -412,9 +412,9 @@ Reuse cached MongoDB connections within the serverless runtime where possible to
 
 - Hash passwords with Argon2id; never store plaintext passwords.
 
-- Use short-lived, scoped presigned upload URLs.
+- Keep Cloudinary upload signatures scoped to generated public IDs, authenticated delivery, and allowed image formats; never expose the API secret.
 
-- Keep the R2 bucket private and validate private gallery access on delivery.
+- Use Cloudinary's authenticated delivery and authorize gallery access in application services before returning image data or downloads.
 
 - Use high-entropy, expiring, revocable invitation and gallery tokens; avoid storing raw tokens where feasible.
 
@@ -451,8 +451,8 @@ The modular monolith is sufficient for the expected V1 scope and keeps deploymen
 | Decision | Current direction / follow-up |
 | --- | --- |
 | JWT lifecycle | Finalize access-token expiry, refresh strategy, rotation, and revocation. |
-| Gallery access tokens | Define token format, expiry, revocation, and Worker validation contract. |
-| R2 upload policy | Finalize maximum file size, allowed formats, object-key strategy, and upload completion verification. |
+| Gallery access tokens | Implemented as one HMAC-signed, revocable link per wedding; guest visibility is album-scoped. Previously issued Cloudinary URLs are not individually revocable. |
+| Upload byte-limit enforcement | Keep direct uploads. The selected Cloudinary Free plan has a 10 MB maximum image size, matching the app cap and enforced by Cloudinary before storage. This is a plan limit, not a per-request signature field or a separately adjustable account setting; verify it again if the Cloudinary plan changes. |
 | Resend batch behavior | Confirm current provider batch limits, retry policy, and minimal delivery tracking. |
 | API response contract | Define common success/error payloads and endpoint naming in the API Specification. |
 | MongoDB schema | Finalize document structures, references, indexes, and delete behavior in the Database Design Document. |
@@ -460,7 +460,7 @@ The modular monolith is sufficient for the expected V1 scope and keeps deploymen
 
 # 17. Conclusion
 
-The approved V1 architecture for Make My Marriage is a Next.js and TypeScript modular monolith deployed on Vercel, backed by MongoDB Atlas and Mongoose. It uses custom email/password authentication, Zod validation, Cloudflare R2 for private original-image storage, Resend for batched email delivery, Google Places for vendor discovery, and YouTube embeds for livestreaming. The design intentionally avoids microservices, dedicated queues, complex RBAC, external observability platforms, and other infrastructure not required by V1.
+The current V1 architecture for Make My Marriage is a Next.js and TypeScript modular monolith deployed on Vercel, backed by MongoDB Atlas and Mongoose. It uses custom email/password authentication, Zod validation, Cloudinary for authenticated gallery image storage and delivery, Resend for email delivery, Google Places for vendor discovery, and YouTube embeds for livestreaming. The design avoids microservices, dedicated queues, and infrastructure not required by V1.
 
 # Appendix A — Key Architecture Decisions
 
@@ -478,8 +478,8 @@ The approved V1 architecture for Make My Marriage is a Next.js and TypeScript mo
 | Authentication | Custom email/password; no Better Auth or Auth.js |
 | Signup verification | No email verification in V1 |
 | Session | JWT in secure HTTP-only cookie; lifecycle details open |
-| Object storage | Cloudflare R2 |
-| Image handling | Original files only; no processing pipeline |
+| Image storage and delivery | Cloudinary authenticated image assets |
+| Image handling | JPG/PNG/WebP; direct signed upload; 10 MB post-upload validation; no transformation pipeline |
 | Gallery | Private, unique-link access |
 | Email | Resend Batch API; small batches; no separate queue |
 | Vendor discovery | Google Places API |

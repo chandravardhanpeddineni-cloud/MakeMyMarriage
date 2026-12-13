@@ -3,8 +3,6 @@ import {
   ArrowDownToLine,
   ExternalLink,
   Globe2,
-  ImagePlus,
-  LockKeyhole,
   MapPin,
   Plus,
   Search,
@@ -16,7 +14,6 @@ export type DashboardSectionVariant =
   | "vendors"
   | "expenses"
   | "website"
-  | "gallery"
   | "livestream";
 
 type DashboardSectionProps = {
@@ -76,10 +73,6 @@ function WebsiteView() {
   return <div className="dashboard-demo-page"><PageHeading eyebrow="Share your story" title="Wedding Website" description="Share wedding details and schedule with a predefined theme." action="Publish Website" /><SampleNotice /><div className="website-dashboard-layout"><section className="demo-panel"><div className="website-status"><span><i /> Sample published preview</span><span>makemymarriage.com/aditi-and-rahul</span></div><h2>Choose a theme</h2><p>Select a curated editorial layout for your wedding website.</p><div className="website-theme-picker"><article className="selected"><div className="website-theme-swatch classic"><span>Aditi &amp; Rahul</span></div><strong>Classic Editorial</strong><small>Serif typography &amp; warm ivory</small></article><article><div className="website-theme-swatch minimal"><span>ADITI / RAHUL</span></div><strong>Contemporary Minimal</strong><small>Clean grid &amp; sans-serif</small></article><article><div className="website-theme-swatch celebration"><span>Aditi weds Rahul</span></div><strong>Indian Celebration</strong><small>Muted bronze &amp; festive warmth</small></article></div><h2>Website content</h2><p>Sample welcome message and event details shown in the preview.</p></section><aside className="website-live-preview"><div className="website-preview-bar"><span>Live desktop preview</span><Globe2 size={16} /></div><Image alt="Wedding reception in a courtyard" className="website-preview-image" height={280} src="/images/marketing/reception-evening.jpg" width={460} /><div><p>18 February 2027 · Udaipur, Rajasthan</p><h2 className="editorial">Aditi &amp; Rahul</h2><span>Together with our families, we invite you to celebrate.</span><hr /><strong>Celebration schedule</strong><p>Mehendi · Sangeet · Wedding Ceremony · Reception</p></div></aside></div></div>;
 }
 
-function GalleryView() {
-  return <div className="dashboard-demo-page"><PageHeading eyebrow="Private by default" title="Private Galleries" description="Keep your wedding memories close and share them through private links." action="Upload Photos" /><div className="gallery-privacy-callout demo-panel"><LockKeyhole size={17} /><span>Private by default — access is shared using unique gallery links.</span></div><div className="gallery-album-toolbar"><div><h2 className="editorial">Haldi &amp; Mehendi</h2><span>4 sample photos · Newest first</span></div><span className="demo-chip accepted">View access active</span></div><div className="gallery-share-grid"><article className="demo-panel"><div><LockKeyhole size={16} /><strong>View access link</strong><span>Active</span></div><p>Lets invited people view and download photos.</p><small>…/gallery/view-8492</small><span className="readonly-action">Copy link</span></article><article className="demo-panel"><div><ImagePlus size={16} /><strong>Upload access link</strong><span>Active</span></div><p>Lets invited guests contribute their own photos.</p><small>…/gallery/upload-3104</small><span className="readonly-action">Copy link</span></article></div><SampleNotice /><div className="gallery-photo-grid">{[["haldi-celebration.jpg", "Haldi celebration"], ["mehendi-gathering.jpg", "Mehendi gathering"], ["reception-evening.jpg", "Reception evening"], ["haldi-celebration.jpg", "Family celebration"]].map(([src, label], index) => <figure key={`${label}-${index}`}><Image alt={label} fill sizes="(max-width: 600px) 45vw, 22vw" src={`/images/marketing/${src}`} /><figcaption>{label}<small>Uploaded by {index % 2 ? "Guest" : "Aditi"}</small></figcaption></figure>)}</div></div>;
-}
-
 function LivestreamView() {
   return <div className="dashboard-demo-page"><PageHeading eyebrow="Guest access" title="Livestream" description="Embed an existing YouTube livestream on your public wedding website." action="Save Configuration" /><p className="livestream-disclaimer"><Video size={17} /> Make My Marriage embeds your YouTube livestream on your wedding website; it does not host or operate the livestream.</p><SampleNotice /><div className="livestream-dashboard-grid"><section className="demo-panel"><h2>Stream configuration</h2><p>Sample YouTube broadcast details and visibility.</p><label>YouTube livestream URL<input readOnly value="https://youtube.com/live/sample-wedding-stream" /></label><label>Stream title<input readOnly value="Aditi & Rahul — Wedding Ceremony" /></label><label>Associated wedding event<input readOnly value="Wedding Ceremony · 18 Feb 2027" /></label><span className="demo-switch"><i /> Display on wedding website</span></section><section className="demo-panel livestream-player"><div className="player-screen"><Video size={42} /><span>Sample YouTube player preview</span><button aria-label="Play preview" disabled type="button">▶</button></div><div><span className="demo-chip accepted">Scheduled · 18 Feb 2027</span><h2>Aditi &amp; Rahul — Wedding Ceremony</h2><p>Preview only · Not connected to a live broadcast</p></div></section></div></div>;
 }
@@ -90,7 +83,6 @@ export function DashboardSection({ title, description, variant }: DashboardSecti
     case "vendors": return <VendorsView />;
     case "expenses": return <ExpensesView />;
     case "website": return <WebsiteView />;
-    case "gallery": return <GalleryView />;
     case "livestream": return <LivestreamView />;
     default: return <div className="dashboard-demo-page"><PageHeading eyebrow="Wedding workspace" title={title} description={description} /><SampleNotice /></div>;
   }

@@ -53,7 +53,7 @@ const features = [
     number: "04",
     eyebrow: "Private wedding galleries",
     title: "Keep the memories close.",
-    detail: "Create a private gallery and invite people to view or contribute celebration photos.",
+    detail: "Create private albums and choose which celebration photos to share with guests.",
     icon: Images,
     preview: "gallery",
   },
@@ -89,7 +89,7 @@ const steps = [
   {
     number: "03",
     title: "Celebrate and share",
-    detail: "Share your wedding details and collect memories in a private gallery.",
+    detail: "Share your wedding details and invite guests to view selected gallery albums.",
   },
 ];
 
@@ -156,7 +156,7 @@ const faqs = [
   },
   {
     question: "Can guests share wedding photos?",
-    answer: "You can create a private gallery and share a link that lets invited people view or contribute photos.",
+    answer: "You can share one unlisted gallery link and choose which albums guests can view.",
   },
   {
     question: "Can I track wedding expenses?",
@@ -217,7 +217,7 @@ function FeaturePreview({ type }: { type: string }) {
       <div className="product-preview gallery-preview" aria-label="Sample private gallery layout">
         <div className="preview-topline"><span><LockKeyhole size={13} /> Private gallery · Haldi &amp; Mehendi</span><em>Invite only</em></div>
         <div className="gallery-placeholders"><div className="gallery-photo"><Image alt="Haldi celebration" fill sizes="(max-width: 680px) 28vw, 16vw" src="/images/marketing/haldi-celebration.jpg" /></div><div className="gallery-photo"><Image alt="Mehendi gathering" fill sizes="(max-width: 680px) 28vw, 16vw" src="/images/marketing/mehendi-gathering.jpg" /></div><span className="gallery-upload"><Images size={19} /> Add a photo</span></div>
-        <div className="gallery-links"><span>View-only link</span><span>Photo upload link</span></div>
+        <div className="gallery-links"><span>Guest gallery link · Albums you choose to share</span></div>
       </div>
     );
   }
@@ -316,7 +316,7 @@ export default async function HomePage() {
 
         <section aria-labelledby="themes-heading" className="content-section themes-section"><div className="section-intro"><p className="eyebrow">Predefined themes</p><h2 className="editorial" id="themes-heading">Your wedding deserves its own beautiful space.</h2><p>Share your story and wedding details through a dedicated wedding website.</p></div><div className="theme-grid">{themes.map(({ name, couple, date, style }) => <article className={`theme-card ${style}`} key={name}><span className="eyebrow">Wedding website preview</span><div className="theme-card-content"><small>Together with their families</small><h3 className="editorial">{couple}</h3><p>{date}</p><span>Schedule · Venue · RSVP</span></div><div className="theme-card-footer"><strong>{name}</strong><span>Sample theme preview</span></div></article>)}</div></section>
 
-        <section aria-labelledby="moments-heading" className="moments-section stitch-moments-section"><div className="moments-copy"><p className="eyebrow">Private galleries</p><h2 className="editorial" id="moments-heading">The moments worth keeping, together.</h2><p>Create private galleries for your celebrations and invite friends and family to view or contribute photos through unique sharing links.</p><div className="gallery-access-note"><div className="gallery-access-heading"><span><LockKeyhole size={14} /> Private gallery access</span><em>Protected</em></div><div className="gallery-access-links"><span>View-only link <strong>Share with guests</strong></span><span>Photo-upload link <strong>Collect family photos</strong></span></div></div></div><div className="moments-grid">{moments.map(({ src, alt, label }, index) => <figure className={`moment-card moment-card-${index + 1}`} key={label}><Image alt={alt} fill sizes="(max-width: 680px) 90vw, 28vw" src={src} /><figcaption>{label}</figcaption></figure>)}</div></section>
+        <section aria-labelledby="moments-heading" className="moments-section stitch-moments-section"><div className="moments-copy"><p className="eyebrow">Private galleries</p><h2 className="editorial" id="moments-heading">The moments worth keeping, together.</h2><p>Create private albums for your celebrations and share one unlisted guest link for the photos you choose to show.</p><div className="gallery-access-note"><div className="gallery-access-heading"><span><LockKeyhole size={14} /> Private gallery access</span><em>Protected</em></div><div className="gallery-access-links"><span>Guest gallery link <strong>Only selected albums</strong></span></div></div></div><div className="moments-grid">{moments.map(({ src, alt, label }, index) => <figure className={`moment-card moment-card-${index + 1}`} key={label}><Image alt={alt} fill sizes="(max-width: 680px) 90vw, 28vw" src={src} /><figcaption>{label}</figcaption></figure>)}</div></section>
 
         <section aria-labelledby="privacy-heading" className="content-section privacy-section" id="privacy"><div className="privacy-copy"><p className="eyebrow">Privacy and trust</p><h2 className="editorial" id="privacy-heading">Your wedding details deserve thoughtful care.</h2><p>Your workspace is for the people you invite and the details you choose to share.</p></div><div className="privacy-grid"><article><LockKeyhole size={18} /><h3>Private workspace</h3><p>Wedding planning details are available to workspace members.</p></article><article><Images size={18} /><h3>Gallery links you control</h3><p>Share gallery access with invited guests using private links.</p></article><article><ShieldCheck size={18} /><h3>Personal accounts</h3><p>Sign in to your account to access your wedding workspace.</p></article></div></section>
 

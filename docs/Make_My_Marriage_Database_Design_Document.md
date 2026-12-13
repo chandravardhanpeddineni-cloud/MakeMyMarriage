@@ -67,7 +67,8 @@ This document translates the approved V1 product scope and System Architecture D
 
 - No household hierarchy or per-family-member RSVP model.
 
-- Private gallery; original images stored in Cloudflare R2.
+- Gallery images are uploaded directly to Cloudinary with `authenticated` delivery; binary data and Cloudinary credentials stay outside MongoDB. The app accepts JPG/PNG/WebP images up to 10 MB and validates the actual Cloudinary asset size after upload. The selected Cloudinary Free plan's server-side maximum image size is 10 MB, matching the app cap and rejecting oversized images before storage. This plan limit cannot be bound to an individual upload signature and must be rechecked if the account plan changes.
+- Gallery access is one unlisted, revocable wedding link. Only albums explicitly shared by the couple appear to guests; guest uploads are not in this increment.
 
 - Google Places supports discovery; selected vendors are saved in the app database.
 
@@ -82,7 +83,7 @@ This document translates the approved V1 product scope and System Architecture D
 | A3 | An invitation may cover one or more wedding events. | Determines invitation.eventIds. |
 | A4 | Member invitations are separate from guest invitations. | Different security and lifecycle. |
 | A5 | One active public website slug and predefined theme per wedding. | Avoids custom domains/site builder. |
-| A6 | Gallery access links are scoped to VIEW or UPLOAD permissions. | Supports private access and guest uploads. |
+| A6 | A wedding has one guest-view gallery link; albums opt into guest visibility. | Album sharing and gallery-link state determine public visibility. |
 
 # 3. Collection Overview
 
@@ -100,9 +101,8 @@ This document translates the approved V1 product scope and System Architecture D
 | vendors | Saved vendor records | Wedding |
 | expenses | Expense records | Wedding |
 | weddingWebsites | Public website configuration | Wedding |
-| galleries | Private gallery metadata | Wedding |
-| galleryAccessLinks | Scoped private gallery links | Wedding |
-| galleryUploads | R2 object metadata | Wedding + gallery |
+| weddingGalleryAlbums | Wedding gallery albums | Wedding |
+| weddingGalleryPhotos | Authenticated Cloudinary asset metadata | Wedding + album |
 
 # 4. Relationship Model
 
@@ -118,7 +118,9 @@ Wedding 1 — N WeddingInvites
 
 Guest 1 — N RSVPs; Invitation 1 — N RSVPs (depending on RSVP granularity)
 
-Gallery 1 — N GalleryUploads and GalleryAccessLinks
+Wedding 1 — N WeddingGalleryAlbums — N WeddingGalleryPhotos
+
+Wedding 1 — 0..1 guest gallery link (enabled flag and per-wedding signing secret)
 
 MongoDB does not enforce relational foreign keys. The application must verify referenced document existence and wedding ownership before mutations.
 
@@ -345,53 +347,48 @@ V1 records expenses only; do not add budget caps, split payments, installments, 
 
 Do not store arbitrary executable HTML or scripts. Validate content against a versioned Zod schema.
 
-## 5.13 galleries
+## 5.13 weddingGalleryAlbums
 
 | Field | Type | Rules |
 | --- | --- | --- |
 | _id | ObjectId | Primary key |
 | weddingId | ObjectId | Required |
-| name | String | Required |
-| description | String | Optional |
-| visibility | String | PRIVATE in V1 |
+| name | String | Required, 2–100 characters |
+| description | String | Optional, max 600 characters |
+| eventId | ObjectId | Optional same-wedding event reference |
+| sharedWithGuests | Boolean | Default false |
+| coverPhotoId | ObjectId | Optional photo in the same album |
 | createdByUserId | ObjectId | Required |
 | createdAt, updatedAt | Date | Timestamps |
 
-Keep gallery metadata separate from access credentials. Store R2 object metadata in galleryUploads, not image binary data in MongoDB.
+Owners, Admins, and Managers manage albums. Members can browse. Event IDs and cover-photo IDs must resolve within the same wedding and album.
 
-## 5.14 galleryAccessLinks
-
-| Field | Type | Rules |
-| --- | --- | --- |
-| _id | ObjectId | Primary key |
-| weddingId | ObjectId | Required |
-| galleryId | ObjectId | Required |
-| tokenHash | String | Hash of random token |
-| permissions | Array<String> | VIEW and/or UPLOAD |
-| status | String | ACTIVE, REVOKED, EXPIRED |
-| expiresAt | Date | Optional or required by link policy |
-| createdByUserId | ObjectId | Optional |
-| createdAt | Date | Timestamp |
-
-Use separate view and upload links if audiences/permissions differ. Validate token, scope, expiry, and revocation on every request.
-
-## 5.15 galleryUploads
+## 5.14 weddingGalleryPhotos
 
 | Field | Type | Rules |
 | --- | --- | --- |
 | _id | ObjectId | Primary key |
 | weddingId | ObjectId | Required |
-| galleryId | ObjectId | Required |
-| uploadedByUserId | ObjectId | Optional; null for guest uploads |
-| uploadedViaLinkId | ObjectId | Optional galleryAccessLinks reference |
-| objectKey | String | Required private R2 object key |
-| originalFileName | String | Optional sanitized display name |
-| contentType | String | Validated allowlist |
-| sizeBytes | Number | Positive integer within configured limit |
-| status | String | PENDING, AVAILABLE, FAILED, DELETED |
+| albumId | ObjectId | Required same-wedding album reference |
+| publicId | String | Required Cloudinary public ID |
+| version | Number | Required Cloudinary asset version |
+| format | String | `jpg`, `jpeg`, `png`, or `webp` |
+| width, height | Number | Positive image dimensions |
+| bytes | Number | 1 byte–10 MB |
+| caption | String | Optional, max 240 characters |
+| uploadedByUserId | ObjectId | Required registered member |
 | createdAt, updatedAt | Date | Timestamps |
 
-The delivery layer must authorize access before returning an image. Do not expose a public R2 URL that bypasses gallery permissions.
+Images use Cloudinary's `authenticated` delivery type. Signed delivery URLs are generated server-side; never store or return the API secret.
+
+## 5.15 Wedding gallery sharing fields
+
+| Field | Type | Rules |
+| --- | --- | --- |
+| galleryShareEnabled | Boolean | Default false; immediately gates guest access |
+| galleryShareSecret | String | Random per-wedding signing secret; server-only, excluded from default projections |
+
+The guest token is derived as `<weddingId>.<HMAC-SHA256(weddingId, galleryShareSecret)>`; the raw token is not persisted. The public route verifies the signature and enabled state, then returns only guest-shared albums. Disabling the link immediately closes the public page. Replacing the per-wedding secret can rotate the link.
 
 # 6. Index Design
 
@@ -413,9 +410,10 @@ The delivery layer must authorize access before returning an image. Do not expos
 | vendors | { weddingId: 1, category: 1 } | Vendor filtering |
 | expenses | { weddingId: 1, expenseDate: -1 } | Expense listing |
 | weddingWebsites | { slug: 1 } unique; { weddingId: 1 } unique | Public slug and one website |
-| galleries | { weddingId: 1 } | List galleries |
-| galleryAccessLinks | { tokenHash: 1 } unique; { galleryId: 1, status: 1 } | Validate/manage access links |
-| galleryUploads | { galleryId: 1, createdAt: -1 } | List gallery images |
+| weddingGalleryAlbums | { weddingId: 1, createdAt: -1 } | List albums newest first |
+| weddingGalleryAlbums | { weddingId: 1, sharedWithGuests: 1, createdAt: -1 } | List albums for guest gallery |
+| weddingGalleryPhotos | { weddingId: 1, albumId: 1, createdAt: -1 } | List album images newest first |
+| weddingGalleryPhotos | { publicId: 1 } unique | Prevent duplicate Cloudinary assets |
 
 TTL indexes should only be used where automatic deletion is safe. For records whose status/history matters, mark expired/revoked rather than deleting them automatically.
 
@@ -433,9 +431,9 @@ TTL indexes should only be used where automatic deletion is safe. For records wh
 
 - Public RSVP writes must resolve a valid signed guest link and enforce the guest's current maximum party size. V1 stores the latest response on the guest record.
 
-- Expense vendor references and gallery upload references must belong to the same wedding.
+- Expense vendor references, gallery event references, photo records, and cover photos must belong to the same wedding; cover photos must also belong to their album.
 
-- Gallery links must be active, unexpired, and carry the requested permission.
+- Guest gallery reads must verify the signed wedding token, enabled flag, and per-album guest-sharing setting.
 
 - Normalize emails before lookup and uniqueness checks.
 
@@ -449,11 +447,11 @@ TTL indexes should only be used where automatic deletion is safe. For records wh
 
 - Decide whether guest invitation/RSVP history must be retained before deleting a guest.
 
-- When deleting an upload, update metadata and remove the R2 object through an authorized cleanup operation.
+- When deleting an upload, update metadata and remove the Cloudinary asset through an authorized cleanup operation.
 
-- Revoking a gallery link must take effect immediately; do not rely only on expiry.
+- Disabling a gallery link must stop public page access immediately; guest upload links are not part of this version.
 
-- Define a deliberate wedding deletion workflow covering child collections and R2 objects.
+- Define a deliberate wedding deletion workflow covering child collections and Cloudinary assets.
 
 Use MongoDB transactions for multi-document operations that require atomic consistency, such as accepting a member invitation and creating membership, where supported by the Atlas deployment.
 
@@ -461,17 +459,17 @@ Use MongoDB transactions for multi-document operations that require atomic consi
 
 - Never trust client-provided weddingId, userId, guestId, galleryId, or objectKey without server-side authorization.
 
-- Never expose passwordHash, tokenHash, raw JWTs, invitation tokens, or gallery tokens in API responses.
+- Never expose passwordHash, tokenHash, raw JWTs, invitation tokens, gallery signing secrets, or Cloudinary API secrets in API responses.
 
 - Generate high-entropy random tokens and persist only their hashes.
 
-- Keep the R2 bucket private and authorize image delivery through the Cloudflare Worker path.
+- Use Cloudinary's authenticated delivery for private gallery assets and authorize access through the application before issuing signed delivery URLs.
 
-- Limit guest upload endpoints by token scope, expiry, file type, file size, and rate.
+- Validate signed upload completion with Cloudinary's Admin API, enforce image formats and the 10 MB stored-photo limit, and restrict upload signing to authorized workspace roles. The Cloudinary Free plan's maximum image-size allowance provides the provider-side pre-storage cap; presets and signatures do not provide a per-file byte ceiling.
 
 - Avoid logging guest contact details unless operationally necessary.
 
-- Use least-privilege MongoDB and R2 credentials.
+- Keep Cloudinary API credentials server-side and use least-privilege MongoDB credentials.
 
 # 10. Representative Query Patterns
 
@@ -483,7 +481,8 @@ Use MongoDB transactions for multi-document operations that require atomic consi
 | Guest list | Find guests by weddingId sorted by name |
 | Invitation lookup | Resolve token securely, then verify invitation/guest/wedding relationship |
 | Submit RSVP | Validate invitation and guest; upsert/insert according to unique RSVP rule |
-| Gallery images | Find AVAILABLE galleryUploads by galleryId sorted newest first |
+| Gallery albums | Find weddingGalleryAlbums by weddingId sorted newest first; load photos by albumId |
+| Guest gallery | Verify the per-wedding signed link, then find shared albums and their photos |
 | Public website | Find weddingWebsites by unique slug and require isPublished |
 
 # 11. Mongoose Implementation Guidance
@@ -512,7 +511,7 @@ Use MongoDB transactions for multi-document operations that require atomic consi
 | Guest party size | Confirm whether one guest record can represent multiple invitees. | Changes guest and RSVP fields. |
 | Invitation coverage | Confirm whether one invitation can cover multiple events. | Determines eventIds array. |
 | Member invite matching | Prefer acceptance by invited email; define secure alternate flow if needed. | Account linking and access control. |
-| Gallery link types | Confirm separate view/upload links and expiry policy. | Access-link scopes and UI. |
+| Gallery image-link expiry | Use authenticated delivery; add short-lived token delivery if immediate expiry of previously copied image URLs becomes necessary. | Cloudinary delivery configuration and cache behavior. |
 | Website content | Confirm exact predefined-theme sections. | Content schema/versioning. |
 | Currency | Confirm INR-only or multi-currency. | Expense schema and UI. |
 
@@ -530,10 +529,10 @@ Use MongoDB transactions for multi-document operations that require atomic consi
 
 1. Implement website configuration and public slug resolution.
 
-1. Implement galleries, access links, R2 upload metadata, and private image authorization.
+1. Implement weddingGalleryAlbums, weddingGalleryPhotos, Cloudinary authenticated delivery, and the revocable guest-view link.
 
 1. Add indexes and cross-wedding access integration tests before production.
 
 # 14. Conclusion
 
-This proposed V1 model organizes data around the wedding workspace as the tenant boundary. It separates registered users from guest records, models Owner/Member collaboration explicitly, stores R2 object metadata rather than image binaries, and separates member invitations from guest invitations and gallery access links. Confirm the open product decisions—especially RSVP granularity, guest party size, invitation event coverage, gallery link permissions, and currency—before freezing schemas and implementing APIs.
+This proposed V1 model organizes data around the wedding workspace as the tenant boundary. It separates registered users from guest records, models Owner/Member collaboration explicitly, stores Cloudinary asset metadata rather than image binaries, and separates member invitations from guest invitations and gallery access links. Confirm the open product decisions—especially RSVP granularity, guest party size, invitation event coverage, gallery link permissions, and currency—before freezing schemas and implementing APIs.
