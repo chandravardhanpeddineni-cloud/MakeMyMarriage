@@ -1,9 +1,7 @@
 import Image from "next/image";
 import {
   ArrowDownToLine,
-  ExternalLink,
   Globe2,
-  MapPin,
   Plus,
   Search,
   Video,
@@ -11,8 +9,6 @@ import {
 
 export type DashboardSectionVariant =
   | "guests"
-  | "vendors"
-  | "expenses"
   | "website"
   | "livestream";
 
@@ -31,20 +27,6 @@ const sampleGuests = [
   { name: "Nandini Deshmukh", email: "nandini.d@example.com", phone: "+1 415 555 0198", party: "1", note: "Nut allergy", status: "Declined" },
 ];
 
-const sampleVendors = [
-  { type: "Venues", name: "Jagmandir Courtyard", place: "Udaipur, Rajasthan", detail: "Shortlisted for the sunset Sangeet and lakeside reception." },
-  { type: "Photographers", name: "Atelier Veda Studios", place: "Udaipur, Rajasthan", detail: "Editorial and candid photography. Portfolio review to schedule." },
-  { type: "Caterers", name: "Saffron & Spice Catering", place: "Udaipur, Rajasthan", detail: "Rajasthani menu tasting and vegetarian options requested." },
-  { type: "Decorators", name: "Marigold & Moss Decor", place: "Udaipur, Rajasthan", detail: "Ivory mogra, brass accents, and olive foliage moodboard." },
-];
-
-const sampleExpenses = [
-  { title: "Venue booking advance", category: "Venues", vendor: "Jagmandir Courtyard", paidBy: "Aditi", date: "12 Jan 2027", amount: "₹6,00,000" },
-  { title: "Photography retainer", category: "Photography", vendor: "Atelier Veda Studios", paidBy: "Rahul", date: "18 Jan 2027", amount: "₹1,25,000" },
-  { title: "Catering tasting", category: "Catering", vendor: "Saffron & Spice", paidBy: "Meera", date: "24 Jan 2027", amount: "₹35,000" },
-  { title: "Floral design deposit", category: "Decor", vendor: "Marigold & Moss", paidBy: "Aditi", date: "02 Feb 2027", amount: "₹85,000" },
-];
-
 function SampleNotice() {
   return <p className="dashboard-sample-notice">Illustrative sample content · Not saved to your workspace</p>;
 }
@@ -61,14 +43,6 @@ function GuestsView() {
   return <div className="dashboard-demo-page"><PageHeading eyebrow="Guest list" title="Guest Directory" description="Manage guest details, invitations, and RSVP responses." action="Add Guest" /><div className="guest-metrics demo-panel">{[["Total invited", "240", "guests"], ["Accepted", "164", "68%"], ["Declined", "24", "10%"], ["Pending", "52", "22%"]].map(([label, value, note]) => <div key={label}><span>{label}</span><strong>{value}<small>{note}</small></strong></div>)}<div className="guest-progress"><i /></div></div><div className="dashboard-toolbar"><DemoSearch placeholder="Search by guest name, email, or notes..." /><button className="dashboard-demo-button secondary" disabled type="button"><ArrowDownToLine size={16} /> Export CSV</button></div><SampleNotice /><div className="dashboard-data-table guest-table"><div className="dashboard-table-head"><span>Guest name</span><span>Email address</span><span>Phone number</span><span>Party size</span><span>Notes</span><span>RSVP</span></div>{sampleGuests.map((guest) => <div className="dashboard-table-row" key={guest.email}><strong>{guest.name}</strong><span>{guest.email}</span><span>{guest.phone}</span><span>{guest.party}</span><span>{guest.note}</span><span><em className={`demo-chip ${guest.status.toLowerCase()}`}>{guest.status}</em></span></div>)}</div></div>;
 }
 
-function VendorsView() {
-  return <div className="dashboard-demo-page"><PageHeading eyebrow="Wedding directory" title="Vendors" description="Discover wedding vendors and keep your saved directory organized." action="Add Vendor" /><div className="dashboard-filter-row"><div><span className="selected">Saved Vendors (6)</span><span>Discover Vendors</span></div><div className="dashboard-demo-toggle"><span className="selected">All</span><span>Venues</span><span>Photographers</span><span>Caterers</span></div></div><SampleNotice /><div className="vendor-demo-grid">{sampleVendors.map((vendor) => <article className="demo-panel" key={vendor.name}><span className="eyebrow">{vendor.type}</span><h2 className="editorial">{vendor.name}</h2><p className="vendor-place"><MapPin size={15} />{vendor.place}</p><p>{vendor.detail}</p><div className="vendor-card-footer"><span>Saved to your sample list</span><ExternalLink size={15} /></div></article>)}</div></div>;
-}
-
-function ExpensesView() {
-  return <div className="dashboard-demo-page"><PageHeading eyebrow="Wedding budget" title="Expenses" description="Maintain a clear record of your wedding expenses." action="Add Expense" /><div className="expense-summary-grid"><article className="demo-panel"><span>Total recorded expenses</span><strong className="editorial">₹18,40,000</strong><small>Sample total · 12 entries</small></article><article className="demo-panel"><span>Category breakdown</span><div className="expense-categories"><span>Venues <i><b style={{ width: "78%" }} /></i></span><span>Photography <i><b style={{ width: "56%" }} /></i></span><span>Catering <i><b style={{ width: "42%" }} /></i></span><span>Decor <i><b style={{ width: "30%" }} /></i></span></div></article></div><div className="dashboard-filter-row"><div><span className="selected">All Categories</span><span>Venues</span><span>Photography</span><span>Catering</span><span>Decor</span></div><span>Sort: Newest first</span></div><SampleNotice /><div className="dashboard-data-table expense-table"><div className="dashboard-table-head"><span>Expense title</span><span>Category</span><span>Vendor</span><span>Paid by</span><span>Date</span><span>Amount</span></div>{sampleExpenses.map((expense) => <div className="dashboard-table-row" key={expense.title}><strong>{expense.title}</strong><span>{expense.category}</span><span>{expense.vendor}</span><span>{expense.paidBy}</span><span>{expense.date}</span><strong>{expense.amount}</strong></div>)}</div></div>;
-}
-
 function WebsiteView() {
   return <div className="dashboard-demo-page"><PageHeading eyebrow="Share your story" title="Wedding Website" description="Share wedding details and schedule with a predefined theme." action="Publish Website" /><SampleNotice /><div className="website-dashboard-layout"><section className="demo-panel"><div className="website-status"><span><i /> Sample published preview</span><span>makemymarriage.com/aditi-and-rahul</span></div><h2>Choose a theme</h2><p>Select a curated editorial layout for your wedding website.</p><div className="website-theme-picker"><article className="selected"><div className="website-theme-swatch classic"><span>Aditi &amp; Rahul</span></div><strong>Classic Editorial</strong><small>Serif typography &amp; warm ivory</small></article><article><div className="website-theme-swatch minimal"><span>ADITI / RAHUL</span></div><strong>Contemporary Minimal</strong><small>Clean grid &amp; sans-serif</small></article><article><div className="website-theme-swatch celebration"><span>Aditi weds Rahul</span></div><strong>Indian Celebration</strong><small>Muted bronze &amp; festive warmth</small></article></div><h2>Website content</h2><p>Sample welcome message and event details shown in the preview.</p></section><aside className="website-live-preview"><div className="website-preview-bar"><span>Live desktop preview</span><Globe2 size={16} /></div><Image alt="Wedding reception in a courtyard" className="website-preview-image" height={280} src="/images/marketing/reception-evening.jpg" width={460} /><div><p>18 February 2027 · Udaipur, Rajasthan</p><h2 className="editorial">Aditi &amp; Rahul</h2><span>Together with our families, we invite you to celebrate.</span><hr /><strong>Celebration schedule</strong><p>Mehendi · Sangeet · Wedding Ceremony · Reception</p></div></aside></div></div>;
 }
@@ -80,8 +54,6 @@ function LivestreamView() {
 export function DashboardSection({ title, description, variant }: DashboardSectionProps) {
   switch (variant) {
     case "guests": return <GuestsView />;
-    case "vendors": return <VendorsView />;
-    case "expenses": return <ExpensesView />;
     case "website": return <WebsiteView />;
     case "livestream": return <LivestreamView />;
     default: return <div className="dashboard-demo-page"><PageHeading eyebrow="Wedding workspace" title={title} description={description} /><SampleNotice /></div>;

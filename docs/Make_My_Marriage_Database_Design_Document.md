@@ -306,13 +306,13 @@ For consolidated RSVP, unique index { invitationId: 1 }. For event-specific RSVP
 | name | String | Required |
 | category | String | Optional |
 | phone, email, website | String | Optional contact fields |
-| location | Object | Optional structured location |
-| googlePlaceId | String | Optional Google Places ID |
-| notes | String | Optional |
+| location | String | Optional address/location entered by a workspace member |
+| googlePlaceId | String | Optional Google Place ID; omitted for manual vendors; the only Google Places field persisted |
+| notes | String | Optional, entered by a workspace member |
 | createdByUserId | ObjectId | Required |
 | createdAt, updatedAt | Date | Timestamps |
 
-Manual vendor entry must work without a Google Place ID. Follow Google Places attribution and applicable data storage/use requirements.
+Manual vendor entry works without a Google Place ID. Vendor name, category, contact details, location, and notes are entered by workspace members. Google Places search data is displayed transiently with attribution and is not copied into the vendor record; only the Place ID may be retained to link back to Google Maps.
 
 ## 5.11 expenses
 
@@ -320,18 +320,19 @@ Manual vendor entry must work without a Google Place ID. Follow Google Places at
 | --- | --- | --- |
 | _id | ObjectId | Primary key |
 | weddingId | ObjectId | Required |
-| title | String | Required |
-| amount | Number | Required non-negative; consider integer minor units |
-| currency | String | ISO 4217; confirm INR-only vs multi-currency |
-| category | String | Optional |
-| vendorId | ObjectId | Optional vendor reference |
-| paidByUserId | ObjectId | Optional member reference |
-| expenseDate | Date | Optional |
-| notes | String | Optional |
+| title | String | Required, trimmed, 2–160 characters |
+| amount | Number | Required positive total amount |
+| amountPaid | Number | Required, zero or greater, no more than amount; defaults to zero |
+| currency | String | Required three-letter currency code; currently selected from the supported UI currency list |
+| category | String | Required; Venue, Catering, Photography, Floral & Decor, Attire & Beauty, Entertainment, Transportation, Accommodation, Invitations & Stationery, or Other |
+| vendorId | ObjectId | Optional reference to a vendor in the same wedding |
+| paymentStatus | String | Required: UNPAID, PARTIALLY_PAID, or PAID; must agree with amountPaid and amount |
+| expenseDate | String | Required ISO calendar date (`YYYY-MM-DD`) |
+| notes | String | Optional, maximum 1,200 characters |
 | createdByUserId | ObjectId | Required |
 | createdAt, updatedAt | Date | Timestamps |
 
-V1 records expenses only; do not add budget caps, split payments, installments, or payment transactions.
+The UI derives the paid total from `amountPaid` and the outstanding total from `amount - amountPaid`, grouped by currency. A partially paid record requires a positive amountPaid smaller than its total; a paid record requires amountPaid to equal the total, and an unpaid record requires zero. This is a current balance field, not a payment transaction ledger. V1 does not include budget caps, split payments, installments, receipt attachments, or transaction history. Mutations are limited to Owners, Admins, and Managers; all reads and vendor references are scoped to the active wedding.
 
 ## 5.12 weddingWebsites
 
@@ -407,8 +408,12 @@ The guest token is derived as `<weddingId>.<HMAC-SHA256(weddingId, galleryShareS
 | guests | { weddingId: 1, name: 1 } | Guest list sorting |
 | guests | { weddingId: 1, rsvpStatus: 1 } | Guest RSVP-status filtering |
 | guests | { weddingId: 1, eventIds: 1 } | Guest event filtering |
-| vendors | { weddingId: 1, category: 1 } | Vendor filtering |
-| expenses | { weddingId: 1, expenseDate: -1 } | Expense listing |
+| vendors | { weddingId: 1, category: 1, name: 1 } | Wedding-scoped list, category filter, and sorting |
+| vendors | { weddingId: 1, googlePlaceId: 1 } unique, partial where googlePlaceId is a string | Prevent saving the same Google place twice in one wedding |
+| expenses | { weddingId: 1, expenseDate: -1, createdAt: -1 } | Wedding-scoped expenses, newest date first |
+| expenses | { weddingId: 1, category: 1, expenseDate: -1 } | Filter expenses by category and date |
+| expenses | { weddingId: 1, vendorId: 1, expenseDate: -1 } | Filter expenses by vendor and date |
+| expenses | { weddingId: 1, paymentStatus: 1, expenseDate: -1 } | Filter expenses by payment status and date |
 | weddingWebsites | { slug: 1 } unique; { weddingId: 1 } unique | Public slug and one website |
 | weddingGalleryAlbums | { weddingId: 1, createdAt: -1 } | List albums newest first |
 | weddingGalleryAlbums | { weddingId: 1, sharedWithGuests: 1, createdAt: -1 } | List albums for guest gallery |
@@ -513,7 +518,7 @@ Use MongoDB transactions for multi-document operations that require atomic consi
 | Member invite matching | Prefer acceptance by invited email; define secure alternate flow if needed. | Account linking and access control. |
 | Gallery image-link expiry | Use authenticated delivery; add short-lived token delivery if immediate expiry of previously copied image URLs becomes necessary. | Cloudinary delivery configuration and cache behavior. |
 | Website content | Confirm exact predefined-theme sections. | Content schema/versioning. |
-| Currency | Confirm INR-only or multi-currency. | Expense schema and UI. |
+| Currency | V1 supports a curated multi-currency list; dashboard totals remain grouped by currency. | Add or remove currencies from the form's supported list when requirements change. |
 
 # 13. Recommended Implementation Order
 
@@ -525,7 +530,7 @@ Use MongoDB transactions for multi-document operations that require atomic consi
 
 1. Confirm RSVP granularity, then implement guests, invitations, and RSVPs.
 
-1. Implement vendors and expenses.
+1. Implement the remaining approved product features; Vendors and Expenses are implemented.
 
 1. Implement website configuration and public slug resolution.
 

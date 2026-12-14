@@ -94,7 +94,7 @@ V1 intentionally keeps authorization simple. It does not introduce complex, conf
 
 - Accommodation and travel management
 
-- Budget limits, split expenses, and installment workflows
+- Budget limits, split expenses, installment workflows, receipts, and payment transaction history. Expenses may store one current cumulative amount-paid value for balance summaries.
 
 - Vendor marketplace, booking, or payments
 
@@ -341,13 +341,13 @@ Do not rely on unawaited background promises in Vercel functions. Keep batches w
 
 ## 9.1 Vendor Discovery
 
-Google Places API is used for vendor discovery. A user searches for a vendor, reviews the returned place information, and may select/save it as a vendor record in the application's MongoDB database. Manual vendor entry is also supported.
+Google Places API (Places API New Text Search) is used for server-side vendor discovery. Search results are requested only when a signed-in member submits a search, use a field mask for place ID, display name, formatted address, and primary type, and are returned to the client without caching. Results include Google Maps attribution. Workspace members can save a Place ID as a Maps link, but vendor names, categories, addresses, and contact details must be entered into the app by the user rather than copied from Google Places. Manual vendor entry does not require Google configuration. The API key is server-only and configured as `GOOGLE_PLACES_API_KEY`.
 
 V1 does not include a vendor marketplace, booking workflow, vendor payments, or transaction handling. Google Places attribution and applicable storage/use policies must be followed.
 
 ## 9.2 Location Representation
 
-Store structured location fields where available: name, formatted address, city, state, country, latitude, longitude, optional Google Place ID, landmark, and additional details. GeoJSON/geospatial indexing can be introduced if proximity search becomes a requirement; it is not necessary by default.
+The V1 vendor model stores a member-entered location/address string and an optional Google Place ID. Google Places search result content is transient and is not written into MongoDB. GeoJSON/geospatial indexing can be introduced if proximity search becomes a requirement; it is not necessary by default.
 
 # 10. Validation, API Design, and Error Handling
 

@@ -18,15 +18,15 @@ This file tracks major project milestones. Completed UI or scaffold work does no
 - Reworked the page structure, navigation, and expanded footer to align with the Stitch “Luxury Wedding Planning Landing Page” design. Replaced the previous celebration photo strip with Stitch's private gallery collage and removed the livestream promotion.
 - The four-image collage uses the existing local Haldi, Mehendi, and reception photos plus Stitch's couple portrait image.
 - The private gallery product preview now also displays the Haldi and Mehendi photos, replacing the empty image placeholders.
-- Dashboard figures and sample guest, expense, member, event, and theme content are illustrative UI examples, not live wedding data or verified claims. Several product preview areas link to features whose full workflows are still in progress or not implemented.
+- Dashboard figures and sample guest, expense, member, event, and theme content on the marketing homepage are illustrative UI examples, not live wedding data or verified claims. Several product preview areas link to features whose full workflows are still in progress or not implemented.
 - **Status:** Marketing homepage UI updated; the sample product previews are not backend-integrated.
 
 ### Stitch-aligned dashboard previews
 
 - Reworked the overview screen and the static Events, Tasks, Guests, Invitations, Vendors, Expenses, Wedding Website, Gallery, and Livestream routes to resemble their corresponding Stitch dashboard screens.
 - Added clearly labeled illustrative dashboard content to these unfinished views so the workspace looks populated during UI development. Sample actions and searches are presentation-only and do not save, filter, or export data.
-- Kept actual wedding name, wedding date, location, member/invitation management, and settings connected to the existing data-backed flows. The overview countdown uses the saved wedding date; its metric cards and activity lists are labeled as sample content.
-- **Status:** Dashboard preview UI complete. The Events, Tasks, and Guests routes were subsequently replaced with their saved data features below. The remaining sample rows and metrics are not persisted or connected to feature APIs; digital invitation management, vendors, expenses, wedding website editing, gallery management, and livestream configuration still require their production data workflows.
+- Kept actual wedding name, wedding date, location, member/invitation management, and settings connected to the existing data-backed flows. The overview countdown uses the saved wedding date.
+- **Status:** Dashboard preview UI complete. The Events, Tasks, Guests, Vendors, and Expenses routes were subsequently replaced with their saved data features below. The remaining sample rows and metrics are not persisted or connected to feature APIs; wedding website editing and livestream configuration still require their production data workflows.
 
 ### Account and first wedding workspace onboarding
 
@@ -85,9 +85,29 @@ This file tracks major project milestones. Completed UI or scaffold work does no
 - Task overdue indicators use the signed-in member's browser-local calendar date, recalculated while the Tasks page remains open.
 - Task edits retain an already linked same-wedding event if it has since been archived; new links still require an active event. The edit form labels that existing archived event.
 - Replaced the static Tasks preview with a responsive task workspace: All Tasks, My Tasks, and Completed views; search and status, priority, member, and event filters; edit/delete confirmation; inline three-state status selectors; and empty/no-match states.
-- Connected the overview task count and task preview to persisted tasks. Guest and expense sample summaries remain illustrative.
+- Connected the overview task count and task preview to persisted tasks. Guest and expense sample summaries were subsequently connected to persisted records in their respective feature milestones.
 - Made the overview task status controls interactive: authorized workspace roles can complete/reopen any task, while Members can change status only on tasks assigned to them. Status updates use the same permission-checked endpoint as the Tasks page.
 - **Status:** Feature implementation complete; requires validation in the running app with multiple workspace roles.
+
+### Vendors
+
+- Replaced the static Vendors dashboard preview with a wedding-scoped directory backed by a vendor collection and authenticated APIs for listing, creating, editing, and deleting vendor records.
+- Added search and category filtering, responsive vendor cards, details and delete dialogs, and manual vendor entry. Owners, Admins, and Managers can manage records; Members can view them.
+- Added explicit Google Places discovery through the server-side Places API. Results are transient and attributed; the app stores only a user-provided vendor record and optional Google Place ID. A partial unique index prevents duplicate saved Place IDs within one wedding.
+- Normalized blank Place IDs to absent values during create/update so multiple manually added vendors do not collide on the unique Google Place ID index; clearing a Place ID removes it from the index.
+- **Limitations:** Google discovery requires `GOOGLE_PLACES_API_KEY` in each server environment; the local key has been configured and verified. Production must be configured separately. Vendor contracts, bookings, payments, and reviews are not included.
+- **Status:** Feature implementation complete; local Google Places search verified.
+- **Verification:** `npm run typecheck`, `npm run lint`, and `git diff --check` pass. Lint reports four existing warnings in `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs`. A Google Places connection request succeeded; no database-backed end-to-end vendor CRUD check was run.
+
+### Wedding Expenses
+
+- Replaced the sample Expenses page with wedding-scoped records and authenticated APIs to list, create, edit, and delete expenses. Records include title, total amount, currency, category, optional same-wedding vendor, date, notes, payment status, and amount paid so far.
+- Owners, Admins, and Managers can create and manage expenses; Members can view them. Vendor references are checked against the active wedding. Inputs validate currency precision and keep amount paid consistent with Unpaid, Partially paid, or Paid status.
+- Added search plus category, vendor, and payment-status filters; responsive desktop table and mobile cards; empty/no-match states; detail, add/edit, and delete dialogs. Partially paid records require an explicit amount paid.
+- Paid and outstanding totals are derived from saved amounts and grouped by currency to avoid combining unlike currencies. The overview now uses the saved expense count and total and includes a recent-expense widget with totals and a useful zero state.
+- **Limitations:** `amountPaid` stores the current cumulative paid amount; it is not a payment transaction ledger. Budgets, split payments, installments, receipts, and payment history are not included. The expense form currently offers INR, USD, GBP, EUR, AED, CAD, AUD, SGD, NZD, and JPY.
+- **Status:** Feature implementation complete; needs owner validation in the running app with multiple workspace roles.
+- **Verification:** `npm run typecheck`, `npm run lint`, and `git diff --check` pass. Lint reports four pre-existing warnings in `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs`; no expense feature errors remain. No end-to-end database or multi-role run was performed.
 - **Verification:** `npm run typecheck`, `npm run lint`, and `git diff --check` pass. ESLint reports four pre-existing warnings in `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs`; no task feature errors remain. No end-to-end database or multi-role run was performed.
 
 ### Guest Management
