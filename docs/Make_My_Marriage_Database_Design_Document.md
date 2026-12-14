@@ -346,6 +346,7 @@ The UI derives the paid total from `amountPaid` and the outstanding total from `
 | welcomeMessage | String | Optional, max 800 characters |
 | eventIds | ObjectId[] | Selected events from this wedding; public route displays selected active events only |
 | heroPhotoId | ObjectId | Optional selected photo from this wedding's gallery; public route exposes only this explicitly selected image |
+| heroPhotoPosition.x, heroPhotoPosition.y | Number | Optional integer crop position from 0–100 on each axis; editor preview and public page use the same saved framing |
 | livestream.title | String | Optional, 2–120 characters when configured |
 | livestream.youtubeVideoId | String | Optional validated 11-character YouTube video ID |
 | livestream.eventId | ObjectId | Optional same-wedding event reference |

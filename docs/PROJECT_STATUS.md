@@ -147,20 +147,23 @@ This file tracks major project milestones. Completed UI or scaffold work does no
 - Added direct signed uploads to Cloudinary's `authenticated` image delivery using server-only credentials. The server validates uploaded Cloudinary resources before saving metadata; images are limited to 10 MB and metadata stays in MongoDB rather than storing image binaries.
 - `npm run cloudinary:check` has succeeded against the locally configured Cloudinary account. The same three server-only variables must also be configured in Vercel for production uploads and delivery.
 - Added one revocable, unlisted guest gallery link per wedding. Guests do not sign in and can see only albums explicitly marked as shared. Public gallery pages do not expose workspace management data and are excluded from search indexing.
+- Added a click-to-open photo viewer for workspace members and guests. It navigates only within the currently open album using previous/next buttons, keyboard arrows, Escape, and mobile swipe gestures. Guest viewers receive only the photos in albums already shared with them, and retain their existing download access.
 - Added responsive empty states, album cards, photo grids, upload progress, caption editing, cover selection, link controls, and delete confirmations, following the saved Stitch gallery reference and approved V1 scope.
 - **Limitations:** Guest uploads, comments, bulk sharing, album ZIP downloads, and photo editing are excluded. Guests can download individual photos only from albums marked as shared while the gallery link is enabled. Authenticated Cloudinary delivery URLs are signed, but previously copied image URLs are not individually time-limited; disabling the guest link blocks the public gallery page and future image URLs. Uploads are limited to 10 MB by the app and Cloudinary Free plan; verify the provider limit if the account plan changes. Production needs the three Cloudinary variables configured in Vercel.
 - **Status:** Feature implementation complete; requires owner verification with the configured Cloudinary account and more than one workspace role.
-- **Verification:** Typecheck, lint, and end-to-end gallery checks have not yet been run in this increment.
+- **Verification:** `npm run typecheck`, `npm run lint`, and `git diff --check` pass. ESLint reports four existing warnings in `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs`. No end-to-end gallery checks were run in this increment.
 
 ### Wedding Website
 
 - Added a responsive editor at `/dashboard/website` for Owners, Admins, and Managers. Members can view the page settings but cannot change them.
-- Added three predefined themes, an editable welcome message, selection of active wedding events, and explicit selection of one existing gallery photo as the hero. The editor includes a live preview, responsive preview mode, save/publish controls, unpublish confirmation, and copy-link action.
+- Added three predefined themes, an editable welcome message, selection of active wedding events, and explicit selection of one existing gallery photo as the hero. Horizontal and vertical framing controls update the live preview and save the crop position for the public page. The editor includes responsive preview mode, save/publish controls, unpublish confirmation, and copy-link action.
 - Replaced the livestream-only `/w/[slug]` placeholder with the public wedding website. It shows saved couple/date/location details, welcome message, selected active event details, the selected hero photo, the optional livestream when enabled, and a shared gallery link only when gallery sharing is enabled.
+- Public website pages render from current saved data, and website saves, publishing, or unpublishing invalidate the matching public page so a subsequent visit reflects changes.
+- Added persistent horizontal and vertical hero-photo framing values. Managers can adjust the crop with live sliders; the editor and public website use the saved position, defaulting to top-center to better protect faces.
 - Unpublished or invalid slugs show a generic page without revealing wedding details. The public page does not show the full private gallery; gallery visibility follows the separate shared-album setting. Deleted gallery photos are cleared from the website's hero selection.
 - **Limitations:** Themes are fixed presets; arbitrary page sections, custom domains/slugs, and a generic RSVP form are not included. Guests continue to respond through their guest-specific RSVP links. A hero image must already exist in the wedding's gallery.
 - **Status:** Feature implementation complete; ready for owner review in the running app.
-- **Verification:** `npm run typecheck` and `git diff --check` pass. No end-to-end database, public privacy, or multi-role run was performed.
+- **Verification:** `npm run typecheck`, `npm run lint`, and `git diff --check` pass. Lint reports four existing warnings in `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs`. No end-to-end database, public privacy, or multi-role run was performed.
 
 ## Planned
 

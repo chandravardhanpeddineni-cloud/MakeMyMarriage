@@ -5684,6 +5684,29 @@ input {
 .public-gallery-empty p,.public-gallery-unavailable > p:last-child { max-width:30rem; margin:0; color:var(--color-muted); font-size:.85rem; line-height:1.6; }
 .public-gallery-footer { max-width:80rem; margin:4rem auto 0; border-top:1px solid var(--color-stone); padding-top:1rem; color:var(--color-muted); font-size:.72rem; text-align:center; }
 
+.gallery-photo-open,.public-gallery-photo-open { display:block; width:100%; overflow:hidden; padding:0; border:0; background:#e9e5de; cursor:zoom-in; }
+.gallery-photo-open img { display:block; width:100%; aspect-ratio:1.28; object-fit:cover; transition:transform .25s ease; }
+.public-gallery-photo-open img { transition:transform .25s ease; }
+.gallery-photo-open:hover img,.public-gallery-photo-open:hover img { transform:scale(1.035); }
+.gallery-photo-open:focus-visible,.public-gallery-photo-open:focus-visible { position:relative; z-index:1; outline:3px solid #667865; outline-offset:-3px; }
+.gallery-viewer-backdrop { position:fixed; z-index:1000; inset:0; display:grid; place-items:center; padding:1rem; background:rgb(14 16 15 / 94%); color:#fff; }
+.gallery-viewer { display:grid; grid-template-rows:auto minmax(0,1fr) auto; width:min(100%,90rem); height:min(100%,58rem); min-height:0; }
+.gallery-viewer-toolbar { display:flex; align-items:center; gap:.75rem; min-height:3.5rem; padding:0 0 .65rem; }
+.gallery-viewer-toolbar > div { display:grid; gap:.2rem; min-width:0; margin-right:auto; }
+.gallery-viewer-toolbar strong { overflow:hidden; font-size:.9rem; font-weight:500; text-overflow:ellipsis; white-space:nowrap; }
+.gallery-viewer-toolbar span { color:#c5c8c5; font-size:.72rem; }
+.gallery-viewer-close,.gallery-viewer-download { display:inline-flex; flex:0 0 auto; align-items:center; justify-content:center; gap:.45rem; min-width:2.7rem; height:2.7rem; border:1px solid #ffffff50; border-radius:5px; background:#ffffff0d; color:#fff; text-decoration:none; cursor:pointer; }
+.gallery-viewer-close:hover,.gallery-viewer-download:hover { background:#ffffff20; }
+.gallery-viewer-stage { position:relative; display:grid; min-height:0; place-items:center; overflow:hidden; }
+.gallery-viewer-stage > img { display:block; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; }
+.gallery-viewer-nav { position:absolute; z-index:1; top:50%; display:grid; width:3rem; height:3rem; place-items:center; transform:translateY(-50%); border:1px solid #ffffff45; border-radius:50%; background:#171a17b8; color:white; cursor:pointer; }
+.gallery-viewer-nav:hover { background:#343a35; }
+.gallery-viewer-nav.previous { left:.75rem; }
+.gallery-viewer-nav.next { right:.75rem; }
+.gallery-viewer-caption { min-height:2.6rem; padding:.75rem 3.5rem 0; color:#eee; font-size:.85rem; text-align:center; }
+.gallery-viewer-caption span { color:#c5c8c5; }
+.gallery-viewer button:focus-visible,.gallery-viewer a:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+
 @media (max-width:1050px) {
   .gallery-album-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
   .gallery-photo-grid-live,.public-gallery-photo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -5705,6 +5728,15 @@ input {
   .gallery-modal-check { grid-column:span 1; }
   .public-gallery-album-heading { align-items:flex-start; flex-direction:column; }
   .public-gallery-photo-grid img { aspect-ratio:1.1; }
+  .gallery-viewer-backdrop { padding:.55rem; }
+  .gallery-viewer { height:100%; }
+  .gallery-viewer-toolbar { min-height:3.2rem; }
+  .gallery-viewer-download { min-width:2.6rem; }
+  .gallery-viewer-download span { display:none; }
+  .gallery-viewer-nav { width:2.5rem; height:2.5rem; }
+  .gallery-viewer-nav.previous { left:.4rem; }
+  .gallery-viewer-nav.next { right:.4rem; }
+  .gallery-viewer-caption { padding-inline:2.5rem; font-size:.78rem; }
 }
 
 /* Vendors directory */
@@ -5989,7 +6021,7 @@ input {
 .website-theme-chooser > button > small { color: #777c76; font-size: .72rem; line-height: 1.3; }
 .website-theme-check { position: absolute; top: .3rem; right: .3rem; display: grid; place-items: center; width: 1.35rem; height: 1.35rem; background: #5b6d5e; color: white; }
 .website-selected-photo { position: relative; display: grid; grid-template-columns: 8rem minmax(0, 1fr) auto; align-items: center; gap: .7rem; padding: .55rem; border: 1px solid #e3e0d8; background: #f8f6f1; }
-.website-selected-photo > img { display: block; width: 8rem; height: 4.5rem; object-fit: cover; }
+.website-selected-photo > img { display: block; width: 8rem; height: 5.5rem; object-fit: cover; object-position: center 30%; background: #e9e5de; }
 .website-selected-photo > div { display: flex; min-width: 0; flex-direction: column; gap: .2rem; }
 .website-selected-photo strong { overflow: hidden; color: #343a35; font-size: .82rem; text-overflow: ellipsis; white-space: nowrap; }
 .website-selected-photo small { color: #737971; font-size: .74rem; }
@@ -6035,7 +6067,7 @@ input {
 .website-live-preview.preview-mobile .website-preview-page { max-width: 21rem; min-height: 32rem; padding: 1.5rem 1rem; }
 .website-preview-monogram { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; margin: 0 auto .85rem; border: 1px solid #b6a58d; border-radius: 50%; color: #806a4e; font-family: var(--font-display, Georgia, serif); }
 .website-preview-monogram span { margin: 0 .1rem; font-size: .65rem; }
-.website-preview-hero-image { display: block; width: 100%; max-height: 9rem; margin-bottom: 1.1rem; object-fit: cover; }
+.website-preview-hero-image { display: block; width: 100%; height: 11rem; margin-bottom: 1.1rem; object-fit: cover; object-position: center 30%; background: #e9e5de; }
 .website-preview-page > .eyebrow { color: #857050; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; }
 .website-preview-page > h2 { margin: .35rem 0; font-size: 2rem; font-weight: 400; }
 .website-preview-date { color: #70766f; font-size: .72rem; }
@@ -6051,13 +6083,30 @@ input {
 .website-modal-backdrop { position: fixed; z-index: 120; inset: 0; display: flex; align-items: center; justify-content: center; overflow-y: auto; padding: 1rem; background: rgb(22 25 22 / 48%); }
 .website-photo-picker, .website-confirm-modal { position: relative; width: min(54rem, 100%); max-height: 90vh; overflow: auto; padding: 1.6rem; border: 1px solid #d8d5cd; background: #fffefa; box-shadow: 0 20px 60px #16191630; }
 .website-modal-close { position: absolute; top: .75rem; right: .75rem; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border: 1px solid #dedbd3; background: white; color: #454b45; cursor: pointer; }
+.website-framing-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1rem; margin-top: .8rem; padding: .85rem; border: 1px solid #e3e0d8; background: #fbfaf7; }
+.website-framing-controls label { display: grid; grid-template-columns: 1fr auto; gap: .4rem; color: #414942; font-size: .75rem; }
+.website-framing-controls label span { color: #70766f; font-variant-numeric: tabular-nums; }
+.website-framing-controls input { grid-column: 1 / -1; width: 100%; accent-color: #586d5b; cursor: ew-resize; }
+.website-framing-controls > small { grid-column: 1 / -1; color: #737971; font-size: .7rem; }
+.website-photo-actions { display: flex; flex: 0 0 auto; gap: .55rem; }
+.website-framing-dialog { position: relative; width: min(48rem, 100%); max-height: 92vh; overflow: auto; padding: 1.6rem; border: 1px solid #d8d5cd; background: #fffefa; box-shadow: 0 20px 60px #16191630; }
+.website-framing-dialog > .eyebrow { margin: 0; }
+.website-framing-dialog h2 { margin: .3rem 2rem .4rem 0; font-family: var(--font-display, Georgia, serif); font-size: 1.8rem; font-weight: 400; }
+.website-framing-dialog > p:not(.eyebrow) { max-width: 39rem; color: #686e68; font-size: .86rem; line-height: 1.5; }
+.website-framing-preview { width: 100%; height: clamp(15rem, 42vw, 25rem); overflow: hidden; background: #e9e5de; cursor: grab; touch-action: none; user-select: none; }
+.website-framing-preview:active { cursor: grabbing; }
+.website-framing-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.website-framing-dialog .website-framing-controls { align-items: end; border: 0; padding: .9rem 0 0; background: transparent; }
+.website-framing-dialog .website-framing-controls > button { justify-self: start; }
+.website-framing-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; border-top: 1px solid #e3e0d8; padding-top: 1rem; }
+.website-framing-actions > small { color: #737971; font-size: .72rem; }
 .website-photo-picker > .eyebrow, .website-confirm-modal > .eyebrow { margin: 0; }
 .website-photo-picker h2, .website-confirm-modal h2 { margin: .3rem 2rem .4rem 0; font-family: var(--font-display, Georgia, serif); font-size: 1.8rem; font-weight: 400; }
 .website-photo-privacy-note, .website-confirm-modal > p:not(.eyebrow) { max-width: 39rem; color: #686e68; font-size: .86rem; line-height: 1.5; }
 .website-photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; margin-top: 1rem; }
 .website-photo-grid > button { position: relative; overflow: hidden; padding: .35rem; border: 1px solid #dedbd3; background: #fffefa; color: #383e39; text-align: left; cursor: pointer; }
 .website-photo-grid > button.selected { border-color: #657568; box-shadow: inset 0 0 0 1px #657568; }
-.website-photo-grid img { display: block; width: 100%; height: 8rem; object-fit: cover; }
+.website-photo-grid img { display: block; width: 100%; height: 9rem; object-fit: cover; object-position: center 30%; background: #e9e5de; }
 .website-photo-grid span { display: block; overflow: hidden; padding: .4rem .15rem .15rem; font-size: .76rem; text-overflow: ellipsis; white-space: nowrap; }
 .website-photo-grid i { position: absolute; top: .55rem; right: .55rem; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; background: #536857; color: white; font-style: normal; }
 .website-photo-picker .website-photo-empty { margin-top: 1rem; }
@@ -6070,8 +6119,8 @@ input {
 .public-wedding-brand { display: flex; align-items: center; gap: .65rem; width: min(78rem, 100%); margin: auto; padding: 1.2rem 0; border-bottom: 1px solid color-mix(in srgb, var(--site-ink) 15%, transparent); font-size: .76rem; font-weight: 600; letter-spacing: .16em; }
 .public-wedding-monogram { display: grid; flex: 0 0 auto; place-items: center; width: 2.3rem; height: 2.3rem; border: 1px solid var(--site-accent); border-radius: 50%; color: var(--site-accent); font-family: var(--font-display, Georgia, serif); font-size: 1.2rem; }
 .public-wedding-hero { width: min(68rem, 100%); margin: auto; padding: clamp(2.5rem, 6vw, 5.5rem) 0; text-align: center; }
-.public-wedding-cover { position: relative; width: 100%; height: clamp(15rem, 38vw, 31rem); margin: 0 auto 2.5rem; overflow: hidden; background: #e9e5dc; }
-.public-wedding-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.public-wedding-cover { position: relative; width: 100%; height: clamp(17rem, 43vw, 35rem); margin: 0 auto 2.5rem; overflow: hidden; background: #e9e5dc; }
+.public-wedding-cover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; background: #e9e5de; }
 .public-wedding-cover figcaption { position: absolute; right: .5rem; bottom: .5rem; max-width: 90%; padding: .3rem .45rem; background: #171a17aa; color: white; font-size: .7rem; }
 .public-wedding-hero > .eyebrow, .public-wedding-section-heading > .eyebrow { color: var(--site-accent); font-size: .72rem; letter-spacing: .17em; text-transform: uppercase; }
 .public-wedding-hero h1 { margin: .3rem 0; font-size: clamp(3.25rem, 9vw, 6.7rem); font-weight: 400; line-height: 1.02; }
@@ -6111,4 +6160,5 @@ input {
 .public-wedding-unpublished > div p:last-child { color: #666d66; }
 .public-wedding-unpublished footer { margin-top: auto; color: #777d76; font-size: .78rem; }
 @media (max-width: 900px) { .website-editor-grid { grid-template-columns: 1fr; } .website-live-preview { position: static; } .website-preview-viewport { max-height: 55vh; } }
-@media (max-width: 640px) { .website-editor-heading { align-items: flex-start; flex-direction: column; } .website-header-actions { width: 100%; } .website-header-actions > * { flex: 1; justify-content: center; } .website-editor-section { padding: .9rem; } .website-theme-chooser { grid-template-columns: 1fr; } .website-theme-chooser > button { display: grid; grid-template-columns: 4rem 1fr auto; align-items: center; column-gap: .55rem; padding: .45rem; } .website-theme-swatch { grid-row: span 2; height: 3.2rem; } .website-theme-chooser > button > strong, .website-theme-chooser > button > small { grid-column: 2; } .website-theme-check { top: 50%; right: .4rem; transform: translateY(-50%); } .website-section-heading { flex-direction: column; } .website-section-heading .events-secondary-button { width: 100%; justify-content: center; } .website-publish-section { align-items: flex-start; flex-direction: column; } .website-form-actions { width: 100%; } .website-form-actions > button { flex: 1; } .website-selected-photo { grid-template-columns: 5.5rem minmax(0, 1fr) auto; } .website-selected-photo > img { width: 5.5rem; height: 3.5rem; } .website-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .website-photo-grid img { height: 6.5rem; } .website-status-bar { flex-wrap: wrap; } .website-url-label { flex: 1 1 60%; margin-left: 1.1rem; } .website-status-bar a { margin-left: 0; } .website-modal-backdrop { padding: .5rem; } .website-photo-picker, .website-confirm-modal { padding: 1.2rem; } .public-wedding-site { padding: 0 1rem; } .public-wedding-brand { padding: .9rem 0; font-size: .68rem; } .public-wedding-hero { padding: 2rem 0 3rem; } .public-wedding-cover { height: 15rem; margin-bottom: 1.6rem; } .public-wedding-meta { flex-direction: column; align-items: center; gap: .5rem; font-size: .88rem; } .public-wedding-welcome { font-size: .95rem; } .public-wedding-events, .public-wedding-livestream { padding: 2.7rem 0; } .public-wedding-event { grid-template-columns: 2rem 1fr; gap: .55rem; padding: 1rem 0; } .public-wedding-event-index { font-size: 1.15rem; } .public-wedding-event-copy h3 { font-size: 1.4rem; } .public-wedding-event-details { flex-direction: column; gap: .45rem; font-size: .8rem; } .public-wedding-gallery { align-items: flex-start; flex-wrap: wrap; margin-bottom: 2.5rem; padding: .9rem; } .public-wedding-gallery > div { min-width: calc(100% - 3rem); } .public-wedding-gallery > a { margin-left: 2rem; } }
+@media (max-width: 640px) { .website-editor-heading { align-items: flex-start; flex-direction: column; } .website-header-actions { width: 100%; } .website-header-actions > * { flex: 1; justify-content: center; } .website-editor-section { padding: .9rem; } .website-theme-chooser { grid-template-columns: 1fr; } .website-theme-chooser > button { display: grid; grid-template-columns: 4rem 1fr auto; align-items: center; column-gap: .55rem; padding: .45rem; } .website-theme-swatch { grid-row: span 2; height: 3.2rem; } .website-theme-chooser > button > strong, .website-theme-chooser > button > small { grid-column: 2; } .website-theme-check { top: 50%; right: .4rem; transform: translateY(-50%); } .website-section-heading { flex-direction: column; } .website-section-heading .events-secondary-button { width: 100%; justify-content: center; } .website-publish-section { align-items: flex-start; flex-direction: column; } .website-form-actions { width: 100%; } .website-form-actions > button { flex: 1; } .website-selected-photo { grid-template-columns: 5.5rem minmax(0, 1fr) auto; } .website-selected-photo > img { width: 5.5rem; height: 4.5rem; } .website-preview-hero-image { height: 9rem; } .website-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .website-photo-grid img { height: 7.5rem; } .website-status-bar { flex-wrap: wrap; } .website-url-label { flex: 1 1 60%; margin-left: 1.1rem; } .website-status-bar a { margin-left: 0; } .website-modal-backdrop { padding: .5rem; } .website-photo-picker, .website-confirm-modal { padding: 1.2rem; } .public-wedding-site { padding: 0 1rem; } .public-wedding-brand { padding: .9rem 0; font-size: .68rem; } .public-wedding-hero { padding: 2rem 0 3rem; } .public-wedding-cover { height: 18rem; margin-bottom: 1.6rem; } .public-wedding-meta { flex-direction: column; align-items: center; gap: .5rem; font-size: .88rem; } .public-wedding-welcome { font-size: .95rem; } .public-wedding-events, .public-wedding-livestream { padding: 2.7rem 0; } .public-wedding-event { grid-template-columns: 2rem 1fr; gap: .55rem; padding: 1rem 0; } .public-wedding-event-index { font-size: 1.15rem; } .public-wedding-event-copy h3 { font-size: 1.4rem; } .public-wedding-event-details { flex-direction: column; gap: .45rem; font-size: .8rem; } .public-wedding-gallery { align-items: flex-start; flex-wrap: wrap; margin-bottom: 2.5rem; padding: .9rem; } .public-wedding-gallery > div { min-width: calc(100% - 3rem); } .public-wedding-gallery > a { margin-left: 2rem; } }
+@media (max-width: 640px) { .website-framing-controls { grid-template-columns: 1fr; } .website-framing-controls > small { grid-column: 1; } .website-photo-actions { width: 100%; } .website-photo-actions > button { flex: 1; justify-content: center; } .website-framing-dialog { max-height: 94vh; padding: 1.2rem; } .website-framing-preview { height: 15rem; } .website-framing-actions { align-items: flex-start; flex-direction: column; } }

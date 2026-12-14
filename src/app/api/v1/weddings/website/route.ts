@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { getSessionUserId } from "@/features/auth/session";
 import { getWorkspaceWebsite, saveWorkspaceWebsite, WeddingWebsiteAccessError, WeddingWebsiteEventError, WeddingWebsitePhotoError } from "@/features/website/services/website-service";
 import { weddingWebsiteSchema } from "@/features/website/schemas";
@@ -26,7 +27,9 @@ export async function PATCH(request: Request) {
   const parsed = weddingWebsiteSchema.safeParse(body);
   if (!parsed.success) return validationError(parsed.error);
   try {
-    return NextResponse.json({ data: await saveWorkspaceWebsite(userId, parsed.data) }, { headers: { "Cache-Control": "private, no-store" } });
+    const data = await saveWorkspaceWebsite(userId, parsed.data);
+    revalidatePath(`/w/${data.slug}`);
+    return NextResponse.json({ data }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     if (error instanceof WeddingWebsiteAccessError) return apiError("Only wedding admins and managers can edit or publish the website.", 403);
     if (error instanceof WeddingWebsiteEventError) return apiError("Choose active events from your wedding workspace.", 400);

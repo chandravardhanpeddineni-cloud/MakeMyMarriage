@@ -5,7 +5,7 @@ import { localDateTimeInstant } from "@/lib/date-time";
 type PublicEvent = { id: string; name: string; date: string; startTime: string; endTime: string; timeZone: string; venue: string; address: string; description: string };
 type PublicWebsite = {
   published: true; themeKey: string; wedding: { name: string; weddingDate: string; location: string }; welcomeMessage: string;
-  heroPhoto: { imageUrl: string; caption: string } | null; events: PublicEvent[];
+  heroPhoto: { imageUrl: string; caption: string; position: { x: number; y: number } } | null; events: PublicEvent[];
   livestream: { title: string; youtubeVideoId: string; eventId: string } | null; galleryUrl: string;
 };
 
@@ -19,7 +19,7 @@ export function PublicWeddingPage({ data }: { data: PublicWebsite }) {
   return <main className={`public-wedding-site public-theme-${data.themeKey.toLowerCase()}`}>
     <header className="public-wedding-brand"><span className="public-wedding-monogram">{data.wedding.name.slice(0, 1).toUpperCase()}</span><span>MAKE MY MARRIAGE</span></header>
     <section className="public-wedding-hero">
-      {data.heroPhoto && <figure className="public-wedding-cover"><Image src={data.heroPhoto.imageUrl} alt={data.heroPhoto.caption || `${data.wedding.name} wedding`} width={1800} height={850} priority unoptimized/><figcaption>{data.heroPhoto.caption}</figcaption></figure>}
+      {data.heroPhoto && <figure className="public-wedding-cover"><Image src={data.heroPhoto.imageUrl} alt={data.heroPhoto.caption || `${data.wedding.name} wedding`} width={1800} height={850} priority unoptimized style={{ objectPosition: `${data.heroPhoto.position.x}% ${data.heroPhoto.position.y}%` }}/><figcaption>{data.heroPhoto.caption}</figcaption></figure>}
       <p className="eyebrow">Together, forever</p><h1 className="editorial">{data.wedding.name}</h1>
       {(data.wedding.weddingDate || data.wedding.location) && <p className="public-wedding-meta">{data.wedding.weddingDate && <span><CalendarDays size={16}/>{dateLabel(data.wedding.weddingDate)}</span>}{data.wedding.location && <span><MapPin size={16}/>{data.wedding.location}</span>}</p>}
       {data.welcomeMessage && <p className="public-wedding-welcome">{data.welcomeMessage}</p>}

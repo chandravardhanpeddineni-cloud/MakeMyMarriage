@@ -53,6 +53,7 @@ export async function getWorkspaceWebsite(userId: string) {
     welcomeMessage: website?.welcomeMessage ?? "",
     eventIds: selectedIds.filter((id) => eventRecords.some((event) => String(event._id) === id)),
     heroPhotoId: website?.heroPhotoId && availablePhotoIds.has(String(website.heroPhotoId)) ? String(website.heroPhotoId) : "",
+    heroPhotoPosition: { x: website?.heroPhotoPosition?.x ?? 50, y: website?.heroPhotoPosition?.y ?? 0 },
     wedding: {
       name: wedding.name,
       weddingDate: wedding.weddingDate?.toISOString() ?? "",
@@ -96,6 +97,7 @@ export async function saveWorkspaceWebsite(userId: string, input: WeddingWebsite
       welcomeMessage: input.welcomeMessage,
       eventIds: input.eventIds.map((id) => new Types.ObjectId(id)),
       published: input.published,
+      heroPhotoPosition: input.heroPhotoPosition,
       ...(heroPhotoId ? { heroPhotoId } : {}),
     },
     ...(!heroPhotoId ? { $unset: { heroPhotoId: 1 } } : {}),
@@ -126,7 +128,10 @@ export async function getPublicWeddingWebsite(slug: string) {
     themeKey: website.themeKey,
     wedding: { name: wedding.name, weddingDate: wedding.weddingDate?.toISOString() ?? "", location: wedding.location?.name ?? wedding.location?.formattedAddress ?? "" },
     welcomeMessage: website.welcomeMessage ?? "",
-    heroPhoto: photo ? { imageUrl: imageUrl(photo), caption: photo.caption ?? "" } : null,
+    heroPhoto: photo ? {
+      imageUrl: imageUrl(photo), caption: photo.caption ?? "",
+      position: { x: website.heroPhotoPosition?.x ?? 50, y: website.heroPhotoPosition?.y ?? 0 },
+    } : null,
     events: events.map((event) => ({
       id: String(event._id), name: event.name, date: event.date, startTime: event.startTime, endTime: event.endTime ?? "",
       timeZone: event.timeZone, venue: event.venue ?? "", address: event.address ?? "", description: event.description ?? "",

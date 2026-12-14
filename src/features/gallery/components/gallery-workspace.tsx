@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Download, Images, ImagePlus, Link2, LockKeyhole, Pencil, Plus, Share2, Trash2, Upload, X } from "lucide-react";
 import Image from "next/image";
+import { PhotoViewer, type GalleryViewerPhoto } from "@/features/gallery/components/photo-viewer";
 
 type GalleryPhoto = { id: string; caption: string; createdAt: string; width: number; height: number; imageUrl: string; albumId?: string };
 type GalleryAlbum = { id: string; name: string; description: string; eventId: string; eventName: string; sharedWithGuests: boolean; coverPhotoId: string; coverUrl: string; photos: GalleryPhoto[] };
@@ -27,6 +28,7 @@ export function GalleryWorkspace() {
   const [editing, setEditing] = useState<GalleryAlbum | null | false>(false);
   const [draft, setDraft] = useState<AlbumDraft>(blankAlbum());
   const [captionDraft, setCaptionDraft] = useState<Record<string, string>>({});
+  const [viewerIndex, setViewerIndex] = useState<number | null>(null);
   const [confirm, setConfirm] = useState<{ type: "photo" | "album"; id: string; title: string } | null>(null);
   const [uploadProgress, setUploadProgress] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
@@ -127,7 +129,7 @@ export function GalleryWorkspace() {
     try {
       const url = confirm.type === "album" ? `/api/v1/weddings/gallery/albums/${confirm.id}` : `/api/v1/weddings/gallery/photos/${confirm.id}`;
       await readResponse(await fetch(url, { method: "DELETE" }));
-      setConfirm(null); await loadGallery(); setNotice(confirm.type === "album" ? "Album and its photos deleted." : "Photo deleted.");
+      setConfirm(null); setViewerIndex(null); await loadGallery(); setNotice(confirm.type === "album" ? "Album and its photos deleted." : "Photo deleted.");
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Could not delete this item."); }
     finally { setBusy(false); }
   }
@@ -163,7 +165,7 @@ export function GalleryWorkspace() {
       : !data.albums.length ? <div className="gallery-empty"><span><Images size={28}/></span><h2 className="editorial">Your memories start here.</h2><p>Create an album for a ceremony or a collection of your choice, then add photos for your family to enjoy.</p>{canManage && <button className="events-primary-button" onClick={openCreateAlbum}><Plus size={17}/>Create your first album</button>}</div>
       : <>
         <div className="gallery-album-heading"><div><p className="eyebrow">Your collections</p><h2 className="editorial">Albums</h2></div><span>{data.albums.length} {data.albums.length === 1 ? "album" : "albums"}</span></div>
-        <div className="gallery-album-grid">{data.albums.map((album) => <button key={album.id} className={`gallery-album-card ${activeAlbum?.id === album.id ? "selected" : ""}`} onClick={() => setSelectedId(album.id)} aria-pressed={activeAlbum?.id === album.id}>
+        <div className="gallery-album-grid">{data.albums.map((album) => <button key={album.id} className={`gallery-album-card ${activeAlbum?.id === album.id ? "selected" : ""}`} onClick={() => { setSelectedId(album.id); setViewerIndex(null); }} aria-pressed={activeAlbum?.id === album.id}>
           {album.coverUrl ? <Image src={album.coverUrl} alt="" width={900} height={514} unoptimized/> : <span className="gallery-cover-empty"><ImagePlus size={24}/></span>}
           <span className="gallery-album-card-copy"><strong>{album.name}</strong><small>{album.photos.length} {album.photos.length === 1 ? "photo" : "photos"}{album.eventName ? ` · ${album.eventName}` : ""}</small></span>
           {album.sharedWithGuests && <span className="gallery-shared-chip">Shared</span>}
@@ -174,7 +176,7 @@ export function GalleryWorkspace() {
           </div>
           {canManage && <label className="gallery-share-toggle"><input type="checkbox" checked={activeAlbum.sharedWithGuests} disabled={busy} onChange={(event) => void updateAlbum(activeAlbum, { sharedWithGuests: event.target.checked }, event.target.checked ? "Album shared with guests." : "Album hidden from guests.")}/><span>Include this album in the guest gallery</span></label>}
           {!galleryPhotos.length ? <div className="gallery-album-empty"><ImagePlus size={22}/><strong>This album is waiting for its first photo.</strong><span>Upload JPG, PNG, or WebP images up to 10 MB each.</span>{canManage && <button className="events-secondary-button" onClick={() => fileInput.current?.click()}><Upload size={16}/>Upload photos</button>}</div>
-            : <div className="gallery-photo-grid gallery-photo-grid-live">{galleryPhotos.map((photo) => <article key={photo.id} className="gallery-photo-card"><Image src={photo.imageUrl} alt={photo.caption || activeAlbum.name} width={photo.width} height={photo.height} unoptimized/><div className="gallery-photo-caption">{canManage ? <><input aria-label="Photo caption" maxLength={240} placeholder="Add a caption…" value={captionDraft[photo.id] ?? photo.caption} onChange={(event) => setCaptionDraft((current) => ({ ...current, [photo.id]: event.target.value }))} onBlur={() => void updateCaption(photo)}/>{photo.id === activeAlbum.coverPhotoId ? <span className="gallery-cover-label">Album cover</span> : <button onClick={() => void updateAlbum(activeAlbum, { coverPhotoId: photo.id }, "Album cover updated.")}>Set as cover</button>}<button className="gallery-delete-photo" aria-label="Delete photo" onClick={() => setConfirm({ type: "photo", id: photo.id, title: photo.caption || "this photo" })}><Trash2 size={15}/></button></> : <span>{photo.caption || " "}</span>}<a className="gallery-download-photo" href={`/api/v1/weddings/gallery/photos/${photo.id}/download`} aria-label={`Download ${photo.caption || "photo"}`} title="Download photo"><Download size={16}/></a></div></article>)}</div>}
+            : <div className="gallery-photo-grid gallery-photo-grid-live">{galleryPhotos.map((photo, index) => <article key={photo.id} className="gallery-photo-card"><button type="button" className="gallery-photo-open" onClick={() => setViewerIndex(index)} aria-label={`View ${photo.caption || `photo ${index + 1}`} in ${activeAlbum.name}`}><Image src={photo.imageUrl} alt={photo.caption || activeAlbum.name} width={photo.width} height={photo.height} unoptimized/></button><div className="gallery-photo-caption">{canManage ? <><input aria-label="Photo caption" maxLength={240} placeholder="Add a caption…" value={captionDraft[photo.id] ?? photo.caption} onChange={(event) => setCaptionDraft((current) => ({ ...current, [photo.id]: event.target.value }))} onBlur={() => void updateCaption(photo)}/>{photo.id === activeAlbum.coverPhotoId ? <span className="gallery-cover-label">Album cover</span> : <button onClick={() => void updateAlbum(activeAlbum, { coverPhotoId: photo.id }, "Album cover updated.")}>Set as cover</button>}<button className="gallery-delete-photo" aria-label="Delete photo" onClick={() => setConfirm({ type: "photo", id: photo.id, title: photo.caption || "this photo" })}><Trash2 size={15}/></button></> : <span>{photo.caption || " "}</span>}<a className="gallery-download-photo" href={`/api/v1/weddings/gallery/photos/${photo.id}/download`} aria-label={`Download ${photo.caption || "photo"}`} title="Download photo"><Download size={16}/></a></div></article>)}</div>}
         </section>}
       </>}
     {editing !== false && <div className="events-modal-backdrop" role="presentation"><form className="events-form-modal gallery-album-form" role="dialog" aria-modal="true" aria-labelledby="gallery-album-form-title" onSubmit={(event) => void saveAlbum(event)}>
@@ -183,5 +185,6 @@ export function GalleryWorkspace() {
       {error && <p className="events-message error" role="alert">{error}</p>}<div className="events-modal-actions"><button className="events-secondary-button" type="button" onClick={() => { setEditing(false); setError(""); }}>Cancel</button><button className="events-primary-button" disabled={busy} type="submit">{busy ? "Saving…" : "Save album"}</button></div>
     </form></div>}
     {confirm && <div className="events-modal-backdrop" role="presentation"><section className="events-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="gallery-delete-title"><h2 id="gallery-delete-title" className="editorial">Delete {confirm.type === "album" ? `“${confirm.title}” and its photos` : confirm.title}?</h2><p>This will permanently remove {confirm.type === "album" ? "the album and its photos from this gallery and Cloudinary" : "this photo from the gallery and Cloudinary"}.</p>{error && <p className="events-message error" role="alert">{error}</p>}<div><button className="events-secondary-button" disabled={busy} onClick={() => { setConfirm(null); setError(""); }}>Cancel</button><button className="events-danger-button" disabled={busy} onClick={() => void deleteItem()}>{busy ? "Deleting…" : "Delete"}</button></div></section></div>}
+    {viewerIndex !== null && activeAlbum && <PhotoViewer photos={galleryPhotos.map((photo): GalleryViewerPhoto => ({ ...photo, downloadUrl: `/api/v1/weddings/gallery/photos/${photo.id}/download` }))} albumName={activeAlbum.name} initialIndex={viewerIndex} onClose={() => setViewerIndex(null)}/>}
   </section>;
 }
