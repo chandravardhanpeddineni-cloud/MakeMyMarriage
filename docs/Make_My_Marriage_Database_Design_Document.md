@@ -340,13 +340,19 @@ The UI derives the paid total from `amountPaid` and the outstanding total from `
 | --- | --- | --- |
 | _id | ObjectId | Primary key |
 | weddingId | ObjectId | Required, unique |
-| slug | String | Required, globally unique public route |
-| themeKey | String | Required predefined theme key |
-| isPublished | Boolean | Default false |
-| content | Object | Bounded, versioned configuration for supported page sections |
+| slug | String | Required, globally unique public route; generated from the wedding name and a stable wedding ID suffix |
+| published | Boolean | Required, defaults false; unpublished pages expose no wedding data publicly |
+| themeKey | String | Required enum: `CLASSIC_EDITORIAL`, `CONTEMPORARY_MINIMAL`, `INDIAN_CELEBRATION` |
+| welcomeMessage | String | Optional, max 800 characters |
+| eventIds | ObjectId[] | Selected events from this wedding; public route displays selected active events only |
+| heroPhotoId | ObjectId | Optional selected photo from this wedding's gallery; public route exposes only this explicitly selected image |
+| livestream.title | String | Optional, 2–120 characters when configured |
+| livestream.youtubeVideoId | String | Optional validated 11-character YouTube video ID |
+| livestream.eventId | ObjectId | Optional same-wedding event reference |
+| livestream.visible | Boolean | Required when configured; controls display of the livestream section on the public route |
 | createdAt, updatedAt | Date | Timestamps |
 
-Do not store arbitrary executable HTML or scripts. Validate content against a versioned Zod schema.
+The editor supports three predefined themes and publishes only the couple's saved wedding details, welcome message, selected active events, and the explicitly selected hero photo. A shared gallery link appears only when gallery sharing is enabled; the public site does not expose every gallery image. The livestream section appears only when configured and visible. Stream URLs are parsed and only the YouTube video ID is stored. Never store executable HTML or scripts. V1 does not include custom domains, arbitrary page sections, or an RSVP form on the generic website; RSVP remains on the guest-specific invitation link.
 
 ## 5.13 weddingGalleryAlbums
 
@@ -488,7 +494,7 @@ Use MongoDB transactions for multi-document operations that require atomic consi
 | Submit RSVP | Validate invitation and guest; upsert/insert according to unique RSVP rule |
 | Gallery albums | Find weddingGalleryAlbums by weddingId sorted newest first; load photos by albumId |
 | Guest gallery | Verify the per-wedding signed link, then find shared albums and their photos |
-| Public website | Find weddingWebsites by unique slug and require isPublished |
+| Public wedding website | Find weddingWebsites by unique slug; return no wedding data unless published and the wedding is active; then expose only selected active events, the explicitly selected hero photo, enabled gallery link, and visible livestream |
 
 # 11. Mongoose Implementation Guidance
 

@@ -1,13 +1,13 @@
+import { getPublicWeddingWebsite } from "@/features/website/services/website-service";
+import { PublicWeddingPage, UnpublishedWeddingPage } from "@/features/website/components/public-wedding-page";
+
 type WeddingWebsitePageProps = { params: Promise<{ slug: string }> };
+
+export const runtime = "nodejs";
 
 export default async function WeddingWebsitePage({ params }: WeddingWebsitePageProps) {
   const { slug } = await params;
-  return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center px-6 py-16 text-center">
-      <p className="mb-4 text-xs tracking-[0.2em] text-[var(--color-bronze)] uppercase">A celebration awaits</p>
-      <h1 className="editorial text-6xl">Wedding website</h1>
-      <p className="mt-5 leading-7 text-[var(--color-muted)]">Public wedding pages will load published content here.</p>
-      <p className="mt-8 text-xs text-[var(--color-muted)]">Requested page: {slug}</p>
-    </main>
-  );
+  const website = await getPublicWeddingWebsite(slug);
+  if (!website.published) return <UnpublishedWeddingPage />;
+  return <PublicWeddingPage data={website} />;
 }

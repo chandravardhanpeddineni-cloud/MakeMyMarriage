@@ -6,6 +6,7 @@ import { Wedding } from "@/features/weddings/models/wedding";
 import { WeddingEvent } from "@/features/events/models/wedding-event";
 import { WeddingGalleryAlbum } from "@/features/gallery/models/wedding-gallery-album";
 import { WeddingGalleryPhoto } from "@/features/gallery/models/wedding-gallery-photo";
+import { WeddingWebsite } from "@/features/website/models/wedding-website";
 import type { z } from "zod";
 import type { galleryAlbumSchema, galleryAlbumPatchSchema } from "@/features/gallery/schemas";
 import { createGalleryUploadSignature, deleteCloudinaryGalleryResource, getAuthenticatedImageUrl, getCloudinaryGalleryResource, isValidGalleryResource } from "@/features/gallery/services/cloudinary-service";
@@ -182,6 +183,7 @@ export async function deleteGalleryPhoto(userId: string, photoId: string) {
   catch { throw new GalleryCloudinaryError(); }
   await WeddingGalleryPhoto.deleteOne({ _id: photo._id, weddingId });
   await WeddingGalleryAlbum.updateOne({ _id: photo.albumId, weddingId, coverPhotoId: photo._id }, { $unset: { coverPhotoId: 1 } });
+  await WeddingWebsite.updateOne({ weddingId, heroPhotoId: photo._id }, { $unset: { heroPhotoId: 1 } });
 }
 
 export async function getMemberPhotoDownload(userId: string, photoId: string) {
@@ -203,6 +205,7 @@ export async function deleteGalleryAlbum(userId: string, albumId: string) {
     catch { throw new GalleryCloudinaryError(); }
   }
   await WeddingGalleryPhoto.deleteMany({ albumId: album._id, weddingId });
+  await WeddingWebsite.updateOne({ weddingId, heroPhotoId: { $in: photos.map((photo) => photo._id) } }, { $unset: { heroPhotoId: 1 } });
   await WeddingGalleryAlbum.deleteOne({ _id: album._id, weddingId });
 }
 
@@ -214,6 +217,12 @@ export async function updateGallerySharing(userId: string, input: { enabled?: bo
   if (input.enabled !== undefined) wedding.galleryShareEnabled = input.enabled;
   await wedding.save();
   return { enabled: Boolean(wedding.galleryShareEnabled), urlToken: wedding.galleryShareSecret ? createShareToken(String(weddingId), wedding.galleryShareSecret) : "" };
+}
+
+export async function getGuestGallerySharePath(weddingId: Types.ObjectId) {
+  const wedding = await Wedding.findOne({ _id: weddingId, status: "ACTIVE", galleryShareEnabled: true }).select("+galleryShareSecret").lean();
+  if (!wedding?.galleryShareSecret) return "";
+  return `/gallery/${createShareToken(String(weddingId), wedding.galleryShareSecret)}`;
 }
 
 export async function getSharedGallery(token: string) {

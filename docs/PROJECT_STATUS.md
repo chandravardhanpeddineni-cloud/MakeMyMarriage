@@ -26,7 +26,7 @@ This file tracks major project milestones. Completed UI or scaffold work does no
 - Reworked the overview screen and the static Events, Tasks, Guests, Invitations, Vendors, Expenses, Wedding Website, Gallery, and Livestream routes to resemble their corresponding Stitch dashboard screens.
 - Added clearly labeled illustrative dashboard content to these unfinished views so the workspace looks populated during UI development. Sample actions and searches are presentation-only and do not save, filter, or export data.
 - Kept actual wedding name, wedding date, location, member/invitation management, and settings connected to the existing data-backed flows. The overview countdown uses the saved wedding date.
-- **Status:** Dashboard preview UI complete. The Events, Tasks, Guests, Vendors, and Expenses routes were subsequently replaced with their saved data features below. The remaining sample rows and metrics are not persisted or connected to feature APIs; wedding website editing and livestream configuration still require their production data workflows.
+- **Status:** Dashboard preview UI complete. The Events, Tasks, Guests, Vendors, Expenses, Livestream, and Wedding Website routes were subsequently replaced with their saved data features below. Remaining sample rows and metrics are illustrative and not persisted.
 
 ### Account and first wedding workspace onboarding
 
@@ -88,6 +88,7 @@ This file tracks major project milestones. Completed UI or scaffold work does no
 - Connected the overview task count and task preview to persisted tasks. Guest and expense sample summaries were subsequently connected to persisted records in their respective feature milestones.
 - Made the overview task status controls interactive: authorized workspace roles can complete/reopen any task, while Members can change status only on tasks assigned to them. Status updates use the same permission-checked endpoint as the Tasks page.
 - **Status:** Feature implementation complete; requires validation in the running app with multiple workspace roles.
+- **Verification:** `npm run typecheck`, `npm run lint`, and `git diff --check` pass. ESLint reports four pre-existing warnings in `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs`; no task feature errors remain. No end-to-end database or multi-role run was performed.
 
 ### Vendors
 
@@ -108,7 +109,16 @@ This file tracks major project milestones. Completed UI or scaffold work does no
 - **Limitations:** `amountPaid` stores the current cumulative paid amount; it is not a payment transaction ledger. Budgets, split payments, installments, receipts, and payment history are not included. The expense form currently offers INR, USD, GBP, EUR, AED, CAD, AUD, SGD, NZD, and JPY.
 - **Status:** Feature implementation complete; needs owner validation in the running app with multiple workspace roles.
 - **Verification:** `npm run typecheck`, `npm run lint`, and `git diff --check` pass. Lint reports four pre-existing warnings in `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs`; no expense feature errors remain. No end-to-end database or multi-role run was performed.
-- **Verification:** `npm run typecheck`, `npm run lint`, and `git diff --check` pass. ESLint reports four pre-existing warnings in `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs`; no task feature errors remain. No end-to-end database or multi-role run was performed.
+
+### YouTube Livestream
+
+- Replaced the sample Livestream dashboard with wedding-scoped settings for a title, validated YouTube watch/live URL, optional wedding event, and public website visibility. Only the parsed YouTube video ID is stored.
+- Owners, Admins, and Managers can save settings. Members see a read-only view. Event references must belong to the current wedding; new links require an active event, while an already-linked event can remain selected if archived.
+- Added a responsive dashboard preview, editing form, visibility state, and a public link. Livestream configuration now appears as an optional section on the published `/w/[slug]` wedding website and embeds the stream only when visibility is enabled.
+- Website slugs are generated from the wedding name plus a stable wedding-ID suffix when livestream settings are first saved. YouTube handles playback and its own private, deleted, or non-embeddable video states; the page includes a direct YouTube fallback link.
+- **Limitations:** Stream scheduling or status detection, chat, analytics, other providers, and native streaming are not included. The stream's actual live/available state is controlled by YouTube.
+- **Status:** Implementation complete; needs owner verification with a real embeddable YouTube livestream and multiple workspace roles.
+- **Verification:** `npm run typecheck`, `npm run lint`, and `git diff --check` pass. Lint reports four pre-existing warnings in `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs`; no livestream feature errors remain. No live YouTube embed or end-to-end database/multi-role run was performed.
 
 ### Guest Management
 
@@ -141,6 +151,16 @@ This file tracks major project milestones. Completed UI or scaffold work does no
 - **Limitations:** Guest uploads, comments, bulk sharing, album ZIP downloads, and photo editing are excluded. Guests can download individual photos only from albums marked as shared while the gallery link is enabled. Authenticated Cloudinary delivery URLs are signed, but previously copied image URLs are not individually time-limited; disabling the guest link blocks the public gallery page and future image URLs. Uploads are limited to 10 MB by the app and Cloudinary Free plan; verify the provider limit if the account plan changes. Production needs the three Cloudinary variables configured in Vercel.
 - **Status:** Feature implementation complete; requires owner verification with the configured Cloudinary account and more than one workspace role.
 - **Verification:** Typecheck, lint, and end-to-end gallery checks have not yet been run in this increment.
+
+### Wedding Website
+
+- Added a responsive editor at `/dashboard/website` for Owners, Admins, and Managers. Members can view the page settings but cannot change them.
+- Added three predefined themes, an editable welcome message, selection of active wedding events, and explicit selection of one existing gallery photo as the hero. The editor includes a live preview, responsive preview mode, save/publish controls, unpublish confirmation, and copy-link action.
+- Replaced the livestream-only `/w/[slug]` placeholder with the public wedding website. It shows saved couple/date/location details, welcome message, selected active event details, the selected hero photo, the optional livestream when enabled, and a shared gallery link only when gallery sharing is enabled.
+- Unpublished or invalid slugs show a generic page without revealing wedding details. The public page does not show the full private gallery; gallery visibility follows the separate shared-album setting. Deleted gallery photos are cleared from the website's hero selection.
+- **Limitations:** Themes are fixed presets; arbitrary page sections, custom domains/slugs, and a generic RSVP form are not included. Guests continue to respond through their guest-specific RSVP links. A hero image must already exist in the wedding's gallery.
+- **Status:** Feature implementation complete; ready for owner review in the running app.
+- **Verification:** `npm run typecheck` and `git diff --check` pass. No end-to-end database, public privacy, or multi-role run was performed.
 
 ## Planned
 
