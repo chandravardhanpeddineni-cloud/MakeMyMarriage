@@ -124,24 +124,46 @@ export async function createWorkspaceInvitation(userId: string, input: { email: 
   }
   const inviterName = [inviter.firstName, inviter.lastName].filter(Boolean).join(" ");
 
+  let emailId: string;
   try {
-    const emailId = await sendWorkspaceInvitationEmail({
+    emailId = await sendWorkspaceInvitationEmail({
       to: normalizedEmail,
       weddingName: wedding.name,
       inviterName,
       role: input.role,
       invitationUrl: `${input.origin}/invite/${rawToken}`,
     });
-    invitation.deliveryStatus = "SENT";
-    invitation.emailId = emailId;
-    await invitation.save();
   } catch (error) {
     invitation.status = "REVOKED";
     invitation.deliveryStatus = "FAILED";
-    await invitation.save();
+    try {
+      await invitation.save();
+    } catch (persistError) {
+      console.error("[invitations] Could not persist failed delivery status", {
+        invitationId: String(invitation._id),
+        errorName: persistError instanceof Error ? persistError.name : "UnknownError",
+      });
+    }
+    console.error("[invitations] Email delivery failed", {
+      invitationId: String(invitation._id),
+      errorName: error instanceof Error ? error.name : "UnknownError",
+    });
     if (error instanceof EmailNotConfiguredError) throw error;
     if (error instanceof EmailDeliveryError) throw error;
     throw new EmailDeliveryError();
+  }
+
+  invitation.deliveryStatus = "SENT";
+  invitation.emailId = emailId;
+  try {
+    await invitation.save();
+  } catch (error) {
+    // Resend accepted the message. Keep the usable invitation pending and return success
+    // instead of telling the admin to retry and potentially sending a duplicate email.
+    console.error("[invitations] Email sent but delivery status could not be persisted", {
+      invitationId: String(invitation._id),
+      errorName: error instanceof Error ? error.name : "UnknownError",
+    });
   }
 
   return { id: String(invitation._id), email: normalizedEmail, expiresAt: invitation.expiresAt.toISOString() };
