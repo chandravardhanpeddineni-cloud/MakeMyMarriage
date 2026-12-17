@@ -10,6 +10,7 @@ import {
 import { weddingInviteSchema } from "@/features/weddings/schemas";
 import { getSessionUserId } from "@/features/auth/session";
 import { apiError, isSameOriginRequest, validationError } from "@/lib/http";
+import { readServerEnv } from "@/lib/env/server";
 
 export const runtime = "nodejs";
 
@@ -27,8 +28,13 @@ export async function POST(request: Request) {
   const parsed = weddingInviteSchema.safeParse(body);
   if (!parsed.success) return validationError(parsed.error);
 
+  const configuredAppUrl = readServerEnv().NEXT_PUBLIC_APP_URL;
+  if (process.env.NODE_ENV === "production" && !configuredAppUrl) {
+    return apiError("Invitation links are not configured for this deployment. Set NEXT_PUBLIC_APP_URL.", 503);
+  }
+
   try {
-    const origin = new URL(request.url).origin;
+    const origin = configuredAppUrl ? new URL(configuredAppUrl).origin : new URL(request.url).origin;
     const invitation = await createWorkspaceInvitation(userId, { ...parsed.data, origin });
     return NextResponse.json({ data: { invitation } }, { status: 201 });
   } catch (error) {
